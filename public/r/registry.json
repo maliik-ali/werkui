@@ -231,6 +231,68 @@
       ]
     },
     {
+      "name": "sparkline-card",
+      "type": "registry:ui",
+      "title": "Sparkline Card",
+      "description": "A small card with a value, a badge and a compact line or bar chart. Pure SVG.",
+      "files": [
+        {
+          "path": "src/registry/werkui/sparkline-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "gauge-chart-card",
+      "type": "registry:ui",
+      "title": "Gauge Chart Card",
+      "description": "A half-circle gauge split into up to five parts of a whole, with a total and a legend. Pure SVG.",
+      "files": [
+        {
+          "path": "src/registry/werkui/gauge-chart-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress-list",
+      "type": "registry:ui",
+      "title": "Progress List",
+      "description": "Labelled progress bars for shares, such as users by country or team progress.",
+      "files": [
+        {
+          "path": "src/registry/werkui/progress-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:ui",
+      "title": "Data Table",
+      "description": "A table in a card with row selection, status badges and columns that hide on small screens.",
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "success": "oklch(0.63 0.17 152)",
+          "warning": "oklch(0.76 0.16 70)"
+        },
+        "dark": {
+          "success": "oklch(0.72 0.17 152)",
+          "warning": "oklch(0.8 0.15 75)"
+        }
+      },
+      "files": [
+        {
+          "path": "src/registry/werkui/data-table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "sidebar",
       "type": "registry:ui",
       "title": "Sidebar",

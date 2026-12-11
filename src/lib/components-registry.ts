@@ -8,6 +8,10 @@ import HeroSectionDemo from "@/registry/werkui/examples/hero-section-demo";
 import MetricCardDemo from "@/registry/werkui/examples/metric-card-demo";
 import NavbarDemo from "@/registry/werkui/examples/navbar-demo";
 import PricingCardsDemo from "@/registry/werkui/examples/pricing-cards-demo";
+import DataTableDemo from "@/registry/werkui/examples/data-table-demo";
+import GaugeChartCardDemo from "@/registry/werkui/examples/gauge-chart-card-demo";
+import ProgressListDemo from "@/registry/werkui/examples/progress-list-demo";
+import SparklineCardDemo from "@/registry/werkui/examples/sparkline-card-demo";
 import AreaChartCardDemo from "@/registry/werkui/examples/area-chart-card-demo";
 import AvatarDemo from "@/registry/werkui/examples/avatar-demo";
 import BarChartCardDemo from "@/registry/werkui/examples/bar-chart-card-demo";
@@ -194,6 +198,74 @@ export const components: RegistryComponent[] = [
       { name: "series", type: "{ name: string; values: number[] }[]", description: "One or two series: the first is filled (chart-1), the second a dashed line (chart-2)." },
       { name: "ticks", type: "number", default: "5", description: "Grid lines above zero." },
       { name: "formatTick", type: "(value: number) => string", description: "Formats Y-axis labels and tooltips." },
+    ],
+  },
+  {
+    slug: "sparkline-card",
+    title: "Sparkline Card",
+    description: "A small card with a value, a badge slot and a compact line or bar chart, with a footer line and an action. Pure SVG.",
+    category: "Dashboard",
+    file: f("sparkline-card"),
+    Demo: SparklineCardDemo,
+    isNew: true,
+    props: [
+      { name: "title", type: "ReactNode", description: "Card title." },
+      { name: "value", type: "ReactNode", description: "Headline number." },
+      { name: "badge", type: "ReactNode", description: "Element next to the value." },
+      { name: "data", type: "number[]", description: "The series, oldest first." },
+      { name: "variant", type: '"line" | "bar"', default: '"line"', description: "Line in chart-1, or bars alternating chart-1 and chart-2." },
+      { name: "footer", type: "ReactNode", description: "Small line at the bottom." },
+      { name: "action", type: "ReactNode", description: "Bottom right slot, e.g. a link." },
+    ],
+  },
+  {
+    slug: "gauge-chart-card",
+    title: "Gauge Chart Card",
+    description: "A half-circle gauge split into up to five parts of a whole (chart-1 to chart-5), with the total in the middle and a legend with values.",
+    category: "Dashboard",
+    file: f("gauge-chart-card"),
+    Demo: GaugeChartCardDemo,
+    isNew: true,
+    props: [
+      { name: "segments", type: "{ label: string; value: number }[]", description: "Up to five parts of the whole." },
+      { name: "title", type: "ReactNode", description: "Card title." },
+      { name: "action", type: "ReactNode", description: "Top right slot." },
+      { name: "value", type: "ReactNode", description: "Number in the middle. Defaults to the total." },
+      { name: "caption", type: "ReactNode", description: "Line under the number." },
+      { name: "formatValue", type: "(value: number) => string", description: "Formats the total and legend values." },
+    ],
+  },
+  {
+    slug: "progress-list",
+    title: "Progress List",
+    description: "Labelled progress bars for shares, such as users by country or team progress. Each bar is an accessible progressbar.",
+    category: "Dashboard",
+    file: f("progress-list"),
+    Demo: ProgressListDemo,
+    isNew: true,
+    props: [
+      { name: "items", type: "{ label: ReactNode; value: number; display?: ReactNode }[]", description: "Rows: label, 0 to 100, optional text on the right." },
+      { name: "color", type: '"primary" | "chart-1" … "chart-5"', default: '"primary"', description: "Bar colour token." },
+    ],
+  },
+  {
+    slug: "data-table",
+    title: "Data Table",
+    description: "A table in a card with a title, an action slot, optional row selection and columns that hide below a breakpoint. Scrolls inside its card, never the page. StatusBadge for row states.",
+    category: "Dashboard",
+    file: f("data-table"),
+    Demo: DataTableDemo,
+    isNew: true,
+    props: [
+      { name: "columns", type: "DataTableColumn<T>[]", description: "key, header, cell(row), align, hideBelow (sm | md | lg), className." },
+      { name: "rows", type: "T[]", description: "The data." },
+      { name: "getRowId", type: "(row: T) => string", description: "Stable id of a row." },
+      { name: "selectable", type: "boolean", description: "Adds checkboxes and a select-all checkbox." },
+      { name: "onSelectionChange", type: "(ids: string[]) => void", description: "Called with the selected ids." },
+      { name: "title / action / footer", type: "ReactNode", description: "Card title, top right slot, area under the table." },
+      { name: "caption", type: "string", description: "Accessible name. Defaults to the title." },
+      { name: "empty", type: "ReactNode", default: '"No results."', description: "Shown when there are no rows." },
+      { name: "StatusBadge", type: "component", description: 'tone: "success" | "warning" | "destructive" | "neutral".' },
     ],
   },
   {
