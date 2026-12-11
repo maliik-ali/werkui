@@ -208,6 +208,18 @@
       ]
     },
     {
+      "name": "page-header",
+      "type": "registry:ui",
+      "title": "Page Header",
+      "description": "Title row for dashboard pages: title, description, a leading slot and actions that wrap on phones.",
+      "files": [
+        {
+          "path": "src/registry/werkui/page-header.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "bar-chart-card",
       "type": "registry:ui",
       "title": "Bar Chart Card",

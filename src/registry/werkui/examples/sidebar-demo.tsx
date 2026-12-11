@@ -1,4 +1,5 @@
 import { LayoutDashboard, Plug, Settings, Star, Tag, Users } from "lucide-react";
+import { PageHeader } from "@/registry/werkui/page-header";
 import {
   Sidebar,
   SidebarContent,
@@ -61,10 +62,7 @@ export default function SidebarDemo() {
           </SidebarFooter>
         </Sidebar>
         <main className="flex min-w-0 flex-1 flex-col gap-4 p-4 sm:p-6">
-          <div className="flex items-center gap-3">
-            <SidebarTrigger />
-            <h2 className="truncate text-lg font-semibold">Reports</h2>
-          </div>
+          <PageHeader titleAs="h2" title="Reports" leading={<SidebarTrigger />} />
           <div className="grid min-w-0 flex-1 grid-cols-[repeat(auto-fit,minmax(min(12rem,100%),1fr))] gap-4">
             <div className="rounded-xl border border-dashed bg-card" />
             <div className="rounded-xl border border-dashed bg-card" />

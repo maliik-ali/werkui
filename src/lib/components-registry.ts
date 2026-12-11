@@ -8,6 +8,7 @@ import HeroSectionDemo from "@/registry/werkui/examples/hero-section-demo";
 import NavbarDemo from "@/registry/werkui/examples/navbar-demo";
 import PricingCardsDemo from "@/registry/werkui/examples/pricing-cards-demo";
 import BarChartCardDemo from "@/registry/werkui/examples/bar-chart-card-demo";
+import PageHeaderDemo from "@/registry/werkui/examples/page-header-demo";
 import SidebarDemo from "@/registry/werkui/examples/sidebar-demo";
 import StatCardDemo from "@/registry/werkui/examples/stat-card-demo";
 import TestimonialsMarqueeDemo from "@/registry/werkui/examples/testimonials-marquee-demo";
@@ -104,6 +105,22 @@ export const components: RegistryComponent[] = [
       { name: "SidebarGroup", type: "component", description: "Collapsible group on a native details element. Props: label, icon, active, defaultOpen." },
       { name: "SidebarUser", type: "component", description: "Signed-in user card. Props: name, description, avatar (initials when missing)." },
       { name: "SidebarSeparator", type: "component", description: "Thin divider between sections." },
+    ],
+  },
+  {
+    slug: "page-header",
+    title: "Page Header",
+    description: "The title row at the top of a dashboard page: title, description, an optional leading element and actions. Stacks on phones, one row from sm up.",
+    category: "Dashboard",
+    file: f("page-header"),
+    Demo: PageHeaderDemo,
+    isNew: true,
+    props: [
+      { name: "title", type: "ReactNode", description: "Page title." },
+      { name: "titleAs", type: '"h1" | "h2"', default: '"h1"', description: "Heading level of the title. Use h1 once per page." },
+      { name: "description", type: "ReactNode", description: "One line under the title." },
+      { name: "leading", type: "ReactNode", description: "Element before the title, e.g. a SidebarTrigger." },
+      { name: "actions", type: "ReactNode", description: "Buttons or filters on the right; they wrap under the title on phones." },
     ],
   },
   {
