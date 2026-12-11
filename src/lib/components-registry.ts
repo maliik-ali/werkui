@@ -82,7 +82,7 @@ export const components: RegistryComponent[] = [
       { name: "value", type: "ReactNode", description: "The headline number." },
       { name: "caption", type: "ReactNode", description: "Small line under the value, for example the period." },
       { name: "progress", type: "number", description: "0 to 100. Shows a progress ring on the right when set." },
-      { name: "StatCardGroup", type: "component", description: "Card surface that spaces several StatCards in a row." },
+      { name: "StatCardGroup", type: "component", description: "Card surface for several StatCards: stacked with dividers on phones, equal columns from the sm breakpoint up." },
     ],
   },
   {

@@ -52,7 +52,7 @@ src/components/site/                      site-only chrome (never imported by re
 4. Add `isNew: true` for fresh components (shows a badge in the sidebar and search). The docs page builds the Manual install steps from `registry.json`, so keep `dependencies` and `css` accurate there.
 5. Test the install for real, not just the build: in a throwaway shadcn project run `npx shadcn@latest add /path/to/werkui/public/r/<slug>.json`, then check the files, the CSS in `globals.css`, and that `tsc` passes there.
 6. `npm run registry:build`, then `npm run lint`, `npm run typecheck`, `npm run build`. Commit `public/r`.
-7. Look at it in the browser, in light and dark, and at phone width.
+7. Look at it in the browser, in light and dark. **Responsive is required:** check 375, 640, 768, 1024 and 1280 px; nothing may overflow the page or its container (no horizontal page scroll, no clipped content), and layouts must reflow (stack on phones, columns from `sm` up). Prefer intrinsic grids like `grid-cols-[repeat(auto-fit,minmax(min(10rem,100%),1fr))]` with `min-w-0` over fixed widths. The Figma twin needs auto layout and a Mobile variant too.
 
 CI (`.github/workflows/ci.yml`) runs lint, type check, a registry-up-to-date check and the build. Keep it green.
 
