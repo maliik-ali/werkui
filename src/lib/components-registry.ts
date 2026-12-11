@@ -8,6 +8,7 @@ import HeroSectionDemo from "@/registry/werkui/examples/hero-section-demo";
 import NavbarDemo from "@/registry/werkui/examples/navbar-demo";
 import PricingCardsDemo from "@/registry/werkui/examples/pricing-cards-demo";
 import BarChartCardDemo from "@/registry/werkui/examples/bar-chart-card-demo";
+import SidebarDemo from "@/registry/werkui/examples/sidebar-demo";
 import StatCardDemo from "@/registry/werkui/examples/stat-card-demo";
 import TestimonialsMarqueeDemo from "@/registry/werkui/examples/testimonials-marquee-demo";
 import ThemeSwitcherDemo from "@/registry/werkui/examples/theme-switcher-demo";
@@ -83,6 +84,26 @@ export const components: RegistryComponent[] = [
       { name: "caption", type: "ReactNode", description: "Small line under the value, for example the period." },
       { name: "progress", type: "number", description: "0 to 100. Shows a progress ring on the right when set." },
       { name: "StatCardGroup", type: "component", description: "Card surface for several StatCards: stacked with dividers on phones, equal columns from the sm breakpoint up." },
+    ],
+  },
+  {
+    slug: "sidebar",
+    title: "Sidebar",
+    description: "App navigation for dashboards. Sticky beside the content on desktop, an off-canvas drawer on phones and tablets, with collapsible groups, an active state, search and a user card.",
+    category: "Dashboard",
+    file: f("sidebar"),
+    Demo: SidebarDemo,
+    dependencies: ["lucide-react"],
+    isNew: true,
+    props: [
+      { name: "SidebarProvider", type: "component", description: "Holds the drawer's open state so a SidebarTrigger can open it. Prop: defaultOpen." },
+      { name: "Sidebar", type: "component", description: "The panel. Sticky from lg up, a drawer below lg (Escape or the backdrop closes it)." },
+      { name: "SidebarTrigger", type: "component", description: "Menu button that opens the drawer. Hidden from lg up." },
+      { name: "SidebarHeader / SidebarSearch / SidebarContent / SidebarFooter", type: "component", description: "Logo area, search field, scrollable nav and bottom area." },
+      { name: "SidebarItem", type: "component", description: "A link. Props: icon, active (accent background, left bar, aria-current), trailing." },
+      { name: "SidebarGroup", type: "component", description: "Collapsible group on a native details element. Props: label, icon, active, defaultOpen." },
+      { name: "SidebarUser", type: "component", description: "Signed-in user card. Props: name, description, avatar (initials when missing)." },
+      { name: "SidebarSeparator", type: "component", description: "Thin divider between sections." },
     ],
   },
   {

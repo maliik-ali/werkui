@@ -193,6 +193,21 @@
       ]
     },
     {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "App navigation: sticky panel on desktop, off-canvas drawer on phones, with collapsible groups, active state, search and a user card.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/sidebar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "bar-chart-card",
       "type": "registry:ui",
       "title": "Bar Chart Card",
