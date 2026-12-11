@@ -5,8 +5,10 @@ import MarqueeDemo from "@/registry/werkui/examples/marquee-demo";
 import GradientTextDemo from "@/registry/werkui/examples/gradient-text-demo";
 import BentoGridDemo from "@/registry/werkui/examples/bento-grid-demo";
 import HeroSectionDemo from "@/registry/werkui/examples/hero-section-demo";
+import MetricCardDemo from "@/registry/werkui/examples/metric-card-demo";
 import NavbarDemo from "@/registry/werkui/examples/navbar-demo";
 import PricingCardsDemo from "@/registry/werkui/examples/pricing-cards-demo";
+import AreaChartCardDemo from "@/registry/werkui/examples/area-chart-card-demo";
 import AvatarDemo from "@/registry/werkui/examples/avatar-demo";
 import BarChartCardDemo from "@/registry/werkui/examples/bar-chart-card-demo";
 import PageHeaderDemo from "@/registry/werkui/examples/page-header-demo";
@@ -154,6 +156,44 @@ export const components: RegistryComponent[] = [
       { name: "size", type: '"sm" | "md" | "lg"', default: '"md"', description: "24, 32 or 40px." },
       { name: "status", type: '"online" | "away" | "offline"', description: "Dot at the bottom right (success, warning or muted token)." },
       { name: "AvatarGroup", type: "component", description: "Overlapping avatars. Props: max (default 4), size of the +N chip." },
+    ],
+  },
+  {
+    slug: "metric-card",
+    title: "Metric Card",
+    description: "A KPI card: label with an icon, a large value and a change badge that turns success or destructive with the sign. MetricCardGrid lays them out in as many columns as fit.",
+    category: "Dashboard",
+    file: f("metric-card"),
+    Demo: MetricCardDemo,
+    dependencies: ["lucide-react"],
+    isNew: true,
+    props: [
+      { name: "label", type: "string", description: "Name of the metric." },
+      { name: "value", type: "ReactNode", description: "The headline number." },
+      { name: "icon", type: "ReactNode", description: "Icon before the label." },
+      { name: "delta", type: "number", description: "Change in percent. Positive: success badge, negative: destructive badge." },
+      { name: "description", type: "ReactNode", description: "Small line under the value." },
+      { name: "action", type: "ReactNode", description: "Element at the top right, e.g. a menu button." },
+      { name: "MetricCardGrid", type: "component", description: "One column on phones, as many 14rem columns as fit above." },
+    ],
+  },
+  {
+    slug: "area-chart-card",
+    title: "Area Chart Card",
+    description: "A smooth area chart for one or two series in a card, with a headline value, a badge slot, a legend and an action slot. Pure SVG, no chart library; colours from chart-1 and chart-2.",
+    category: "Dashboard",
+    file: f("area-chart-card"),
+    Demo: AreaChartCardDemo,
+    isNew: true,
+    props: [
+      { name: "title", type: "ReactNode", description: "Card title." },
+      { name: "value", type: "ReactNode", description: "Headline number under the title." },
+      { name: "badge", type: "ReactNode", description: "Element next to the value, e.g. a change badge." },
+      { name: "action", type: "ReactNode", description: "Top right slot, e.g. a Select." },
+      { name: "labels", type: "string[]", description: "X-axis labels. Every second label hides on phones." },
+      { name: "series", type: "{ name: string; values: number[] }[]", description: "One or two series: the first is filled (chart-1), the second a dashed line (chart-2)." },
+      { name: "ticks", type: "number", default: "5", description: "Grid lines above zero." },
+      { name: "formatTick", type: "(value: number) => string", description: "Formats Y-axis labels and tooltips." },
     ],
   },
   {

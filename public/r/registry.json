@@ -193,6 +193,44 @@
       ]
     },
     {
+      "name": "metric-card",
+      "type": "registry:ui",
+      "title": "Metric Card",
+      "description": "KPI card with an icon, a large value and an up or down change badge, plus a responsive grid.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)"
+        },
+        "light": {
+          "success": "oklch(0.63 0.17 152)"
+        },
+        "dark": {
+          "success": "oklch(0.72 0.17 152)"
+        }
+      },
+      "files": [
+        {
+          "path": "src/registry/werkui/metric-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "area-chart-card",
+      "type": "registry:ui",
+      "title": "Area Chart Card",
+      "description": "A card with a smooth area chart for one or two series, value, badge, legend and an action slot. Pure SVG.",
+      "files": [
+        {
+          "path": "src/registry/werkui/area-chart-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "sidebar",
       "type": "registry:ui",
       "title": "Sidebar",
