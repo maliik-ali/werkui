@@ -1,4 +1,4 @@
-import { LayoutDashboard, Plug, Settings, Star, Tag, Users } from "lucide-react";
+import { House, LayoutTemplate, Plug, Settings, Star, Tag, Users } from "lucide-react";
 import { PageHeader } from "@/registry/werkui/page-header";
 import {
   Sidebar,
@@ -26,7 +26,7 @@ export default function SidebarDemo() {
           </SidebarHeader>
           <SidebarSearch />
           <SidebarContent>
-            <SidebarGroup label="Dashboard" icon={<LayoutDashboard />} active defaultOpen>
+            <SidebarGroup label="Dashboard" icon={<House />} active defaultOpen>
               <SidebarItem href="#">All pages</SidebarItem>
               <SidebarItem href="#" active>
                 Reports
@@ -45,6 +45,9 @@ export default function SidebarDemo() {
             </SidebarItem>
             <SidebarItem href="#" icon={<Plug />}>
               Integrations
+            </SidebarItem>
+            <SidebarItem href="#" icon={<LayoutTemplate />}>
+              Template pages
             </SidebarItem>
             <SidebarSeparator />
             <SidebarItem href="#" icon={<Settings />}>

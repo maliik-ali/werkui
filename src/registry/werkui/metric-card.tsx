@@ -27,7 +27,7 @@ export function MetricCard({ label, value, icon, delta, description, action, cla
     >
       <div className="flex min-w-0 items-center justify-between gap-3">
         <p className="flex min-w-0 items-center gap-2 text-sm text-muted-foreground">
-          {icon ? <span className="flex size-4 shrink-0 items-center justify-center [&>svg]:size-4">{icon}</span> : null}
+          {icon ? <span className="flex size-4 shrink-0 items-center justify-center [&>svg]:size-4 [&>svg]:[stroke-width:1.5]">{icon}</span> : null}
           <span className="truncate">{label}</span>
         </p>
         {action}
@@ -41,7 +41,7 @@ export function MetricCard({ label, value, icon, delta, description, action, cla
               up ? "border-success/30 bg-success/10 text-success" : "border-destructive/30 bg-destructive/10 text-destructive",
             )}
           >
-            {up ? <TrendingUp className="size-3" aria-hidden="true" /> : <TrendingDown className="size-3" aria-hidden="true" />}
+            {up ? <TrendingUp strokeWidth={1.5} className="size-3" aria-hidden="true" /> : <TrendingDown strokeWidth={1.5} className="size-3" aria-hidden="true" />}
             <span className="sr-only">{up ? "Up" : "Down"}</span>
             {Math.abs(delta)}%
           </span>

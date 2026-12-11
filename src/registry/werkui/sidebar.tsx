@@ -52,7 +52,7 @@ export function SidebarTrigger({ className, onClick, children, ...props }: React
       )}
       {...props}
     >
-      {children ?? <PanelLeft className="size-4" aria-hidden="true" />}
+      {children ?? <PanelLeft strokeWidth={1.5} className="size-4" aria-hidden="true" />}
     </button>
   );
 }
@@ -113,6 +113,7 @@ export function SidebarSearch({
   return (
     <div className={cn("relative mx-5 mb-4", className)} role="search">
       <Search
+        strokeWidth={1.5}
         className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-sidebar-foreground/60"
         aria-hidden="true"
       />
@@ -173,7 +174,7 @@ export function SidebarItem({ icon, active, trailing, className, children, onCli
       )}
       {...props}
     >
-      {icon ? <span className="flex size-4 shrink-0 items-center justify-center [&>svg]:size-4">{icon}</span> : null}
+      {icon ? <span className="flex size-4 shrink-0 items-center justify-center [&>svg]:size-4 [&>svg]:[stroke-width:1.5]">{icon}</span> : null}
       <span className="min-w-0 flex-1 truncate">{children}</span>
       {trailing ? <span className="shrink-0 text-xs text-sidebar-foreground/60">{trailing}</span> : null}
     </a>
@@ -200,9 +201,10 @@ export function SidebarGroup({ label, icon, active, defaultOpen, className, chil
           active ? "text-sidebar-primary" : "text-sidebar-foreground/75 hover:bg-sidebar-accent/60 hover:text-sidebar-foreground",
         )}
       >
-        {icon ? <span className="flex size-4 shrink-0 items-center justify-center [&>svg]:size-4">{icon}</span> : null}
+        {icon ? <span className="flex size-4 shrink-0 items-center justify-center [&>svg]:size-4 [&>svg]:[stroke-width:1.5]">{icon}</span> : null}
         <span className="min-w-0 flex-1 truncate">{label}</span>
         <ChevronDown
+          strokeWidth={1.5}
           className="size-4 shrink-0 opacity-60 transition-transform group-open/sidebar-group:rotate-180 motion-reduce:transition-none"
           aria-hidden="true"
         />

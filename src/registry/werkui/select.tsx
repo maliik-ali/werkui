@@ -17,7 +17,7 @@ export function Select({ size = "md", icon, className, children, ...props }: Sel
   return (
     <div className={cn("relative inline-flex max-w-full min-w-0 items-center", className)}>
       {icon ? (
-        <span className="pointer-events-none absolute left-3 flex size-4 items-center justify-center text-muted-foreground [&>svg]:size-4">
+        <span className="pointer-events-none absolute left-3 flex size-4 items-center justify-center text-muted-foreground [&>svg]:size-4 [&>svg]:[stroke-width:1.5]">
           {icon}
         </span>
       ) : null}
@@ -32,6 +32,7 @@ export function Select({ size = "md", icon, className, children, ...props }: Sel
         {children}
       </select>
       <ChevronDown
+        strokeWidth={1.5}
         className="pointer-events-none absolute right-3 size-4 text-muted-foreground"
         aria-hidden="true"
       />
