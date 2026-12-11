@@ -36,7 +36,7 @@ export async function SiteHeader() {
     <header className="sticky top-0 z-50 border-b bg-background/80 backdrop-blur">
       <div className="mx-auto flex h-14 max-w-6xl items-center gap-4 px-4 sm:gap-6 sm:px-6">
         <Link href="/" className="flex items-center gap-2 font-medium tracking-tight">
-          <span className="grid size-7 place-items-center rounded-md bg-primary text-sm font-medium text-primary-foreground">W</span>
+          <span aria-hidden="true" className="grid size-7 place-items-center rounded-md bg-primary text-sm font-medium text-primary-foreground">W</span>
           WerkUI
         </Link>
         <nav className="flex items-center gap-4 text-sm text-muted-foreground sm:gap-5">
@@ -45,7 +45,7 @@ export async function SiteHeader() {
               {n.label}
             </Link>
           ))}
-          <span className="hidden items-center gap-1.5 sm:flex" title="Coming soon">
+          <span className="hidden items-center gap-1.5 md:flex" title="Coming soon">
             Templates
             <span className="text-xs text-muted-foreground/70">Soon</span>
           </span>
