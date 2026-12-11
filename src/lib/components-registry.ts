@@ -5,9 +5,19 @@ import MarqueeDemo from "@/registry/werkui/examples/marquee-demo";
 import GradientTextDemo from "@/registry/werkui/examples/gradient-text-demo";
 import BentoGridDemo from "@/registry/werkui/examples/bento-grid-demo";
 import HeroSectionDemo from "@/registry/werkui/examples/hero-section-demo";
+import MetricCardDemo from "@/registry/werkui/examples/metric-card-demo";
 import NavbarDemo from "@/registry/werkui/examples/navbar-demo";
 import PricingCardsDemo from "@/registry/werkui/examples/pricing-cards-demo";
+import DataTableDemo from "@/registry/werkui/examples/data-table-demo";
+import GaugeChartCardDemo from "@/registry/werkui/examples/gauge-chart-card-demo";
+import ProgressListDemo from "@/registry/werkui/examples/progress-list-demo";
+import SparklineCardDemo from "@/registry/werkui/examples/sparkline-card-demo";
+import AreaChartCardDemo from "@/registry/werkui/examples/area-chart-card-demo";
+import AvatarDemo from "@/registry/werkui/examples/avatar-demo";
 import BarChartCardDemo from "@/registry/werkui/examples/bar-chart-card-demo";
+import PageHeaderDemo from "@/registry/werkui/examples/page-header-demo";
+import SelectDemo from "@/registry/werkui/examples/select-demo";
+import SidebarDemo from "@/registry/werkui/examples/sidebar-demo";
 import StatCardDemo from "@/registry/werkui/examples/stat-card-demo";
 import TestimonialsMarqueeDemo from "@/registry/werkui/examples/testimonials-marquee-demo";
 import ThemeSwitcherDemo from "@/registry/werkui/examples/theme-switcher-demo";
@@ -83,6 +93,179 @@ export const components: RegistryComponent[] = [
       { name: "caption", type: "ReactNode", description: "Small line under the value, for example the period." },
       { name: "progress", type: "number", description: "0 to 100. Shows a progress ring on the right when set." },
       { name: "StatCardGroup", type: "component", description: "Card surface for several StatCards: stacked with dividers on phones, equal columns from the sm breakpoint up." },
+    ],
+  },
+  {
+    slug: "sidebar",
+    title: "Sidebar",
+    description: "App navigation for dashboards. Sticky beside the content on desktop, an off-canvas drawer on phones and tablets, with collapsible groups, an active state, search and a user card.",
+    category: "Dashboard",
+    file: f("sidebar"),
+    Demo: SidebarDemo,
+    dependencies: ["lucide-react"],
+    isNew: true,
+    props: [
+      { name: "SidebarProvider", type: "component", description: "Holds the drawer's open state so a SidebarTrigger can open it. Prop: defaultOpen." },
+      { name: "Sidebar", type: "component", description: "The panel. Sticky from lg up, a drawer below lg (Escape or the backdrop closes it)." },
+      { name: "SidebarTrigger", type: "component", description: "Menu button that opens the drawer. Hidden from lg up." },
+      { name: "SidebarHeader / SidebarSearch / SidebarContent / SidebarFooter", type: "component", description: "Logo area, search field, scrollable nav and bottom area." },
+      { name: "SidebarItem", type: "component", description: "A link. Props: icon, active (accent background, left bar, aria-current), trailing." },
+      { name: "SidebarGroup", type: "component", description: "Collapsible group on a native details element. Props: label, icon, active, defaultOpen." },
+      { name: "SidebarUser", type: "component", description: "Signed-in user card. Props: name, description, avatar (initials when missing)." },
+      { name: "SidebarSeparator", type: "component", description: "Thin divider between sections." },
+    ],
+  },
+  {
+    slug: "page-header",
+    title: "Page Header",
+    description: "The title row at the top of a dashboard page: title, description, an optional leading element and actions. Stacks on phones, one row from sm up.",
+    category: "Dashboard",
+    file: f("page-header"),
+    Demo: PageHeaderDemo,
+    isNew: true,
+    props: [
+      { name: "title", type: "ReactNode", description: "Page title." },
+      { name: "titleAs", type: '"h1" | "h2"', default: '"h1"', description: "Heading level of the title. Use h1 once per page." },
+      { name: "description", type: "ReactNode", description: "One line under the title." },
+      { name: "leading", type: "ReactNode", description: "Element before the title, e.g. a SidebarTrigger." },
+      { name: "actions", type: "ReactNode", description: "Buttons or filters on the right; they wrap under the title on phones." },
+    ],
+  },
+  {
+    slug: "select",
+    title: "Select",
+    description: "A styled native select for filters and periods. Keyboard, screen readers and phone pickers work as the browser provides. Optional leading icon, two sizes.",
+    category: "Dashboard",
+    file: f("select"),
+    Demo: SelectDemo,
+    dependencies: ["lucide-react"],
+    isNew: true,
+    props: [
+      { name: "size", type: '"sm" | "md"', default: '"md"', description: "Height of the control: 32px or 36px." },
+      { name: "icon", type: "ReactNode", description: "Icon shown before the value." },
+      { name: "children", type: "<option> elements", description: "The choices. Give the select an aria-label or a label." },
+    ],
+  },
+  {
+    slug: "avatar",
+    title: "Avatar",
+    description: "A round user picture, or initials on the primary colour when there is no image. Three sizes, a status dot, and AvatarGroup for overlapping stacks with a +N chip.",
+    category: "Dashboard",
+    file: f("avatar"),
+    Demo: AvatarDemo,
+    isNew: true,
+    props: [
+      { name: "name", type: "string", description: "Full name: alt text and initials." },
+      { name: "src", type: "string", description: "Image URL. Initials are shown when missing." },
+      { name: "size", type: '"sm" | "md" | "lg"', default: '"md"', description: "24, 32 or 40px." },
+      { name: "status", type: '"online" | "away" | "offline"', description: "Dot at the bottom right (success, warning or muted token)." },
+      { name: "AvatarGroup", type: "component", description: "Overlapping avatars. Props: max (default 4), size of the +N chip." },
+    ],
+  },
+  {
+    slug: "metric-card",
+    title: "Metric Card",
+    description: "A KPI card: label with an icon, a large value and a change badge that turns success or destructive with the sign. MetricCardGrid lays them out in as many columns as fit.",
+    category: "Dashboard",
+    file: f("metric-card"),
+    Demo: MetricCardDemo,
+    dependencies: ["lucide-react"],
+    isNew: true,
+    props: [
+      { name: "label", type: "string", description: "Name of the metric." },
+      { name: "value", type: "ReactNode", description: "The headline number." },
+      { name: "icon", type: "ReactNode", description: "Icon before the label." },
+      { name: "delta", type: "number", description: "Change in percent. Positive: success badge, negative: destructive badge." },
+      { name: "description", type: "ReactNode", description: "Small line under the value." },
+      { name: "action", type: "ReactNode", description: "Element at the top right, e.g. a menu button." },
+      { name: "MetricCardGrid", type: "component", description: "One column on phones, as many 14rem columns as fit above." },
+    ],
+  },
+  {
+    slug: "area-chart-card",
+    title: "Area Chart Card",
+    description: "A smooth area chart for one or two series in a card, with a headline value, a badge slot, a legend and an action slot. Pure SVG, no chart library; colours from chart-1 and chart-2.",
+    category: "Dashboard",
+    file: f("area-chart-card"),
+    Demo: AreaChartCardDemo,
+    isNew: true,
+    props: [
+      { name: "title", type: "ReactNode", description: "Card title." },
+      { name: "value", type: "ReactNode", description: "Headline number under the title." },
+      { name: "badge", type: "ReactNode", description: "Element next to the value, e.g. a change badge." },
+      { name: "action", type: "ReactNode", description: "Top right slot, e.g. a Select." },
+      { name: "labels", type: "string[]", description: "X-axis labels. Every second label hides on phones." },
+      { name: "series", type: "{ name: string; values: number[] }[]", description: "One or two series: the first is filled (chart-1), the second a dashed line (chart-2)." },
+      { name: "ticks", type: "number", default: "5", description: "Grid lines above zero." },
+      { name: "formatTick", type: "(value: number) => string", description: "Formats Y-axis labels and tooltips." },
+    ],
+  },
+  {
+    slug: "sparkline-card",
+    title: "Sparkline Card",
+    description: "A small card with a value, a badge slot and a compact line or bar chart, with a footer line and an action. Pure SVG.",
+    category: "Dashboard",
+    file: f("sparkline-card"),
+    Demo: SparklineCardDemo,
+    isNew: true,
+    props: [
+      { name: "title", type: "ReactNode", description: "Card title." },
+      { name: "value", type: "ReactNode", description: "Headline number." },
+      { name: "badge", type: "ReactNode", description: "Element next to the value." },
+      { name: "data", type: "number[]", description: "The series, oldest first." },
+      { name: "variant", type: '"line" | "bar"', default: '"line"', description: "Line in chart-1, or bars alternating chart-1 and chart-2." },
+      { name: "footer", type: "ReactNode", description: "Small line at the bottom." },
+      { name: "action", type: "ReactNode", description: "Bottom right slot, e.g. a link." },
+    ],
+  },
+  {
+    slug: "gauge-chart-card",
+    title: "Gauge Chart Card",
+    description: "A half-circle gauge split into up to five parts of a whole (chart-1 to chart-5), with the total in the middle and a legend with values.",
+    category: "Dashboard",
+    file: f("gauge-chart-card"),
+    Demo: GaugeChartCardDemo,
+    isNew: true,
+    props: [
+      { name: "segments", type: "{ label: string; value: number }[]", description: "Up to five parts of the whole." },
+      { name: "title", type: "ReactNode", description: "Card title." },
+      { name: "action", type: "ReactNode", description: "Top right slot." },
+      { name: "value", type: "ReactNode", description: "Number in the middle. Defaults to the total." },
+      { name: "caption", type: "ReactNode", description: "Line under the number." },
+      { name: "formatValue", type: "(value: number) => string", description: "Formats the total and legend values." },
+    ],
+  },
+  {
+    slug: "progress-list",
+    title: "Progress List",
+    description: "Labelled progress bars for shares, such as users by country or team progress. Each bar is an accessible progressbar.",
+    category: "Dashboard",
+    file: f("progress-list"),
+    Demo: ProgressListDemo,
+    isNew: true,
+    props: [
+      { name: "items", type: "{ label: ReactNode; value: number; display?: ReactNode }[]", description: "Rows: label, 0 to 100, optional text on the right." },
+      { name: "color", type: '"primary" | "chart-1" … "chart-5"', default: '"primary"', description: "Bar colour token." },
+    ],
+  },
+  {
+    slug: "data-table",
+    title: "Data Table",
+    description: "A table in a card with a title, an action slot, optional row selection and columns that hide below a breakpoint. Scrolls inside its card, never the page. StatusBadge for row states.",
+    category: "Dashboard",
+    file: f("data-table"),
+    Demo: DataTableDemo,
+    isNew: true,
+    props: [
+      { name: "columns", type: "DataTableColumn<T>[]", description: "key, header, cell(row), align, hideBelow (sm | md | lg), className." },
+      { name: "rows", type: "T[]", description: "The data." },
+      { name: "getRowId", type: "(row: T) => string", description: "Stable id of a row." },
+      { name: "selectable", type: "boolean", description: "Adds checkboxes and a select-all checkbox." },
+      { name: "onSelectionChange", type: "(ids: string[]) => void", description: "Called with the selected ids." },
+      { name: "title / action / footer", type: "ReactNode", description: "Card title, top right slot, area under the table." },
+      { name: "caption", type: "string", description: "Accessible name. Defaults to the title." },
+      { name: "empty", type: "ReactNode", default: '"No results."', description: "Shown when there are no rows." },
+      { name: "StatusBadge", type: "component", description: 'tone: "success" | "warning" | "destructive" | "neutral".' },
     ],
   },
   {
