@@ -220,6 +220,47 @@
       ]
     },
     {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "A styled native select with an optional leading icon, in two sizes.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "Round user picture or initials, with sizes, a status dot and an overlapping group with a +N chip.",
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "success": "oklch(0.63 0.17 152)",
+          "warning": "oklch(0.76 0.16 70)"
+        },
+        "dark": {
+          "success": "oklch(0.72 0.17 152)",
+          "warning": "oklch(0.8 0.15 75)"
+        }
+      },
+      "files": [
+        {
+          "path": "src/registry/werkui/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "bar-chart-card",
       "type": "registry:ui",
       "title": "Bar Chart Card",

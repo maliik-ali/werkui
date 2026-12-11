@@ -7,8 +7,10 @@ import BentoGridDemo from "@/registry/werkui/examples/bento-grid-demo";
 import HeroSectionDemo from "@/registry/werkui/examples/hero-section-demo";
 import NavbarDemo from "@/registry/werkui/examples/navbar-demo";
 import PricingCardsDemo from "@/registry/werkui/examples/pricing-cards-demo";
+import AvatarDemo from "@/registry/werkui/examples/avatar-demo";
 import BarChartCardDemo from "@/registry/werkui/examples/bar-chart-card-demo";
 import PageHeaderDemo from "@/registry/werkui/examples/page-header-demo";
+import SelectDemo from "@/registry/werkui/examples/select-demo";
 import SidebarDemo from "@/registry/werkui/examples/sidebar-demo";
 import StatCardDemo from "@/registry/werkui/examples/stat-card-demo";
 import TestimonialsMarqueeDemo from "@/registry/werkui/examples/testimonials-marquee-demo";
@@ -121,6 +123,37 @@ export const components: RegistryComponent[] = [
       { name: "description", type: "ReactNode", description: "One line under the title." },
       { name: "leading", type: "ReactNode", description: "Element before the title, e.g. a SidebarTrigger." },
       { name: "actions", type: "ReactNode", description: "Buttons or filters on the right; they wrap under the title on phones." },
+    ],
+  },
+  {
+    slug: "select",
+    title: "Select",
+    description: "A styled native select for filters and periods. Keyboard, screen readers and phone pickers work as the browser provides. Optional leading icon, two sizes.",
+    category: "Dashboard",
+    file: f("select"),
+    Demo: SelectDemo,
+    dependencies: ["lucide-react"],
+    isNew: true,
+    props: [
+      { name: "size", type: '"sm" | "md"', default: '"md"', description: "Height of the control: 32px or 36px." },
+      { name: "icon", type: "ReactNode", description: "Icon shown before the value." },
+      { name: "children", type: "<option> elements", description: "The choices. Give the select an aria-label or a label." },
+    ],
+  },
+  {
+    slug: "avatar",
+    title: "Avatar",
+    description: "A round user picture, or initials on the primary colour when there is no image. Three sizes, a status dot, and AvatarGroup for overlapping stacks with a +N chip.",
+    category: "Dashboard",
+    file: f("avatar"),
+    Demo: AvatarDemo,
+    isNew: true,
+    props: [
+      { name: "name", type: "string", description: "Full name: alt text and initials." },
+      { name: "src", type: "string", description: "Image URL. Initials are shown when missing." },
+      { name: "size", type: '"sm" | "md" | "lg"', default: '"md"', description: "24, 32 or 40px." },
+      { name: "status", type: '"online" | "away" | "offline"', description: "Dot at the bottom right (success, warning or muted token)." },
+      { name: "AvatarGroup", type: "component", description: "Overlapping avatars. Props: max (default 4), size of the +N chip." },
     ],
   },
   {
