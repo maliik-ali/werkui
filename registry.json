@@ -193,6 +193,174 @@
       ]
     },
     {
+      "name": "metric-card",
+      "type": "registry:ui",
+      "title": "Metric Card",
+      "description": "KPI card with an icon, a large value and an up or down change badge, plus a responsive grid.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)"
+        },
+        "light": {
+          "success": "oklch(0.63 0.17 152)"
+        },
+        "dark": {
+          "success": "oklch(0.72 0.17 152)"
+        }
+      },
+      "files": [
+        {
+          "path": "src/registry/werkui/metric-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "area-chart-card",
+      "type": "registry:ui",
+      "title": "Area Chart Card",
+      "description": "A card with a smooth area chart for one or two series, value, badge, legend and an action slot. Pure SVG.",
+      "files": [
+        {
+          "path": "src/registry/werkui/area-chart-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sparkline-card",
+      "type": "registry:ui",
+      "title": "Sparkline Card",
+      "description": "A small card with a value, a badge and a compact line or bar chart. Pure SVG.",
+      "files": [
+        {
+          "path": "src/registry/werkui/sparkline-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "gauge-chart-card",
+      "type": "registry:ui",
+      "title": "Gauge Chart Card",
+      "description": "A half-circle gauge split into up to five parts of a whole, with a total and a legend. Pure SVG.",
+      "files": [
+        {
+          "path": "src/registry/werkui/gauge-chart-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress-list",
+      "type": "registry:ui",
+      "title": "Progress List",
+      "description": "Labelled progress bars for shares, such as users by country or team progress.",
+      "files": [
+        {
+          "path": "src/registry/werkui/progress-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:ui",
+      "title": "Data Table",
+      "description": "A table in a card with row selection, status badges and columns that hide on small screens.",
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "success": "oklch(0.63 0.17 152)",
+          "warning": "oklch(0.76 0.16 70)"
+        },
+        "dark": {
+          "success": "oklch(0.72 0.17 152)",
+          "warning": "oklch(0.8 0.15 75)"
+        }
+      },
+      "files": [
+        {
+          "path": "src/registry/werkui/data-table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "App navigation: sticky panel on desktop, off-canvas drawer on phones, with collapsible groups, active state, search and a user card.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/sidebar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "page-header",
+      "type": "registry:ui",
+      "title": "Page Header",
+      "description": "Title row for dashboard pages: title, description, a leading slot and actions that wrap on phones.",
+      "files": [
+        {
+          "path": "src/registry/werkui/page-header.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "A styled native select with an optional leading icon, in two sizes.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/select.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "Round user picture or initials, with sizes, a status dot and an overlapping group with a +N chip.",
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "success": "oklch(0.63 0.17 152)",
+          "warning": "oklch(0.76 0.16 70)"
+        },
+        "dark": {
+          "success": "oklch(0.72 0.17 152)",
+          "warning": "oklch(0.8 0.15 75)"
+        }
+      },
+      "files": [
+        {
+          "path": "src/registry/werkui/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "bar-chart-card",
       "type": "registry:ui",
       "title": "Bar Chart Card",

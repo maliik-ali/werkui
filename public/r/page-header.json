@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "page-header",
+  "title": "Page Header",
+  "description": "Title row for dashboard pages: title, description, a leading slot and actions that wrap on phones.",
+  "files": [
+    {
+      "path": "src/registry/werkui/page-header.tsx",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport type PageHeaderProps = Omit<React.ComponentProps<\"header\">, \"title\"> & {\n  /** Page title. */\n  title: React.ReactNode;\n  /** Heading level of the title. Use h1 once per page. */\n  titleAs?: \"h1\" | \"h2\";\n  /** One line under the title. */\n  description?: React.ReactNode;\n  /** Element before the title, e.g. a SidebarTrigger or a back link. */\n  leading?: React.ReactNode;\n  /** Buttons or filters on the right. They wrap under the title on phones. */\n  actions?: React.ReactNode;\n};\n\n/**\n * Title row at the top of a dashboard page: title, description and actions.\n * Stacks on phones and sits in one row from the sm breakpoint up.\n */\nexport function PageHeader({ title, titleAs: Title = \"h1\", description, leading, actions, className, children, ...props }: PageHeaderProps) {\n  return (\n    <header\n      className={cn(\"flex min-w-0 flex-col gap-4 sm:flex-row sm:items-center sm:justify-between\", className)}\n      {...props}\n    >\n      <div className=\"flex min-w-0 items-center gap-3\">\n        {leading}\n        <div className=\"flex min-w-0 flex-col gap-1\">\n          <Title className=\"truncate text-xl font-semibold tracking-tight text-foreground sm:text-2xl\">{title}</Title>\n          {description ? <p className=\"text-sm text-muted-foreground\">{description}</p> : null}\n        </div>\n      </div>\n      {actions ? <div className=\"flex min-w-0 flex-wrap items-center gap-2 sm:shrink-0\">{actions}</div> : null}\n      {children}\n    </header>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

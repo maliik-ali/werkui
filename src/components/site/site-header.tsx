@@ -45,7 +45,7 @@ export async function SiteHeader() {
               {n.label}
             </Link>
           ))}
-          <span className="hidden items-center gap-1.5 md:flex" title="Coming soon">
+          <span className="hidden items-center gap-1.5 lg:flex" title="Coming soon">
             Templates
             <span className="text-xs text-muted-foreground/70">Soon</span>
           </span>

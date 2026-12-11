@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "select",
+  "title": "Select",
+  "description": "A styled native select with an optional leading icon, in two sizes.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "src/registry/werkui/select.tsx",
+      "content": "import * as React from \"react\";\nimport { ChevronDown } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nexport type SelectProps = Omit<React.ComponentProps<\"select\">, \"size\"> & {\n  /** Height of the control. */\n  size?: \"sm\" | \"md\";\n  /** Icon shown before the value, e.g. a calendar. */\n  icon?: React.ReactNode;\n};\n\n/**\n * A styled native select: keyboard, screen reader and mobile pickers work as the\n * browser provides. Pass <option> elements as children. Give it an aria-label or a <label>.\n */\nexport function Select({ size = \"md\", icon, className, children, ...props }: SelectProps) {\n  return (\n    <div className={cn(\"relative inline-flex max-w-full min-w-0 items-center\", className)}>\n      {icon ? (\n        <span className=\"pointer-events-none absolute left-3 flex size-4 items-center justify-center text-muted-foreground [&>svg]:size-4\">\n          {icon}\n        </span>\n      ) : null}\n      <select\n        className={cn(\n          \"w-full min-w-0 cursor-pointer appearance-none truncate rounded-lg border bg-card pr-9 text-foreground transition-colors hover:bg-accent/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50\",\n          size === \"sm\" ? \"h-8 text-xs\" : \"h-9 text-sm\",\n          icon ? \"pl-9\" : \"pl-3\",\n        )}\n        {...props}\n      >\n        {children}\n      </select>\n      <ChevronDown\n        className=\"pointer-events-none absolute right-3 size-4 text-muted-foreground\"\n        aria-hidden=\"true\"\n      />\n    </div>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}
