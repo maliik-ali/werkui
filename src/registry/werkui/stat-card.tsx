@@ -48,8 +48,8 @@ export type StatCardProps = Omit<React.ComponentProps<"div">, "children"> & {
 /** One metric: label, big value, caption and an optional progress ring. */
 export function StatCard({ label, value, caption, progress, className, ...props }: StatCardProps) {
   return (
-    <div className={cn("flex items-center gap-5", className)} {...props}>
-      <div className="flex flex-col justify-center gap-1">
+    <div className={cn("flex min-w-0 items-center justify-between gap-5", className)} {...props}>
+      <div className="flex min-w-0 flex-col justify-center gap-1">
         <p className="text-base font-medium text-card-foreground">{label}</p>
         <p className="text-[1.6rem] leading-none font-bold text-primary tabular-nums">{value}</p>
         {caption ? <p className="text-[0.79rem] text-muted-foreground">{caption}</p> : null}
@@ -59,12 +59,15 @@ export function StatCard({ label, value, caption, progress, className, ...props 
   );
 }
 
-/** A card surface that lays several stat cards out in a row with even spacing. */
+/**
+ * A card surface for several stat cards. Stacks them with dividers on phones and
+ * places them side by side, in as many equal columns as fit, from the sm breakpoint up.
+ */
 export function StatCardGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       className={cn(
-        "flex flex-wrap items-center justify-between gap-x-10 gap-y-6 rounded-xl border bg-card px-7 py-4 text-card-foreground shadow-sm",
+        "grid min-w-0 grid-cols-1 divide-y rounded-xl border bg-card px-5 py-1 text-card-foreground shadow-sm *:py-4 sm:grid-cols-[repeat(auto-fit,minmax(min(10rem,100%),1fr))] sm:gap-x-8 sm:gap-y-6 sm:divide-y-0 sm:px-7 sm:py-4 sm:*:py-0",
         className,
       )}
       {...props}
