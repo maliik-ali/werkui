@@ -205,6 +205,18 @@
       ]
     },
     {
+      "name": "theme-switcher",
+      "type": "registry:ui",
+      "title": "Theme Switcher",
+      "description": "Pills that pick a brand theme, and a ThemeScope that applies that theme's CSS variables to a part of the page, in light and dark mode.",
+      "files": [
+        {
+          "path": "src/registry/werkui/theme-switcher.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "theme-dashdark",
       "type": "registry:theme",
       "title": "Dashdark theme",

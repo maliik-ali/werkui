@@ -10,6 +10,7 @@ import PricingCardsDemo from "@/registry/werkui/examples/pricing-cards-demo";
 import BarChartCardDemo from "@/registry/werkui/examples/bar-chart-card-demo";
 import StatCardDemo from "@/registry/werkui/examples/stat-card-demo";
 import TestimonialsMarqueeDemo from "@/registry/werkui/examples/testimonials-marquee-demo";
+import ThemeSwitcherDemo from "@/registry/werkui/examples/theme-switcher-demo";
 
 export type PropDoc = { name: string; type: string; default?: string; description: string };
 
@@ -33,6 +34,23 @@ export type RegistryComponent = {
 const f = (slug: string) => `src/registry/werkui/${slug}.tsx`;
 
 export const components: RegistryComponent[] = [
+  {
+    slug: "theme-switcher",
+    title: "Theme Switcher",
+    description: "Pills that pick a brand theme, and a ThemeScope that applies that theme to one part of the page. Pairs with the WerkUI brand themes (Elegant, Shopzy, Dashdark).",
+    category: "Layout",
+    file: f("theme-switcher"),
+    Demo: ThemeSwitcherDemo,
+    isNew: true,
+    props: [
+      { name: "options", type: "{ value: string; label: string; swatch?: string; light?: Record<string, string>; dark?: Record<string, string> }[]", description: "ThemeSwitcher: the themes to choose from. light and dark hold CSS variables without the leading dashes, e.g. { primary: \"#ff8e29\" }." },
+      { name: "value", type: "string", description: "ThemeSwitcher: the selected theme (controlled)." },
+      { name: "defaultValue", type: "string", description: "ThemeSwitcher: the first selected theme when uncontrolled. Defaults to the first option." },
+      { name: "onValueChange", type: "(value: string) => void", description: "ThemeSwitcher: called when the user picks a theme." },
+      { name: "label", type: "string", default: "\"Theme\"", description: "ThemeSwitcher: accessible name of the pill group." },
+      { name: "theme", type: "{ light?: Record<string, string>; dark?: Record<string, string> }", description: "ThemeScope: the theme to apply to its children. Leave empty to keep the page theme." },
+    ],
+  },
   {
     slug: "bar-chart-card",
     title: "Bar Chart Card",
