@@ -121,7 +121,7 @@ export function SidebarSearch({
         type="search"
         placeholder={placeholder}
         aria-label={ariaLabel}
-        className="h-10 w-full min-w-0 rounded-lg border border-sidebar-border bg-sidebar-accent/40 pr-3 pl-9 text-sm text-sidebar-foreground placeholder:text-sidebar-foreground/60 focus-visible:ring-2 focus-visible:ring-sidebar-ring focus-visible:outline-none"
+        className="h-10 w-full min-w-0 rounded-lg border border-sidebar-border bg-sidebar pr-3 pl-9 text-sm text-sidebar-foreground placeholder:text-sidebar-foreground/60 focus-visible:ring-2 focus-visible:ring-sidebar-ring focus-visible:outline-none"
         {...props}
       />
     </div>
@@ -198,7 +198,7 @@ export function SidebarGroup({ label, icon, active, defaultOpen, className, chil
         className={cn(
           itemBase,
           "cursor-pointer list-none [&::-webkit-details-marker]:hidden",
-          active ? "text-sidebar-primary" : "text-sidebar-foreground/75 hover:bg-sidebar-accent/60 hover:text-sidebar-foreground",
+          active ? "text-primary-text" : "text-sidebar-foreground/75 hover:bg-sidebar-accent/60 hover:text-sidebar-foreground",
         )}
       >
         {icon ? <span className="flex size-4 shrink-0 items-center justify-center [&>svg]:size-4 [&>svg]:[stroke-width:1.5]">{icon}</span> : null}

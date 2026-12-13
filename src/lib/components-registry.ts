@@ -159,8 +159,9 @@ export const components: RegistryComponent[] = [
       { name: "icon", type: "ReactNode", description: "Icon before the label." },
       { name: "delta", type: "number", description: "Change in percent. Positive: success badge, negative: destructive badge." },
       { name: "description", type: "ReactNode", description: "Small line under the value." },
-      { name: "action", type: "ReactNode", description: "Element at the top right, e.g. a menu button." },
-      { name: "MetricCardGrid", type: "component", description: "One column on phones, as many 14rem columns as fit above." },
+      { name: "action", type: "ReactNode", description: "Element at the top right, e.g. a menu button. Hidden in the compact variant and when the card is narrower than 13rem." },
+      { name: "variant", type: "\"default\" | \"compact\"", default: "\"default\"", description: "compact stacks the badge under the value and hides the action. The default variant stacks the badge by itself when the card is narrower than 13rem." },
+      { name: "MetricCardGrid", type: "component", description: "Two columns on phones, as many 14rem columns as fit from sm up." },
     ],
   },
   {

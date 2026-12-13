@@ -24,7 +24,7 @@ export function CopyButton({ value, className, label = "Copy" }: { value: string
         className,
       )}
     >
-      {copied ? <Check className="size-4 text-primary" /> : <Copy className="size-4" />}
+      {copied ? <Check className="size-4 text-primary-text" /> : <Copy className="size-4" />}
     </button>
   );
 }

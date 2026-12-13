@@ -80,7 +80,7 @@ export function AreaChartCard({
   const tickValues = Array.from({ length: ticks + 1 }, (_, i) => (top / ticks) * (ticks - i));
 
   return (
-    <div className={cn("min-w-0 rounded-xl border bg-card p-5 text-card-foreground shadow-sm", className)} {...props}>
+    <div className={cn("flex min-w-0 flex-col rounded-xl border bg-card p-5 text-card-foreground shadow-sm", className)} {...props}>
       <div className="flex min-w-0 flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <h3 className="text-sm text-muted-foreground">{title}</h3>
@@ -104,16 +104,20 @@ export function AreaChartCard({
         </div>
       </div>
 
-      <div className="mt-6 flex min-w-0 gap-3">
-        <div className="relative h-60 w-9 shrink-0 text-xs text-muted-foreground" aria-hidden="true">
-          {tickValues.map((v) => (
-            <span key={v} className="absolute right-0 -translate-y-1/2 leading-none tabular-nums" style={{ top: `${(1 - v / top) * 100}%` }}>
-              {formatTick(v)}
-            </span>
-          ))}
+      <div className="mt-6 flex min-w-0 flex-1 gap-3">
+        <div className="flex w-9 shrink-0 flex-col text-xs text-muted-foreground" aria-hidden="true">
+          <div className="relative min-h-60 flex-1">
+            {tickValues.map((v) => (
+              <span key={v} className="absolute right-0 -translate-y-1/2 leading-none tabular-nums" style={{ top: `${(1 - v / top) * 100}%` }}>
+                {formatTick(v)}
+              </span>
+            ))}
+          </div>
+          {/* Same height as the x-axis row, so the labels line up with the grid lines when the card grows. */}
+          <span className="invisible mt-3">0</span>
         </div>
-        <div className="min-w-0 flex-1">
-          <div className="relative h-60">
+        <div className="flex min-w-0 flex-1 flex-col">
+          <div className="relative min-h-60 flex-1">
             {tickValues.map((v) => (
               <div
                 key={v}

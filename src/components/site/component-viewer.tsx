@@ -24,7 +24,7 @@ export function ComponentViewer({
       </TabsList>
       <TabsContent value="preview">
         <div
-          className="relative grid min-h-[22rem] place-items-center overflow-hidden rounded-xl border bg-card p-6 [background-image:radial-gradient(var(--border)_1px,transparent_1px)] [background-size:20px_20px]"
+          className="relative grid min-h-[22rem] place-items-center overflow-hidden rounded-xl border bg-card px-4 pb-6 pt-14 sm:px-6 [background-image:radial-gradient(var(--border)_1px,transparent_1px)] [background-size:20px_20px]"
         >
           <button
             type="button"

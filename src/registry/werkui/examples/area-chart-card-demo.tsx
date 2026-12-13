@@ -10,7 +10,7 @@ export default function AreaChartCardDemo() {
       title="Total revenue"
       value="$240.8K"
       badge={
-        <span className="rounded-md border border-success/30 bg-success/10 px-1.5 py-0.5 text-xs font-medium text-success">
+        <span className="rounded-md bg-success/10 px-1.5 py-0.5 text-xs font-medium text-success">
           +24.6%
         </span>
       }

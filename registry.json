@@ -205,7 +205,7 @@
           "color-success": "var(--success)"
         },
         "light": {
-          "success": "oklch(0.63 0.17 152)"
+          "success": "#15803d"
         },
         "dark": {
           "success": "oklch(0.72 0.17 152)"
@@ -277,8 +277,8 @@
           "color-warning": "var(--warning)"
         },
         "light": {
-          "success": "oklch(0.63 0.17 152)",
-          "warning": "oklch(0.76 0.16 70)"
+          "success": "#15803d",
+          "warning": "#b45309"
         },
         "dark": {
           "success": "oklch(0.72 0.17 152)",
@@ -305,7 +305,18 @@
           "path": "src/registry/werkui/sidebar.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "cssVars": {
+        "theme": {
+          "color-primary-text": "var(--primary-text)"
+        },
+        "light": {
+          "primary-text": "oklch(0.55 0.23 264)"
+        },
+        "dark": {
+          "primary-text": "#7ca3f5"
+        }
+      }
     },
     {
       "name": "page-header",
@@ -345,8 +356,8 @@
           "color-warning": "var(--warning)"
         },
         "light": {
-          "success": "oklch(0.63 0.17 152)",
-          "warning": "oklch(0.76 0.16 70)"
+          "success": "#15803d",
+          "warning": "#b45309"
         },
         "dark": {
           "success": "oklch(0.72 0.17 152)",
