@@ -111,7 +111,7 @@ async function ComponentDetail({ params }: Params) {
                     <p className="font-medium">{n()}. Add the components it builds on</p>
                     <p className="mt-2 text-sm text-muted-foreground">
                       {needs.map((x) => (
-                        <Link key={x.slug} href={`/docs/components/${x.slug}`} className="text-primary underline underline-offset-4">{x.title}</Link>
+                        <Link key={x.slug} href={`/docs/components/${x.slug}`} className="text-primary-text underline underline-offset-4">{x.title}</Link>
                       ))}{" "}
                       must be installed at <code className={inline}>components/ui/</code>.
                     </p>

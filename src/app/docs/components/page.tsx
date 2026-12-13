@@ -20,9 +20,9 @@ export default function ComponentsIndexPage() {
         {sorted.map((c) => (
           <li key={c.slug}>
             <Link href={`/docs/components/${c.slug}`} className="group block">
-              <span className="flex items-center gap-2 text-lg font-medium transition-colors group-hover:text-primary">
+              <span className="flex items-center gap-2 text-lg font-medium transition-colors group-hover:text-primary-text">
                 {c.title}
-                {c.isNew && <span className="text-[11px] font-medium text-primary">New</span>}
+                {c.isNew && <span className="text-[11px] font-medium text-primary-text">New</span>}
               </span>
               <span className="mt-0.5 line-clamp-2 block text-sm text-muted-foreground">{c.description}</span>
             </Link>

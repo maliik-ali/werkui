@@ -101,7 +101,7 @@ export default function HomePage() {
             </div>
           ))}
         </div>
-        <Link href="/docs/components" className="mt-8 inline-flex items-center gap-1 text-sm font-medium text-primary">
+        <Link href="/docs/components" className="mt-8 inline-flex items-center gap-1 text-sm font-medium text-primary-text">
           See all components <ArrowRight className="size-4" />
         </Link>
       </section>

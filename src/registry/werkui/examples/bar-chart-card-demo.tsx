@@ -1,5 +1,5 @@
-import { ChevronDown } from "lucide-react";
 import { BarChartCard } from "@/registry/werkui/bar-chart-card";
+import { Select } from "@/registry/werkui/select";
 
 const data = [
   { label: "Jan", above: 120, below: 71 },
@@ -25,13 +25,10 @@ export default function BarChartCardDemo() {
       belowLabel="Earning"
       data={data}
       action={
-        <button
-          type="button"
-          className="inline-flex items-center gap-2.5 rounded-full px-4 py-1 text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
-        >
-          Month
-          <ChevronDown className="size-4" aria-hidden="true" />
-        </button>
+        <Select aria-label="Period" size="sm" defaultValue="month">
+          <option value="month">Monthly</option>
+          <option value="week">Weekly</option>
+        </Select>
       }
     />
   );

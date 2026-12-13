@@ -16,7 +16,7 @@ function ProgressRing({ value, label }: { value: number; label: string }) {
       className="relative size-[55px] shrink-0"
     >
       <svg viewBox="0 0 55 55" className="size-full -rotate-90" aria-hidden="true">
-        <circle cx="27.5" cy="27.5" r={RADIUS} fill="none" strokeWidth="9" className="stroke-chart-2" />
+        <circle cx="27.5" cy="27.5" r={RADIUS} fill="none" strokeWidth="9" className="stroke-muted" />
         <circle
           cx="27.5"
           cy="27.5"
@@ -27,7 +27,7 @@ function ProgressRing({ value, label }: { value: number; label: string }) {
           className="stroke-primary transition-[stroke-dasharray] duration-700 motion-reduce:transition-none"
         />
       </svg>
-      <span className="absolute inset-0 flex items-center justify-center text-[10px] font-normal text-primary">
+      <span className="absolute inset-0 flex items-center justify-center text-[10px] font-normal text-card-foreground">
         {Math.round(progress)}%
       </span>
     </div>
@@ -51,7 +51,7 @@ export function StatCard({ label, value, caption, progress, className, ...props 
     <div className={cn("flex min-w-0 items-center justify-between gap-5", className)} {...props}>
       <div className="flex min-w-0 flex-col justify-center gap-1">
         <p className="text-base font-medium text-card-foreground">{label}</p>
-        <p className="text-[1.6rem] leading-none font-bold text-primary tabular-nums">{value}</p>
+        <p className="text-[1.6rem] leading-none font-bold text-card-foreground tabular-nums">{value}</p>
         {caption ? <p className="text-[0.79rem] text-muted-foreground">{caption}</p> : null}
       </div>
       {progress !== undefined ? <ProgressRing value={progress} label={label} /> : null}

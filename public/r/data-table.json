@@ -16,8 +16,8 @@
       "color-warning": "var(--warning)"
     },
     "light": {
-      "success": "oklch(0.63 0.17 152)",
-      "warning": "oklch(0.76 0.16 70)"
+      "success": "#15803d",
+      "warning": "#b45309"
     },
     "dark": {
       "success": "oklch(0.72 0.17 152)",
