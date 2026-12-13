@@ -31,7 +31,7 @@ export function DocsNav({ sections }: { sections: DocsNavSection[] }) {
                   >
                     {item.title}
                     {item.isNew && (
-                      <span className="text-[11px] font-medium text-primary">New</span>
+                      <span className="text-[11px] font-medium text-primary-text">New</span>
                     )}
                   </Link>
                 </li>

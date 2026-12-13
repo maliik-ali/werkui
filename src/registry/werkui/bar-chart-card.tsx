@@ -48,7 +48,7 @@ export function BarChartCard({
   for (let v = top; v >= -bottom; v -= step) ticks.push(v);
 
   return (
-    <div className={cn("min-w-0 rounded-xl border bg-card p-4 text-card-foreground shadow-sm", className)} {...props}>
+    <div className={cn("flex min-w-0 flex-col rounded-xl border bg-card p-4 text-card-foreground shadow-sm", className)} {...props}>
       <div className="flex min-h-8 items-center justify-between gap-3">
         <h3 className="text-base font-medium">{title}</h3>
         {action}
@@ -56,31 +56,35 @@ export function BarChartCard({
 
       <ul className="mt-4 flex flex-wrap gap-x-7 gap-y-2 text-sm">
         <li className="flex items-center gap-2.5">
-          <span className="size-3.5 rounded-[3px] bg-chart-2" aria-hidden="true" />
+          <span className="size-2 rounded-full bg-chart-2" aria-hidden="true" />
           {belowLabel}
         </li>
         <li className="flex items-center gap-2.5">
-          <span className="size-3.5 rounded-[3px] bg-chart-1" aria-hidden="true" />
+          <span className="size-2 rounded-full bg-chart-1" aria-hidden="true" />
           {aboveLabel}
         </li>
       </ul>
 
-      <div className="mt-10 overflow-x-auto pb-1">
-      <div className="flex min-w-[26rem] gap-4 sm:gap-6">
-        <div className="relative h-[245px] w-10 shrink-0 text-sm text-muted-foreground" aria-hidden="true">
-          {ticks.map((v) => (
-            <span
-              key={v}
-              className="absolute right-0 -translate-y-1/2 leading-none tabular-nums"
-              style={{ top: `${pct(v)}%` }}
-            >
-              {v === 0 ? "0" : formatTick(v)}
-            </span>
-          ))}
+      <div className="mt-8 flex flex-1 flex-col overflow-x-auto pt-2 pb-1">
+      <div className="flex min-w-[26rem] flex-1 gap-4 sm:gap-6">
+        <div className="flex w-10 shrink-0 flex-col text-sm text-muted-foreground" aria-hidden="true">
+          <div className="relative min-h-[245px] flex-1">
+            {ticks.map((v) => (
+              <span
+                key={v}
+                className="absolute right-0 -translate-y-1/2 leading-none tabular-nums"
+                style={{ top: `${pct(v)}%` }}
+              >
+                {v === 0 ? "0" : formatTick(v)}
+              </span>
+            ))}
+          </div>
+          {/* Same height as the x-axis row, so the labels line up with the grid lines when the card grows. */}
+          <span className="invisible mt-4">0</span>
         </div>
 
-        <div className="min-w-0 flex-1">
-          <div className="relative h-[245px]">
+        <div className="flex min-w-0 flex-1 flex-col">
+          <div className="relative min-h-[245px] flex-1">
             {ticks.map((v) => (
               <div
                 key={v}
