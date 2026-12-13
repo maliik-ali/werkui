@@ -25,7 +25,7 @@ export default function AreaChartCardDemo() {
         { name: "Revenue", values: [42, 61, 55, 88, 120, 96, 125, 140, 118, 172, 205, 238].map((v) => v * 1000) },
         { name: "Expenses", values: [30, 48, 62, 70, 82, 74, 90, 104, 96, 110, 128, 140].map((v) => v * 1000) },
       ]}
-      formatTick={(v) => `${Math.round(v / 1000)}K`}
+      formatTick={(v) => (v === 0 ? "0" : `${Math.round(v / 1000)}K`)}
     />
   );
 }

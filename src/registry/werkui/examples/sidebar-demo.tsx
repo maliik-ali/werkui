@@ -27,11 +27,11 @@ export default function SidebarDemo() {
           <SidebarSearch />
           <SidebarContent>
             <SidebarGroup label="Dashboard" icon={<House />} active defaultOpen>
-              <SidebarItem href="#">All pages</SidebarItem>
               <SidebarItem href="#" active>
-                Reports
+                Overview
               </SidebarItem>
-              <SidebarItem href="#">Products</SidebarItem>
+              <SidebarItem href="#">Sales</SidebarItem>
+              <SidebarItem href="#">E-commerce</SidebarItem>
               <SidebarItem href="#">Tasks</SidebarItem>
             </SidebarGroup>
             <SidebarItem href="#" icon={<Star />}>
@@ -65,7 +65,7 @@ export default function SidebarDemo() {
           </SidebarFooter>
         </Sidebar>
         <main className="flex min-w-0 flex-1 flex-col gap-4 p-4 sm:p-6">
-          <PageHeader titleAs="h2" title="Reports" leading={<SidebarTrigger />} />
+          <PageHeader titleAs="h2" title="Overview" leading={<SidebarTrigger />} />
           <div className="grid min-w-0 flex-1 grid-cols-[repeat(auto-fit,minmax(min(12rem,100%),1fr))] gap-4">
             <div className="rounded-xl border border-dashed bg-card" />
             <div className="rounded-xl border border-dashed bg-card" />
