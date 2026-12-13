@@ -27,7 +27,7 @@ function ProgressRing({ value, label }: { value: number; label: string }) {
           className="stroke-primary transition-[stroke-dasharray] duration-700 motion-reduce:transition-none"
         />
       </svg>
-      <span className="absolute inset-0 flex items-center justify-center text-[10px] font-normal text-card-foreground">
+      <span className="absolute inset-0 flex items-center justify-center text-xs font-normal text-card-foreground">
         {Math.round(progress)}%
       </span>
     </div>
