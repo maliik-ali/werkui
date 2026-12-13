@@ -11,9 +11,18 @@ WerkUI is a **single, standalone open-source component library** for SaaS and ag
 - Money, later: **Pro components and paid templates** in a separate private repo under a commercial license. Free templates and components are the marketing. Do not build the paid side until asked.
 - Templates are built from the components. When a template needs something missing, build it as a new library component first.
 
+## Design language: one product, one brand (decided 2026-12-13)
+
+WerkUI works like Untitled UI: **one product in one WerkUI brand colour**. Every component, every docs preview, every page of werkui.com and every template (dashboard or landing page) is designed and shown in the **WerkUI brand** (the default tokens in `src/app/globals.css`, light and dark). No screen on the site is designed in another brand's colours.
+
+- There are no other brand themes (removed 2026-12-13, in Figma and code). The Figma library has one Brand mode (WerkUI) and a Theme collection with Light and Dark. Do not add `registry:theme` items or a preview theme switcher.
+- A standalone template that needs its own colours gets them later in its own copy (duplicate the finished WerkUI template, change the token values, swap the logo). Nothing is built or designed per brand.
+- Screenshots of the owner's older templates (Dark Admin, Elegant, Shopzy) are a reference for **which screens and components are needed**, never something to copy pixel for pixel or in their colours. Rebuild those screens in the WerkUI design language.
+- A real design difference a template needs becomes a variant of the component, never a colour copy. Give each template a few signature layouts so templates do not all look alike.
+
 ## How to work (the owner's rules)
 
-1. **Code first.** Do not start with a Figma design system. Build each component in code, judge it in the browser, then document it. Figma is only for laying out whole templates, later.
+1. **Figma library, then code, one component at a time.** Build the component in the WerkUI Figma library (WerkUI Brand mode, auto layout, Desktop and Mobile variants), then in code here, then document it. The owner approves each component before the next. Do not make per-template copies of a component, in Figma or in code.
 2. **Follow the existing website design.** Do not redesign the site. Reuse its look: tokens in `src/app/globals.css` (brand blue, orange accent), Geist font, rounded-full pills, bordered `bg-card` cards, dotted preview backdrop, light and dark themes. New pages and chrome should match what is already there.
 3. **Components follow the Magic UI / Kokonut UI pattern:** copy-paste source, animated and polished, installed with `npx shadcn@latest add https://www.werkui.com/r/<slug>.json`.
 4. Recommend, don't survey. Make sensible choices and say what you chose.
@@ -37,7 +46,7 @@ src/components/site/                      site-only chrome (never imported by re
 - **Minimal dependencies.** Allowed: `react`, Tailwind v4, `cn` from `@/lib/utils`, `lucide-react`, and `motion` only when animation needs it. Adding anything else needs a stated reason and an entry in `THIRD-PARTY.md`.
 - **Self-contained.** A registry component must not import from `src/components/site/` or anything outside `src/registry/werkui/`, `@/lib/utils` and `@/components/ui/*`.
 - **Importing another WerkUI component:** use `@/components/ui/<slug>` (where `registry:ui` items install in users' projects), never `@/registry/werkui/...`. `tsconfig.json` maps `@/components/ui/*` to `src/registry/werkui/*` as a fallback so it resolves here. List the other item in `registryDependencies` with its `https://www.werkui.com/r/<slug>.json` URL and in `uses` in `components-registry.ts`. Demos (not shipped) may import from `@/registry/werkui/...`.
-- **One component, many brands.** Never make per-template colour copies of a component. Colour comes only from tokens (`primary`, `chart-1..5`, ...). Templates re-colour through brand themes: `theme-<brand>` items in `registry.json` (type `registry:theme`, `cssVars.light/dark`) that mirror the Brand modes of the WerkUI Figma library (WerkUI, Dashdark, Elegant, Shopzy). A real design difference becomes a variant or a new component.
+- **One component, one brand.** Design and demo every component in the WerkUI brand only (see "Design language"). Never make per-template colour copies. Colour comes only from tokens (`primary`, `chart-1..5`, ...), so every component works in light and dark and a finished template can be re-coloured later by changing token values only. A real design difference becomes a variant or a new component.
 - **Theme tokens only.** Use `bg-card`, `text-muted-foreground`, `bg-primary`, `chart-*` and so on, never hard-coded colours, so every component works in light and dark and inherits the user's theme.
 - **Props:** extend the root element's props, spread the rest, merge `className` with `cn()`. Document every custom prop in `components-registry.ts`.
 - **Accessibility:** semantic elements, visible `focus-visible` styles, respect reduced motion (`motion-reduce:` classes or `useReducedMotion`), no interactive element nested in another (no `<a>` in `<a>`, no `<button>` in `<a>`).
@@ -76,13 +85,13 @@ Everything here is open source (see `THIRD-PARTY.md`). Keep the dependency footp
 
 ## Roadmap
 
-Dashboard category (free, from the owner's Shopzy Figma, file Ii4TBkoG5IDPaKY59QgoGK, Dashboard 1 = node 2232:31253): built stat-card. Next pieces from that frame: revenue bar chart card, donut chart card, customer/product list cards, sidebar, topbar. A chart library (recharts) needs a THIRD-PARTY.md entry. The finished Shopzy template is the paid product. The Elegant kit (FRsKFOgDgn4W0q7EPcNm4k) is also the owner's.
+First paid product: the WerkUI dashboard template, built in the WerkUI brand and released later as Dark Admin Pro (its own colours go into that template's copy, not into the library). The owner's older Figma kits (Dark Admin Toia32mtzRGXb9nkkuWjXB, Shopzy Ii4TBkoG5IDPaKY59QgoGK, Elegant FRsKFOgDgn4W0q7EPcNm4k) are screen references only. Dashboard components built so far: stat-card, bar-chart-card, sidebar, page-header, select, avatar, metric-card, area-chart-card, sparkline-card, gauge-chart-card, progress-list, data-table. A chart library (recharts) needs a THIRD-PARTY.md entry.
 Built: stat-card, navbar, pricing-cards, testimonials-marquee, hero-section, bento-grid, marquee, shimmer-button, announcement-banner, gradient-text.
 Next, in order: faq-accordion, logo-cloud, stats-counter, cta-section, footer, feature-section, animated-beam or similar background effect. Then a first free template assembled from them.
 
 ## Website
 
-Modelled on magicui.design: top announcement bar, header with search (⌘K) and GitHub stars, a docs area with a left sidebar, breadcrumb with previous/next, Preview/Code tabs with a replay button, CLI/Manual install tabs, Usage, Props, and an "On this page" list. Old `/components` URLs redirect to `/docs/components`. The landing page must not show invented testimonials, logos or numbers as if they were real.
+Modelled on magicui.design: top announcement bar, header with search (⌘K) and GitHub stars, a docs area with a left sidebar, breadcrumb with previous/next, Preview/Code tabs with a replay button, CLI/Manual install tabs, Usage, Props, and an "On this page" list. Old `/components` URLs redirect to `/docs/components`. The whole site, including every preview and template showcase, uses the WerkUI brand (see "Design language"). The landing page must not show invented testimonials, logos or numbers as if they were real.
 
 ## Deployment
 
