@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cta-section",
+  "title": "CTA Section",
+  "description": "A closing call to action with a headline, text and buttons, plain or in a tinted panel.",
+  "files": [
+    {
+      "path": "src/registry/werkui/cta-section.tsx",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface CtaSectionProps extends Omit<React.ComponentProps<\"section\">, \"title\"> {\n  title: React.ReactNode;\n  description?: React.ReactNode;\n  /** Buttons or links. */\n  actions?: React.ReactNode;\n  /** \"plain\" sits on the page, \"card\" puts it in a tinted panel. */\n  variant?: \"plain\" | \"card\";\n  /** Text alignment. */\n  align?: \"center\" | \"left\";\n}\n\n/** A closing call to action: a headline, a line of text and buttons. */\nexport function CtaSection({\n  title,\n  description,\n  actions,\n  variant = \"plain\",\n  align = \"center\",\n  className,\n  ...props\n}: CtaSectionProps) {\n  return (\n    <section\n      className={cn(\n        \"flex w-full flex-col gap-8\",\n        align === \"center\" ? \"items-center text-center\" : \"items-start text-left lg:flex-row lg:items-end lg:justify-between\",\n        variant === \"card\" && \"rounded-3xl border bg-muted/50 px-6 py-12 sm:px-12 sm:py-16\",\n        className,\n      )}\n      {...props}\n    >\n      <div className={cn(\"max-w-2xl\", align === \"center\" && \"mx-auto\")}>\n        <h2 className=\"text-balance text-3xl font-semibold tracking-tight sm:text-4xl\">{title}</h2>\n        {description && <p className=\"mt-4 text-balance text-lg text-muted-foreground\">{description}</p>}\n      </div>\n      {actions && <div className=\"flex flex-wrap items-center justify-center gap-3\">{actions}</div>}\n    </section>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

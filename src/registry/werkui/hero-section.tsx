@@ -13,6 +13,8 @@ export interface HeroSectionProps extends Omit<React.ComponentProps<"section">, 
   actions?: React.ReactNode;
   /** Product screenshot or demo rendered below. */
   media?: React.ReactNode;
+  /** "centered" stacks everything in the middle. "split" puts the text on the left and the media on the right from the lg breakpoint. */
+  layout?: "centered" | "split";
 }
 
 export function HeroSection({
@@ -21,6 +23,7 @@ export function HeroSection({
   description,
   actions,
   media,
+  layout = "centered",
   className,
   ...props
 }: HeroSectionProps) {
@@ -30,6 +33,43 @@ export function HeroSection({
     animate: { opacity: 1, y: 0 },
     transition: { duration: 0.5, delay, ease: "easeOut" as const },
   });
+
+  if (layout === "split") {
+    return (
+      <section
+        className={cn(
+          "relative mx-auto grid w-full max-w-7xl grid-cols-[minmax(0,1fr)] items-center gap-12 px-6 py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-8 lg:py-0",
+          className,
+        )}
+        {...props}
+      >
+        <div className="flex min-w-0 flex-col items-start text-left lg:py-24">
+          {announcement && <motion.div {...item(0)}>{announcement}</motion.div>}
+          <motion.h1
+            {...item(0.08)}
+            className="mt-6 text-balance text-4xl font-semibold tracking-tight sm:text-5xl xl:text-6xl"
+          >
+            {title}
+          </motion.h1>
+          {description && (
+            <motion.p {...item(0.16)} className="mt-5 max-w-xl text-pretty text-lg text-muted-foreground sm:text-xl">
+              {description}
+            </motion.p>
+          )}
+          {actions && (
+            <motion.div {...item(0.24)} className="mt-8 flex w-full min-w-0 flex-wrap items-center gap-3">
+              {actions}
+            </motion.div>
+          )}
+        </div>
+        {media && (
+          <motion.div {...item(0.34)} className="relative min-w-0 lg:h-full">
+            {media}
+          </motion.div>
+        )}
+      </section>
+    );
+  }
 
   return (
     <section

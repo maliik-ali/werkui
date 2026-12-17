@@ -21,6 +21,14 @@ import SidebarDemo from "@/registry/werkui/examples/sidebar-demo";
 import StatCardDemo from "@/registry/werkui/examples/stat-card-demo";
 import NumberTickerDemo from "@/registry/werkui/examples/number-ticker-demo";
 import TestimonialsMarqueeDemo from "@/registry/werkui/examples/testimonials-marquee-demo";
+import SectionHeaderDemo from "@/registry/werkui/examples/section-header-demo";
+import WordRotateDemo from "@/registry/werkui/examples/word-rotate-demo";
+import TiltedShowcaseDemo from "@/registry/werkui/examples/tilted-showcase-demo";
+import StatsGridDemo from "@/registry/werkui/examples/stats-grid-demo";
+import FeatureCardsDemo from "@/registry/werkui/examples/feature-cards-demo";
+import LogoCloudDemo from "@/registry/werkui/examples/logo-cloud-demo";
+import FaqAccordionDemo from "@/registry/werkui/examples/faq-accordion-demo";
+import CtaSectionDemo from "@/registry/werkui/examples/cta-section-demo";
 
 export type PropDoc = { name: string; type: string; default?: string; description: string };
 
@@ -311,7 +319,8 @@ export const components: RegistryComponent[] = [
       { name: "title", type: "ReactNode", description: "The headline." },
       { name: "description", type: "ReactNode", description: "Supporting copy." },
       { name: "actions", type: "ReactNode", description: "Buttons or links under the copy." },
-      { name: "media", type: "ReactNode", description: "Product screenshot or demo below." },
+      { name: "media", type: "ReactNode", description: "Product screenshot or demo. Below the text when centered, on the right when split." },
+      { name: "layout", type: '"centered" | "split"', default: '"centered"', description: "split puts the text on the left and the media on the right from the lg breakpoint." },
     ],
   },
   {
@@ -398,6 +407,123 @@ export const components: RegistryComponent[] = [
       { name: "locale", type: "string", default: "\"en-US\"", description: "Locale for formatting. Fixed by default so server and client render the same text." },
       { name: "prefix", type: "ReactNode", description: "Shown before the number." },
       { name: "suffix", type: "ReactNode", description: "Shown after the number, e.g. \"+\"." },
+    ],
+  },
+  {
+    slug: "tilted-showcase",
+    title: "Tilted Showcase",
+    description: "A wall of screens in columns on a tilted 3D plane. Columns drift in opposite directions and fade at the edges. Made for hero media.",
+    category: "Sections",
+    file: f("tilted-showcase"),
+    Demo: TiltedShowcaseDemo,
+    uses: ["marquee"],
+    isNew: true,
+    props: [
+      { name: "items", type: "ReactNode[]", description: "Screens or cards to show, dealt into columns in order." },
+      { name: "columns", type: "number", default: "3", description: "Number of columns." },
+      { name: "duration", type: "number", default: "60", description: "Seconds for one loop of the first column. Each next column is 8s slower." },
+    ],
+  },
+  {
+    slug: "stats-grid",
+    title: "Stats Grid",
+    description: "Large brand-coloured numbers that count up on scroll, each with a title and a line of text.",
+    category: "Sections",
+    file: f("stats-grid"),
+    Demo: StatsGridDemo,
+    uses: ["number-ticker"],
+    isNew: true,
+    props: [
+      { name: "items", type: "{ value: number; prefix?: string; suffix?: string; format?: Intl.NumberFormatOptions; title: ReactNode; description?: ReactNode }[]", description: "One entry per stat. The grid wraps to fit, one column on phones." },
+    ],
+  },
+  {
+    slug: "feature-cards",
+    title: "Feature Cards",
+    description: "A responsive grid of bordered cards with optional media, an icon, a title, text and a link row.",
+    category: "Sections",
+    file: f("feature-cards"),
+    Demo: FeatureCardsDemo,
+    dependencies: ["lucide-react"],
+    isNew: true,
+    props: [
+      { name: "items", type: "FeatureCardItem[]", description: "Cards with title, description and optional href, linkLabel, icon, media and badge. With href the whole card is one link." },
+      { name: "minCardWidth", type: "number", default: "17", description: "Minimum card width in rem before the grid wraps." },
+    ],
+  },
+  {
+    slug: "logo-cloud",
+    title: "Logo Cloud",
+    description: "A centered, wrapping row of muted logos under a short line of text.",
+    category: "Sections",
+    file: f("logo-cloud"),
+    Demo: LogoCloudDemo,
+    isNew: true,
+    props: [
+      { name: "title", type: "ReactNode", description: "Line above the logos." },
+      { name: "logos", type: "ReactNode[]", description: "SVGs, images or wordmarks. Give each an accessible name." },
+    ],
+  },
+  {
+    slug: "faq-accordion",
+    title: "FAQ Accordion",
+    description: "Questions and answers on native details and summary. Works without JavaScript and with the keyboard.",
+    category: "Sections",
+    file: f("faq-accordion"),
+    Demo: FaqAccordionDemo,
+    dependencies: ["lucide-react"],
+    isNew: true,
+    props: [
+      { name: "items", type: "{ question: ReactNode; answer: ReactNode }[]", description: "The questions and answers." },
+      { name: "exclusive", type: "boolean", default: "true", description: "Only one answer open at a time." },
+      { name: "defaultOpen", type: "number", description: "Index of the item open on first render." },
+    ],
+  },
+  {
+    slug: "cta-section",
+    title: "CTA Section",
+    description: "A closing call to action with a headline, text and buttons, plain or in a tinted panel.",
+    category: "Sections",
+    file: f("cta-section"),
+    Demo: CtaSectionDemo,
+    isNew: true,
+    props: [
+      { name: "title", type: "ReactNode", description: "The headline." },
+      { name: "description", type: "ReactNode", description: "Supporting line." },
+      { name: "actions", type: "ReactNode", description: "Buttons or links." },
+      { name: "variant", type: '"plain" | "card"', default: '"plain"', description: "card puts it in a tinted, rounded panel." },
+      { name: "align", type: '"center" | "left"', default: '"center"', description: "left puts the actions next to the text on large screens." },
+    ],
+  },
+  {
+    slug: "section-header",
+    title: "Section Header",
+    description: "Eyebrow, title and supporting text that open a page section, with an optional icon tile.",
+    category: "Text",
+    file: f("section-header"),
+    Demo: SectionHeaderDemo,
+    isNew: true,
+    props: [
+      { name: "eyebrow", type: "ReactNode", description: "Small brand-coloured label above the title." },
+      { name: "icon", type: "ReactNode", description: "Icon in a raised tile above the eyebrow." },
+      { name: "title", type: "ReactNode", description: "The heading." },
+      { name: "description", type: "ReactNode", description: "Supporting text." },
+      { name: "align", type: '"center" | "left"', default: '"center"', description: "Text alignment." },
+      { name: "as", type: '"h1" | "h2" | "h3"', default: '"h2"', description: "Heading element." },
+    ],
+  },
+  {
+    slug: "word-rotate",
+    title: "Word Rotate",
+    description: "Cycles through words in place with a short slide. Reserves the width of the longest word so lines do not jump.",
+    category: "Text",
+    file: f("word-rotate"),
+    Demo: WordRotateDemo,
+    dependencies: ["motion"],
+    isNew: true,
+    props: [
+      { name: "words", type: "string[]", description: "Words or short phrases shown in turn." },
+      { name: "interval", type: "number", default: "2.5", description: "Seconds each word stays on screen." },
     ],
   },
 ];

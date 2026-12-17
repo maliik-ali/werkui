@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "word-rotate",
+  "title": "Word Rotate",
+  "description": "Cycles through words in place with a short slide, for rotating headlines.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "src/registry/werkui/word-rotate.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { AnimatePresence, motion, useReducedMotion } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface WordRotateProps extends Omit<React.ComponentProps<\"span\">, \"children\"> {\n  /** Words or short phrases shown one after another. */\n  words: string[];\n  /** Seconds each word stays on screen. */\n  interval?: number;\n}\n\n/**\n * Cycles through words in place with a short slide. Screen readers hear the\n * full list once instead of every change. With reduced motion the first word\n * stays put.\n */\nexport function WordRotate({ words, interval = 2.5, className, ...props }: WordRotateProps) {\n  const reduce = useReducedMotion();\n  const [index, setIndex] = React.useState(0);\n\n  React.useEffect(() => {\n    if (reduce || words.length < 2) return;\n    const id = window.setInterval(() => setIndex((i) => (i + 1) % words.length), interval * 1000);\n    return () => window.clearInterval(id);\n  }, [reduce, words.length, interval]);\n\n  return (\n    <span className={cn(\"relative inline-grid overflow-hidden align-bottom\", className)} {...props}>\n      <span className=\"sr-only\">{words.join(\", \")}</span>\n      {/* Reserve the width of the longest word so the line does not jump. */}\n      <span aria-hidden className=\"invisible col-start-1 row-start-1\">\n        {words.reduce((a, b) => (b.length > a.length ? b : a), \"\")}\n      </span>\n      <AnimatePresence mode=\"popLayout\" initial={false}>\n        <motion.span\n          key={words[index]}\n          aria-hidden\n          className=\"col-start-1 row-start-1\"\n          initial={{ y: \"100%\", opacity: 0 }}\n          animate={{ y: \"0%\", opacity: 1 }}\n          exit={{ y: \"-100%\", opacity: 0 }}\n          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}\n        >\n          {words[index]}\n        </motion.span>\n      </AnimatePresence>\n    </span>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}
