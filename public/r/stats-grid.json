@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "stats-grid",
+  "title": "Stats Grid",
+  "description": "Large brand-coloured numbers that count up on scroll, each with a title and a line of text.",
+  "registryDependencies": [
+    "https://www.werkui.com/r/number-ticker.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/werkui/stats-grid.tsx",
+      "content": "import * as React from \"react\";\nimport { NumberTicker } from \"@/components/ui/number-ticker\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface StatItem {\n  /** The number to count up to. */\n  value: number;\n  prefix?: string;\n  suffix?: string;\n  /** Intl.NumberFormat options, e.g. { notation: \"compact\" }. */\n  format?: Intl.NumberFormatOptions;\n  title: React.ReactNode;\n  description?: React.ReactNode;\n}\n\nexport interface StatsGridProps extends React.ComponentProps<\"dl\"> {\n  items: StatItem[];\n}\n\n/** Large brand-coloured numbers that count up on scroll, each with a title and a line of text. */\nexport function StatsGrid({ items, className, ...props }: StatsGridProps) {\n  return (\n    <dl\n      className={cn(\"grid w-full grid-cols-[repeat(auto-fit,minmax(min(13rem,100%),1fr))] gap-x-8 gap-y-10\", className)}\n      {...props}\n    >\n      {items.map((item, i) => (\n        <div key={i} className=\"flex min-w-0 flex-col\">\n          <dd className=\"order-1 text-5xl font-semibold tracking-tight text-primary-text sm:text-6xl\">\n            <NumberTicker\n              value={item.value}\n              prefix={item.prefix}\n              suffix={item.suffix}\n              format={item.format}\n              delay={i * 0.1}\n              duration={1.4}\n            />\n          </dd>\n          <dt className=\"order-2 mt-4 text-lg font-semibold\">{item.title}</dt>\n          {item.description && <dd className=\"order-3 mt-2 text-muted-foreground\">{item.description}</dd>}\n        </div>\n      ))}\n    </dl>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

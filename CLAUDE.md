@@ -86,8 +86,8 @@ Everything here is open source (see `THIRD-PARTY.md`). Keep the dependency footp
 ## Roadmap
 
 First paid product: the WerkUI dashboard template, built in the WerkUI brand and released later as Dark Admin Pro (its own colours go into that template's copy, not into the library). The owner's older Figma kits (Dark Admin Toia32mtzRGXb9nkkuWjXB, Shopzy Ii4TBkoG5IDPaKY59QgoGK, Elegant FRsKFOgDgn4W0q7EPcNm4k) are screen references only. Dashboard components built so far: stat-card, bar-chart-card, sidebar, page-header, select, avatar, metric-card, area-chart-card, sparkline-card, gauge-chart-card, progress-list, data-table. A chart library (recharts) needs a THIRD-PARTY.md entry.
-Built: stat-card, navbar, pricing-cards, testimonials-marquee, hero-section, bento-grid, marquee, shimmer-button, announcement-banner, gradient-text.
-Next, in order: faq-accordion, logo-cloud, stats-counter, cta-section, footer, feature-section, animated-beam or similar background effect. Then a first free template assembled from them.
+Built: stat-card, navbar, pricing-cards, testimonials-marquee, hero-section (centered + split), bento-grid, marquee, shimmer-button, announcement-banner, gradient-text, number-ticker, section-header, word-rotate, tilted-showcase, stats-grid, feature-cards, logo-cloud, faq-accordion, cta-section. The landing page (2026-12-17) follows untitledui.com in structure only.
+Next, in order: footer, animated-beam or similar background effect. Then a first free template assembled from them.
 
 ## Website
 
