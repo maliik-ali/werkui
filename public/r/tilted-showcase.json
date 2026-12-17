@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tilted-showcase",
+  "title": "Tilted Showcase",
+  "description": "A wall of screens in columns on a tilted 3D plane, drifting up and down. Made for hero sections.",
+  "registryDependencies": [
+    "https://www.werkui.com/r/marquee.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/werkui/tilted-showcase.tsx",
+      "content": "import * as React from \"react\";\nimport { Marquee } from \"@/components/ui/marquee\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface TiltedShowcaseProps extends React.ComponentProps<\"div\"> {\n  /** Screens or cards to show. They are dealt into columns in order. */\n  items: React.ReactNode[];\n  /** Number of columns. */\n  columns?: number;\n  /** Seconds for one full loop of a column. */\n  duration?: number;\n}\n\n/**\n * A wall of screens laid out in columns on a tilted 3D plane. Columns drift up\n * and down in opposite directions and fade out at the edges. Decorative only:\n * the content is hidden from screen readers and can't be focused. Motion stops\n * when the user prefers reduced motion.\n */\nexport function TiltedShowcase({ items, columns = 3, duration = 60, className, style, ...props }: TiltedShowcaseProps) {\n  const cols = Array.from({ length: columns }, (_, c) => items.filter((_, i) => i % columns === c));\n\n  return (\n    <div\n      inert\n      aria-hidden\n      className={cn(\n        \"pointer-events-none relative h-full min-h-[28rem] w-full overflow-hidden [perspective:1600px]\",\n        \"[mask-composite:intersect] [mask-image:linear-gradient(to_bottom,transparent,black_12%,black_88%,transparent),linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]\",\n        className,\n      )}\n      style={style}\n      {...props}\n    >\n      <div\n        className=\"absolute left-1/2 top-1/2 grid w-[150%] gap-4 [transform-style:preserve-3d] [transform:translate(-50%,-50%)_rotateX(28deg)_rotateZ(-22deg)_skewX(8deg)]\"\n        style={{ gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))` }}\n      >\n        {cols.map((col, c) => (\n          <Marquee\n            key={c}\n            vertical\n            repeat={2}\n            reverse={c % 2 === 1}\n            className=\"h-[140%] p-0 [--gap:1rem]\"\n            style={{ \"--duration\": `${duration + c * 8}s` } as React.CSSProperties}\n          >\n            {col.map((item, i) => (\n              <div\n                key={i}\n                className=\"overflow-hidden rounded-xl border bg-card shadow-[0_2px_4px_rgba(0,0,0,0.04),0_12px_32px_-12px_rgba(0,0,0,0.18)]\"\n              >\n                {item}\n              </div>\n            ))}\n          </Marquee>\n        ))}\n      </div>\n    </div>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "logo-cloud",
+  "title": "Logo Cloud",
+  "description": "A centered, wrapping row of muted logos under a short line of text.",
+  "files": [
+    {
+      "path": "src/registry/werkui/logo-cloud.tsx",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface LogoCloudProps extends Omit<React.ComponentProps<\"section\">, \"title\"> {\n  /** Line above the logos, e.g. \"Trusted by teams at\". */\n  title?: React.ReactNode;\n  /** Logos as SVGs, images or wordmarks. Give each an accessible name. */\n  logos: React.ReactNode[];\n}\n\n/** A centered, wrapping row of muted logos under a short line of text. */\nexport function LogoCloud({ title, logos, className, ...props }: LogoCloudProps) {\n  return (\n    <section className={cn(\"w-full text-center\", className)} {...props}>\n      {title && <p className=\"text-sm text-muted-foreground sm:text-base\">{title}</p>}\n      <ul className=\"mx-auto mt-6 flex max-w-5xl flex-wrap items-center justify-center gap-x-10 gap-y-6 sm:gap-x-12\">\n        {logos.map((logo, i) => (\n          <li\n            key={i}\n            className=\"flex h-8 items-center text-muted-foreground opacity-80 grayscale transition hover:text-foreground hover:opacity-100 hover:grayscale-0 [&_img]:h-full [&_img]:w-auto [&_svg]:h-full [&_svg]:w-auto\"\n          >\n            {logo}\n          </li>\n        ))}\n      </ul>\n    </section>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

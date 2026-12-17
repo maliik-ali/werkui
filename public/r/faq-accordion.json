@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "faq-accordion",
+  "title": "FAQ Accordion",
+  "description": "Questions and answers on native details and summary, one open at a time.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "src/registry/werkui/faq-accordion.tsx",
+      "content": "import * as React from \"react\";\nimport { Plus } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface FaqItem {\n  question: React.ReactNode;\n  answer: React.ReactNode;\n}\n\nexport interface FaqAccordionProps extends React.ComponentProps<\"div\"> {\n  items: FaqItem[];\n  /** Only one answer open at a time. */\n  exclusive?: boolean;\n  /** Index of the item open on first render. */\n  defaultOpen?: number;\n}\n\n/**\n * Questions and answers built on native details and summary, so it works\n * without JavaScript and with the keyboard out of the box.\n */\nexport function FaqAccordion({ items, exclusive = true, defaultOpen, className, ...props }: FaqAccordionProps) {\n  const name = React.useId();\n  return (\n    <div className={cn(\"w-full divide-y border-y\", className)} {...props}>\n      {items.map((item, i) => (\n        <details key={i} name={exclusive ? name : undefined} open={i === defaultOpen} className=\"group\">\n          <summary className=\"flex cursor-pointer list-none items-start justify-between gap-6 py-6 text-left text-lg font-medium outline-none focus-visible:rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden\">\n            {item.question}\n            <span\n              aria-hidden\n              className=\"mt-0.5 grid size-6 shrink-0 place-items-center rounded-full border-[1.5px] border-muted-foreground/60 text-muted-foreground transition-transform group-open:rotate-45 motion-reduce:transition-none\"\n            >\n              <Plus className=\"size-3.5\" strokeWidth={2.5} />\n            </span>\n          </summary>\n          <div className=\"-mt-2 pb-6 pr-12 text-muted-foreground\">{item.answer}</div>\n        </details>\n      ))}\n    </div>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

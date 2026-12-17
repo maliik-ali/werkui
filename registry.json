@@ -397,6 +397,117 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "section-header",
+      "type": "registry:ui",
+      "title": "Section Header",
+      "description": "Eyebrow, title and supporting text that open a page section, centered or left aligned.",
+      "files": [
+        {
+          "path": "src/registry/werkui/section-header.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "word-rotate",
+      "type": "registry:ui",
+      "title": "Word Rotate",
+      "description": "Cycles through words in place with a short slide, for rotating headlines.",
+      "files": [
+        {
+          "path": "src/registry/werkui/word-rotate.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "motion"
+      ]
+    },
+    {
+      "name": "tilted-showcase",
+      "type": "registry:component",
+      "title": "Tilted Showcase",
+      "description": "A wall of screens in columns on a tilted 3D plane, drifting up and down. Made for hero sections.",
+      "files": [
+        {
+          "path": "src/registry/werkui/tilted-showcase.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "https://www.werkui.com/r/marquee.json"
+      ]
+    },
+    {
+      "name": "stats-grid",
+      "type": "registry:component",
+      "title": "Stats Grid",
+      "description": "Large brand-coloured numbers that count up on scroll, each with a title and a line of text.",
+      "files": [
+        {
+          "path": "src/registry/werkui/stats-grid.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": [
+        "https://www.werkui.com/r/number-ticker.json"
+      ]
+    },
+    {
+      "name": "feature-cards",
+      "type": "registry:component",
+      "title": "Feature Cards",
+      "description": "A responsive grid of bordered cards with optional media, an icon, a title, text and a link row.",
+      "files": [
+        {
+          "path": "src/registry/werkui/feature-cards.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "logo-cloud",
+      "type": "registry:component",
+      "title": "Logo Cloud",
+      "description": "A centered, wrapping row of muted logos under a short line of text.",
+      "files": [
+        {
+          "path": "src/registry/werkui/logo-cloud.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "faq-accordion",
+      "type": "registry:component",
+      "title": "FAQ Accordion",
+      "description": "Questions and answers on native details and summary, one open at a time.",
+      "files": [
+        {
+          "path": "src/registry/werkui/faq-accordion.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "dependencies": [
+        "lucide-react"
+      ]
+    },
+    {
+      "name": "cta-section",
+      "type": "registry:component",
+      "title": "CTA Section",
+      "description": "A closing call to action with a headline, text and buttons, plain or in a tinted panel.",
+      "files": [
+        {
+          "path": "src/registry/werkui/cta-section.tsx",
+          "type": "registry:component"
+        }
+      ]
     }
   ]
 }
