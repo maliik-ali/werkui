@@ -19,6 +19,7 @@ import PageHeaderDemo from "@/registry/werkui/examples/page-header-demo";
 import SelectDemo from "@/registry/werkui/examples/select-demo";
 import SidebarDemo from "@/registry/werkui/examples/sidebar-demo";
 import StatCardDemo from "@/registry/werkui/examples/stat-card-demo";
+import NumberTickerDemo from "@/registry/werkui/examples/number-ticker-demo";
 import TestimonialsMarqueeDemo from "@/registry/werkui/examples/testimonials-marquee-demo";
 
 export type PropDoc = { name: string; type: string; default?: string; description: string };
@@ -378,6 +379,26 @@ export const components: RegistryComponent[] = [
     file: f("gradient-text"),
     Demo: GradientTextDemo,
     props: [{ name: "className", type: "string", description: "Extra classes, e.g. to change the font size." }],
+  },
+  {
+    slug: "number-ticker",
+    title: "Number Ticker",
+    description: "Counts a number up when it scrolls into view. Formats with Intl (currency, compact, percent), keeps digits steady with tabular figures and shows the final value at once for reduced motion.",
+    category: "Text",
+    file: f("number-ticker"),
+    Demo: NumberTickerDemo,
+    dependencies: ["motion"],
+    isNew: true,
+    props: [
+      { name: "value", type: "number", description: "The number to count up to." },
+      { name: "from", type: "number", default: "0", description: "The number to start from." },
+      { name: "duration", type: "number", default: "1", description: "Length of the count in seconds." },
+      { name: "delay", type: "number", default: "0", description: "Seconds to wait after the number scrolls into view. Use it to stagger several tickers." },
+      { name: "format", type: "Intl.NumberFormatOptions", description: "Number format, e.g. { notation: \"compact\" } for 482.6K, { style: \"percent\" } or { style: \"currency\", currency: \"USD\" }." },
+      { name: "locale", type: "string", default: "\"en-US\"", description: "Locale for formatting. Fixed by default so server and client render the same text." },
+      { name: "prefix", type: "ReactNode", description: "Shown before the number." },
+      { name: "suffix", type: "ReactNode", description: "Shown after the number, e.g. \"+\"." },
+    ],
   },
 ];
 
