@@ -382,6 +382,21 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "number-ticker",
+      "type": "registry:ui",
+      "title": "Number Ticker",
+      "description": "Counts a number up when it scrolls into view, with Intl formatting and reduced-motion support.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/number-ticker.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }
