@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "number-ticker",
+  "title": "Number Ticker",
+  "description": "Counts a number up when it scrolls into view, with Intl formatting and reduced-motion support.",
+  "dependencies": [
+    "motion"
+  ],
+  "files": [
+    {
+      "path": "src/registry/werkui/number-ticker.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { animate, useInView, useReducedMotion } from \"motion/react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface NumberTickerProps extends Omit<React.ComponentProps<\"span\">, \"children\" | \"prefix\"> {\n  /** The number to count up to. */\n  value: number;\n  /** The number to start from. */\n  from?: number;\n  /** Length of the count in seconds. */\n  duration?: number;\n  /** Wait this many seconds after the number scrolls into view. */\n  delay?: number;\n  /** Intl.NumberFormat options, e.g. { notation: \"compact\" } for 482.6K or { style: \"percent\" }. */\n  format?: Intl.NumberFormatOptions;\n  /** Locale for formatting. Fixed by default so server and client render the same text. */\n  locale?: string;\n  /** Text before the number, e.g. \"$\". */\n  prefix?: React.ReactNode;\n  /** Text after the number, e.g. \"+\". */\n  suffix?: React.ReactNode;\n}\n\n/**\n * Counts a number up when it scrolls into view. Plays once, uses tabular\n * figures so digits do not jump, and shows the final value at once when the\n * user prefers reduced motion. Screen readers only hear the final value.\n */\nexport function NumberTicker({\n  value,\n  from = 0,\n  duration = 1,\n  delay = 0,\n  format,\n  locale = \"en-US\",\n  prefix,\n  suffix,\n  className,\n  ...props\n}: NumberTickerProps) {\n  const ref = React.useRef<HTMLSpanElement>(null);\n  const inView = useInView(ref, { once: true, margin: \"0px 0px -10% 0px\" });\n  const reduce = useReducedMotion();\n  const formatKey = JSON.stringify(format ?? {});\n  const formatter = React.useMemo(\n    () => new Intl.NumberFormat(locale, JSON.parse(formatKey) as Intl.NumberFormatOptions),\n    [locale, formatKey],\n  );\n\n  React.useEffect(() => {\n    const el = ref.current;\n    if (!el) return;\n    if (reduce) {\n      el.textContent = formatter.format(value);\n      return;\n    }\n    if (!inView) return;\n    const controls = animate(from, value, {\n      duration,\n      delay,\n      ease: [0.16, 1, 0.3, 1],\n      onUpdate: (latest) => {\n        el.textContent = formatter.format(latest);\n      },\n    });\n    return () => controls.stop();\n  }, [inView, reduce, from, value, duration, delay, formatter]);\n\n  return (\n    <span className={cn(\"inline-flex items-baseline tabular-nums\", className)} {...props}>\n      <span aria-hidden=\"true\">\n        {prefix}\n        <span ref={ref}>{formatter.format(from)}</span>\n        {suffix}\n      </span>\n      <span className=\"sr-only\">\n        {prefix}\n        {formatter.format(value)}\n        {suffix}\n      </span>\n    </span>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}
