@@ -1,26 +1,27 @@
 import Link from "next/link";
-import { ArrowRight, Blocks, Copy, Eye, LayoutTemplate, Moon, PenTool, Wand2 } from "lucide-react";
+import { ArrowRight, Blocks, BookOpen, Copy, Eye, LayoutTemplate, Moon, PenTool, Wand2 } from "lucide-react";
 import { glassButton, lightButton, outlineButton, primaryButton } from "@/components/site/buttons";
 import { CardPreview } from "@/components/site/card-preview";
 import { InstallCommand } from "@/components/site/install-command";
-import { TemplateShot } from "@/components/site/template-shot";
 import { components, getComponent } from "@/lib/components-registry";
 import { installCommand } from "@/lib/site";
 import { toGalleryItem } from "@/lib/template-items";
 import { templates } from "@/lib/templates";
+import { AnnouncementBanner } from "@/registry/werkui/announcement-banner";
 import { CtaSection } from "@/registry/werkui/cta-section";
 import BarChartCardDemo from "@/registry/werkui/examples/bar-chart-card-demo";
 import GaugeChartCardDemo from "@/registry/werkui/examples/gauge-chart-card-demo";
+import { demoBlocks } from "@/registry/werkui/examples/page-assembler-demo";
 import ShimmerButtonDemo from "@/registry/werkui/examples/shimmer-button-demo";
 import SparklineCardDemo from "@/registry/werkui/examples/sparkline-card-demo";
 import StatCardDemo from "@/registry/werkui/examples/stat-card-demo";
 import { FaqAccordion } from "@/registry/werkui/faq-accordion";
 import { FeatureSteps } from "@/registry/werkui/feature-steps";
 import { FeatureTabs } from "@/registry/werkui/feature-tabs";
-import { GradientPanel } from "@/registry/werkui/gradient-panel";
 import { GridFrame, GridFrameDivider } from "@/registry/werkui/grid-frame";
 import { HeroSection } from "@/registry/werkui/hero-section";
 import { LogoCloud } from "@/registry/werkui/logo-cloud";
+import { PageAssembler } from "@/registry/werkui/page-assembler";
 import { SectionHeader } from "@/registry/werkui/section-header";
 import { StatsGrid } from "@/registry/werkui/stats-grid";
 import { TemplateGallery } from "@/registry/werkui/template-gallery";
@@ -46,42 +47,38 @@ export default function HomePage() {
 
   return (
     <>
-      <div className="px-2 pt-2 sm:px-4 sm:pt-4">
-        <GradientPanel className="rounded-[2rem] sm:rounded-[3rem]">
-          <HeroSection
-            tone="inverted"
-            className="max-w-6xl px-4 pb-0 pt-16 sm:px-6 sm:pt-24"
-            title="Page components you copy into your code"
-            description="WerkUI is a free React and Tailwind library for SaaS and agency landing pages and dashboards. Install any block with one command and make it yours."
-            actions={
-              <div className="flex w-full min-w-0 flex-col items-center gap-5">
-                <div className="flex flex-wrap justify-center gap-3">
-                  <Link href="/docs/components" className={lightButton}>
-                    Browse components
-                  </Link>
-                  <Link href="/templates" className={glassButton}>
-                    See templates
-                  </Link>
-                </div>
-                <div className="w-full max-w-2xl text-left text-foreground">
-                  <InstallCommand command={installCommand("stat-card")} />
-                </div>
+      <div className="overflow-hidden border-b">
+        <HeroSection
+          layout="split"
+          className="max-w-6xl"
+          announcement={
+            <AnnouncementBanner href="/docs/components/page-assembler" badge="New">
+              Page Assembler is here
+            </AnnouncementBanner>
+          }
+          title="Page components you copy into your code"
+          description="WerkUI is a free React and Tailwind library for SaaS and agency landing pages and dashboards. Install any block with one command and make it yours."
+          actions={
+            <div className="flex w-full min-w-0 flex-col gap-6">
+              <div className="flex flex-wrap gap-3">
+                <Link href="/docs/components" className={primaryButton}>
+                  Browse components <ArrowRight />
+                </Link>
+                <Link href="/docs/installation" className={outlineButton}>
+                  <BookOpen /> Installation
+                </Link>
               </div>
-            }
-            media={
-              <div className="rounded-t-3xl border border-b-0 border-primary-foreground/30 bg-primary-foreground/20 p-2 pb-0 sm:rounded-t-[2rem] sm:p-3 sm:pb-0">
-                <div className="aspect-[4/3] overflow-hidden rounded-t-2xl bg-background sm:aspect-[16/9] sm:rounded-t-3xl">
-                  <TemplateShot
-                    slug="admin-dashboard"
-                    title="Admin dashboard"
-                    sizes="(min-width: 1152px) 1100px, 95vw"
-                    className="w-[180%] max-w-none sm:w-full"
-                  />
-                </div>
+              <div className="w-full max-w-xl">
+                <InstallCommand command={installCommand("stat-card")} />
               </div>
-            }
-          />
-        </GradientPanel>
+            </div>
+          }
+          media={
+            <div className="lg:flex lg:h-full lg:items-center lg:py-16">
+              <PageAssembler blocks={demoBlocks} canvasClassName="h-[26rem] sm:h-[32rem]" />
+            </div>
+          }
+        />
       </div>
 
       <section className="mx-auto max-w-6xl px-6 py-24 sm:py-32">

@@ -31,6 +31,7 @@ import FaqAccordionDemo from "@/registry/werkui/examples/faq-accordion-demo";
 import CtaSectionDemo from "@/registry/werkui/examples/cta-section-demo";
 import GradientPanelDemo from "@/registry/werkui/examples/gradient-panel-demo";
 import GridFrameDemo from "@/registry/werkui/examples/grid-frame-demo";
+import PageAssemblerDemo from "@/registry/werkui/examples/page-assembler-demo";
 import SelectionTextDemo from "@/registry/werkui/examples/selection-text-demo";
 import TemplateGalleryDemo from "@/registry/werkui/examples/template-gallery-demo";
 import FeatureTabsDemo from "@/registry/werkui/examples/feature-tabs-demo";
@@ -560,6 +561,22 @@ export const components: RegistryComponent[] = [
     props: [
       { name: "className", type: "string", description: "GridFrame wraps a section. Set the padding here." },
       { name: "GridFrameDivider", type: "component", description: "The hatched band. Place it between two GridFrame sections." },
+    ],
+  },
+  {
+    slug: "page-assembler",
+    title: "Page Assembler",
+    description: "A page that builds itself block by block with the install command for each one. Chips add and remove blocks.",
+    category: "Sections",
+    file: f("page-assembler"),
+    Demo: PageAssemblerDemo,
+    dependencies: ["lucide-react", "motion"],
+    isNew: true,
+    props: [
+      { name: "blocks", type: "PageBlock[]", description: "Page sections from top to bottom: name, content and an optional command." },
+      { name: "interval", type: "number", default: "1", description: "Seconds between two blocks." },
+      { name: "pageWidth", type: "number", default: "860", description: "Width in pixels the page is laid out at before it is scaled to fit." },
+      { name: "canvasClassName", type: "string", description: "Classes for the page area. Set its height here." },
     ],
   },
   {

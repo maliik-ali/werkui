@@ -537,6 +537,22 @@
       ]
     },
     {
+      "name": "page-assembler",
+      "type": "registry:component",
+      "title": "Page Assembler",
+      "description": "A page that builds itself block by block with the install command for each one. Chips add and remove blocks.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/page-assembler.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "selection-text",
       "type": "registry:ui",
       "title": "Selection Text",
