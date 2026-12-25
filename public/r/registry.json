@@ -549,6 +549,67 @@
       ]
     },
     {
+      "name": "card-bridge",
+      "type": "registry:ui",
+      "title": "Card Bridge",
+      "description": "A narrow neck that joins two cards across the gap between them, so they read as one shape.",
+      "files": [
+        {
+          "path": "src/registry/werkui/card-bridge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "connected-cards",
+      "type": "registry:component",
+      "title": "Connected Cards",
+      "description": "The steps of a process as joined cards. The open card widens and shows its points and a visual.",
+      "registryDependencies": [
+        "https://www.werkui.com/r/card-bridge.json",
+        "https://www.werkui.com/r/gradient-panel.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/connected-cards.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "spotlight-carousel",
+      "type": "registry:component",
+      "title": "Spotlight Carousel",
+      "description": "One large open card with slim, joined neighbours on both sides. Moves on by itself and stops when someone picks a card.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://www.werkui.com/r/card-bridge.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/spotlight-carousel.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "animate-step-progress": "step-progress 6s linear forwards"
+        }
+      },
+      "css": {
+        "@keyframes step-progress": {
+          "from": {
+            "transform": "scaleX(0)"
+          },
+          "to": {
+            "transform": "scaleX(1)"
+          }
+        }
+      }
+    },
+    {
       "name": "selection-text",
       "type": "registry:ui",
       "title": "Selection Text",

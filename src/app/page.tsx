@@ -7,23 +7,23 @@ import { InstallCommand } from "@/components/site/install-command";
 import { ScaledDemo } from "@/components/site/scaled-demo";
 import { components, getComponent } from "@/lib/components-registry";
 import { installCommand } from "@/lib/site";
-import { toGalleryItem } from "@/lib/template-items";
 import { templates } from "@/lib/templates";
 import { cn } from "@/lib/utils";
 import { AnnouncementBanner } from "@/registry/werkui/announcement-banner";
 import { CtaSection } from "@/registry/werkui/cta-section";
 import BarChartCardDemo from "@/registry/werkui/examples/bar-chart-card-demo";
+import ConnectedCardsDemo from "@/registry/werkui/examples/connected-cards-demo";
 import FoundationGridDemo from "@/registry/werkui/examples/foundation-grid-demo";
 import GaugeChartCardDemo from "@/registry/werkui/examples/gauge-chart-card-demo";
 import ShimmerButtonDemo from "@/registry/werkui/examples/shimmer-button-demo";
+import SpotlightCarouselDemo from "@/registry/werkui/examples/spotlight-carousel-demo";
 import { FaqAccordion } from "@/registry/werkui/faq-accordion";
 import { FeatureSteps } from "@/registry/werkui/feature-steps";
-import { GridFrame, GridFrameDivider } from "@/registry/werkui/grid-frame";
+import { GradientPanel } from "@/registry/werkui/gradient-panel";
 import { HeroSection } from "@/registry/werkui/hero-section";
 import { LogoCloud } from "@/registry/werkui/logo-cloud";
 import { SectionHeader } from "@/registry/werkui/section-header";
 import { StatsGrid } from "@/registry/werkui/stats-grid";
-import { TemplateGallery } from "@/registry/werkui/template-gallery";
 import { TiltedShowcase } from "@/registry/werkui/tilted-showcase";
 import { WordRotate } from "@/registry/werkui/word-rotate";
 
@@ -69,7 +69,7 @@ export default function HomePage() {
           className="max-w-6xl"
           announcement={
             <AnnouncementBanner href="/docs/components" badge="New">
-              10 new components
+              13 new components
             </AnnouncementBanner>
           }
           title="The design system for SaaS and AI platforms"
@@ -121,7 +121,16 @@ export default function HomePage() {
         />
       </section>
 
-      <section id="foundations" className="scroll-mt-14 border-y bg-muted/40">
+      <section className="border-t bg-muted/60 dark:bg-background">
+        <div className="mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32">
+          <SectionHeader title="From tokens to a finished page" description="Four steps, and every one of them leaves you with code you own." />
+          <div className="mt-12 sm:mt-16">
+            <ConnectedCardsDemo />
+          </div>
+        </div>
+      </section>
+
+      <section id="foundations" className="scroll-mt-14 border-y">
         <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6 sm:py-32">
           <SectionHeader
             title="Change one token. Every page follows."
@@ -160,22 +169,21 @@ export default function HomePage() {
         </div>
       </section>
 
-      <GridFrameDivider />
-      <GridFrame className="px-6 py-20 sm:py-24">
+      <GradientPanel tone="fade" className="rounded-none px-4 pb-16 pt-24 sm:px-6 sm:pb-20 sm:pt-32">
         <SectionHeader
           title="Templates built on the system"
           description="Landing pages and dashboards made only from WerkUI components, so any two of them fit together."
+          className="[&_p]:text-primary-foreground/90"
         />
-      </GridFrame>
-      <GridFrame className="border-t">
-        <TemplateGallery filters={false} items={templates.slice(0, 3).map(toGalleryItem)} />
-        <div className="flex justify-center border-t py-10">
+        <div className="mx-auto mt-12 max-w-7xl text-foreground sm:mt-16">
+          <SpotlightCarouselDemo />
+        </div>
+        <div className="mt-8 flex justify-center text-foreground">
           <Link href="/templates" className={outlineButton}>
             See all {templates.length} templates <ArrowRight />
           </Link>
         </div>
-      </GridFrame>
-      <GridFrameDivider />
+      </GradientPanel>
 
       <section className="border-y bg-card">
         <div className="mx-auto max-w-6xl px-6 py-24 sm:py-32">

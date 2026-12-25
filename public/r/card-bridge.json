@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "card-bridge",
+  "title": "Card Bridge",
+  "description": "A narrow neck that joins two cards across the gap between them, so they read as one shape.",
+  "files": [
+    {
+      "path": "src/registry/werkui/card-bridge.tsx",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface CardBridgeProps extends React.ComponentProps<\"svg\"> {\n  /** \"horizontal\" joins cards that sit side by side, \"vertical\" joins cards in a stack. */\n  orientation?: \"horizontal\" | \"vertical\";\n}\n\n/**\n * A narrow neck that joins two cards across the gap between them, so they read as one shape.\n * Place it in the gap and give it the width of the gap. It takes the colour of the cards.\n */\nexport function CardBridge({ orientation = \"horizontal\", className, ...props }: CardBridgeProps) {\n  const horizontal = orientation === \"horizontal\";\n  return (\n    <svg\n      aria-hidden\n      viewBox={horizontal ? \"0 0 24 64\" : \"0 0 64 24\"}\n      preserveAspectRatio=\"none\"\n      className={cn(\"pointer-events-none overflow-visible fill-card\", horizontal ? \"h-16 w-6\" : \"h-6 w-16\", className)}\n      {...props}\n    >\n      {/* The path reaches one unit into each card so no seam shows. */}\n      <path\n        d={\n          horizontal\n            ? \"M-1 0H0A12 28 0 0 0 24 0H25V64H24A12 28 0 0 0 0 64H-1Z\"\n            : \"M0 -1V0A28 12 0 0 1 0 24V25H64V24A28 12 0 0 1 64 0V-1Z\"\n        }\n      />\n    </svg>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -32,6 +32,9 @@ import CtaSectionDemo from "@/registry/werkui/examples/cta-section-demo";
 import GradientPanelDemo from "@/registry/werkui/examples/gradient-panel-demo";
 import GridFrameDemo from "@/registry/werkui/examples/grid-frame-demo";
 import FoundationGridDemo from "@/registry/werkui/examples/foundation-grid-demo";
+import CardBridgeDemo from "@/registry/werkui/examples/card-bridge-demo";
+import ConnectedCardsDemo from "@/registry/werkui/examples/connected-cards-demo";
+import SpotlightCarouselDemo from "@/registry/werkui/examples/spotlight-carousel-demo";
 import SelectionTextDemo from "@/registry/werkui/examples/selection-text-demo";
 import TemplateGalleryDemo from "@/registry/werkui/examples/template-gallery-demo";
 import FeatureTabsDemo from "@/registry/werkui/examples/feature-tabs-demo";
@@ -578,6 +581,48 @@ export const components: RegistryComponent[] = [
       { name: "TypeSpecimen sample", type: "string", default: "\"Aa\"", description: "Large sample text." },
       { name: "TypeSpecimen styles", type: "{ name, className }[]", description: "Text styles listed under the sample." },
       { name: "IconSpecimen children", type: "ReactNode", description: "The icons to lay out." },
+    ],
+  },
+  {
+    slug: "card-bridge",
+    title: "Card Bridge",
+    description: "A narrow neck that joins two cards across the gap between them, so they read as one shape.",
+    category: "Layout",
+    file: f("card-bridge"),
+    Demo: CardBridgeDemo,
+    isNew: true,
+    props: [
+      { name: "orientation", type: "\"horizontal\" | \"vertical\"", default: "\"horizontal\"", description: "Joins cards side by side or in a stack." },
+    ],
+  },
+  {
+    slug: "connected-cards",
+    title: "Connected Cards",
+    description: "The steps of a process as joined cards. The open card widens and shows its points and a visual.",
+    category: "Sections",
+    file: f("connected-cards"),
+    Demo: ConnectedCardsDemo,
+    uses: ["card-bridge", "gradient-panel"],
+    isNew: true,
+    props: [
+      { name: "items", type: "ConnectedCard[]", description: "title, description and optional points, media and tone." },
+      { name: "defaultOpen", type: "number", default: "0", description: "Index of the card that starts open." },
+    ],
+  },
+  {
+    slug: "spotlight-carousel",
+    title: "Spotlight Carousel",
+    description: "One large open card with slim, joined neighbours on both sides. Moves on by itself and stops when someone picks a card.",
+    category: "Sections",
+    file: f("spotlight-carousel"),
+    Demo: SpotlightCarouselDemo,
+    dependencies: ["motion"],
+    uses: ["card-bridge"],
+    isNew: true,
+    props: [
+      { name: "items", type: "SpotlightItem[]", description: "title, description, media and optional tags and action. Five or more work best." },
+      { name: "label", type: "string", description: "Name of the carousel for screen readers." },
+      { name: "interval", type: "number", default: "7", description: "Seconds each card stays open. 0 turns off the automatic change." },
     ],
   },
   {

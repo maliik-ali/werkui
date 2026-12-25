@@ -1,10 +1,10 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
-export type GradientTone = "brand" | "sky" | "dusk" | "sunset" | "mint";
+export type GradientTone = "brand" | "sky" | "dusk" | "sunset" | "mint" | "fade";
 
 export interface GradientPanelProps extends React.ComponentProps<"div"> {
-  /** Colour mix. "brand" is dark enough at the top for white text, the others are light backdrops for product UI. */
+  /** Colour mix. "brand" and "fade" are dark enough at the top for white text, and "fade" runs out into the page background. The others are light backdrops for product UI. */
   tone?: GradientTone;
 }
 
@@ -18,6 +18,13 @@ const backgrounds: Record<GradientTone, string> = {
     glow("100% 90%", "var(--chart-4)", 45),
     glow("60% 128%", "var(--chart-2)", 40),
     `linear-gradient(to bottom, ${mix("--primary", 72, "black")}, var(--primary) 65%, color-mix(in oklch, var(--primary) 70%, var(--chart-4)))`,
+  ].join(", "),
+  fade: [
+    "linear-gradient(to bottom, transparent 72%, var(--background))",
+    glow("100% 45%", "color-mix(in oklch, var(--chart-4) 75%, transparent)", 50),
+    glow("5% 95%", "color-mix(in oklch, var(--chart-3) 22%, transparent)", 40),
+    glow("100% 85%", "color-mix(in oklch, var(--chart-3) 28%, transparent)", 45),
+    `linear-gradient(to bottom, ${mix("--primary", 72, "black")}, var(--primary) 38%, ${mix("--primary", 35, "var(--background)")} 70%, var(--background))`,
   ].join(", "),
   sky: [
     glow("15% 25%", mix("--chart-1", 6), 45),
@@ -47,7 +54,7 @@ export function GradientPanel({ tone = "brand", className, children, ...props }:
     <div
       className={cn(
         "relative isolate overflow-hidden rounded-3xl",
-        tone === "brand" && "text-primary-foreground",
+        (tone === "brand" || tone === "fade") && "text-primary-foreground",
         className,
       )}
       {...props}
