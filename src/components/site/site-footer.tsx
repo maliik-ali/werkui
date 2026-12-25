@@ -14,7 +14,7 @@ export function SiteFooter() {
           WerkUI
         </Link>
       }
-      description="The free, open-source design system for SaaS and agency landing pages and dashboards."
+      description="The free, open-source design system for SaaS and AI landing pages and dashboards."
       columns={[
         {
           title: "Design system",

@@ -4,7 +4,7 @@ import { components } from "@/lib/components-registry";
 
 export const metadata: Metadata = {
   title: "Components",
-  description: "Every WerkUI component for SaaS and agency landing pages.",
+  description: "Every component in the WerkUI design system for SaaS and AI platforms.",
 };
 
 export default function ComponentsIndexPage() {

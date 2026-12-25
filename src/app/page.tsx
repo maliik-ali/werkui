@@ -72,7 +72,7 @@ export default function HomePage() {
               10 new components
             </AnnouncementBanner>
           }
-          title="The design system for SaaS and agency sites"
+          title="The design system for SaaS and AI platforms"
           description="WerkUI is a free, open-source design system. Tokens, components and templates share one visual language, from your landing page to your dashboard."
           actions={
             <div className="flex w-full flex-col gap-6">
@@ -96,7 +96,7 @@ export default function HomePage() {
       <section className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
         <h2 className="text-4xl font-semibold tracking-tight sm:text-6xl">
           One design system for any{" "}
-          <WordRotate className="text-primary-text" words={["SaaS site.", "agency.", "dashboard.", "startup.", "portfolio."]} />
+          <WordRotate className="text-primary-text" words={["SaaS site.", "AI platform.", "dashboard.", "startup.", "portfolio."]} />
         </h2>
         <p className="mt-5 max-w-2xl text-lg text-muted-foreground">
           Tokens set the rules, components follow them, and templates put them together. You own all of the code.

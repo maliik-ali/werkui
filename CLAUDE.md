@@ -7,6 +7,7 @@
 WerkUI is a **single, standalone open-source component library** for SaaS and agency landing pages. Model it on Magic UI and Kokonut UI: a docs website where each component has a live preview, the code, an install command and props, distributed through the **shadcn registry**. There is no marketplace and no Figma/Framer/Webflow storefront.
 
 - Owner: Malik Ali (senior product designer, Rayvens Tech). Domain: werkui.com. Free repo is public, MIT.
+- Positioning (decided 2026-12-25): market WerkUI as a **design system**, "The design system for SaaS and AI platforms". The home page goes foundations, components, templates.
 - Niche: **SaaS and agency landing-page blocks** (heroes, bento grids, pricing, testimonials, FAQ, navbars, footers, CTAs). EdTech is a possible later pack, not now.
 - Money, later: **Pro components and paid templates** in a separate private repo under a commercial license. Free templates and components are the marketing. Do not build the paid side until asked.
 - Templates are built from the components. When a template needs something missing, build it as a new library component first.

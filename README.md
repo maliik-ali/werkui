@@ -1,6 +1,6 @@
 # WerkUI
 
-Copy-paste React components for SaaS and agency landing pages. Built with Tailwind CSS v4, Motion and shadcn/ui. Free and open source (MIT).
+The design system for SaaS and AI platforms: theme tokens, copy-paste React components and templates. Built with Tailwind CSS v4, Motion and shadcn/ui. Free and open source (MIT).
 
 Website: https://www.werkui.com
 
