@@ -46,7 +46,14 @@ export function FeatureCards({ items, minCardWidth = 17, className, style, ...pr
                 </span>
               )}
               <h3 className="flex flex-wrap items-center gap-2 text-lg font-semibold">
-                {item.title}
+                {/* The link covers the card instead of wrapping it, so media can contain links of its own. */}
+                {item.href ? (
+                  <a href={item.href} className="outline-none after:absolute after:inset-0 after:z-10 after:rounded-2xl">
+                    {item.title}
+                  </a>
+                ) : (
+                  item.title
+                )}
                 {item.badge && (
                   <span className="rounded-full border bg-accent px-2 py-0.5 text-xs font-medium text-accent-foreground">
                     {item.badge}
@@ -65,20 +72,16 @@ export function FeatureCards({ items, minCardWidth = 17, className, style, ...pr
           </>
         );
         const cardClass =
-          "group flex min-w-0 flex-col overflow-hidden rounded-2xl border bg-card text-card-foreground shadow-xs";
-        return item.href ? (
-          <a
+          "group relative flex min-w-0 flex-col overflow-hidden rounded-2xl border bg-card text-card-foreground shadow-xs";
+        return (
+          <div
             key={i}
-            href={item.href}
             className={cn(
               cardClass,
-              "transition-colors hover:border-primary/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+              item.href &&
+                "transition-colors hover:border-primary/40 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 has-[a:focus-visible]:outline-ring",
             )}
           >
-            {body}
-          </a>
-        ) : (
-          <div key={i} className={cardClass}>
             {body}
           </div>
         );

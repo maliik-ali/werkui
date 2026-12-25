@@ -21,7 +21,7 @@ export default function DocsIntroPage() {
       <p className="text-sm text-muted-foreground">Docs / Getting Started</p>
       <h1 className="mt-2 text-4xl font-medium tracking-tight">Introduction</h1>
       <p className="mt-3 text-lg text-muted-foreground">
-        WerkUI is a collection of animated React components for SaaS and agency landing pages. Built with Tailwind CSS and Motion, free and open source.
+        WerkUI is a design system for SaaS and AI landing pages and dashboards: theme tokens, React components and templates that share one visual language. Built with Tailwind CSS and Motion, free and open source.
       </p>
 
       <h2 className="mt-12 text-2xl font-medium tracking-tight">How it works</h2>
