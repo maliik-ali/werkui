@@ -14,11 +14,12 @@ export function SiteFooter() {
           WerkUI
         </Link>
       }
-      description="Free React and Tailwind components for SaaS and agency landing pages and dashboards."
+      description="The free, open-source design system for SaaS and agency landing pages and dashboards."
       columns={[
         {
-          title: "Library",
+          title: "Design system",
           links: [
+            { label: "Foundations", href: "/#foundations" },
             { label: "Components", href: "/docs/components" },
             { label: "Introduction", href: "/docs" },
             { label: "Installation", href: "/docs/installation" },

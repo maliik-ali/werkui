@@ -537,17 +537,13 @@
       ]
     },
     {
-      "name": "page-assembler",
+      "name": "foundation-grid",
       "type": "registry:component",
-      "title": "Page Assembler",
-      "description": "A page that builds itself block by block with the install command for each one. Chips add and remove blocks.",
-      "dependencies": [
-        "lucide-react",
-        "motion"
-      ],
+      "title": "Foundation Grid",
+      "description": "A bento of specimen cards for the foundations of a design system: colour, type, shape, icons and light and dark.",
       "files": [
         {
-          "path": "src/registry/werkui/page-assembler.tsx",
+          "path": "src/registry/werkui/foundation-grid.tsx",
           "type": "registry:component"
         }
       ]

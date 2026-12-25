@@ -21,6 +21,7 @@ async function getStars(): Promise<number | null> {
 }
 
 const nav = [
+  { href: "/#foundations", label: "Foundations", className: "hidden lg:block" },
   { href: "/docs/components", label: "Components", className: "hidden md:block" },
   { href: "/docs", label: "Docs", className: "" },
   { href: "/templates", label: "Templates", className: "hidden min-[420px]:block" },
@@ -29,6 +30,7 @@ const nav = [
 const searchItems = [
   { title: "Introduction", description: "What WerkUI is and how to use it", href: "/docs" },
   { title: "Installation", description: "Set up WerkUI in your project", href: "/docs/installation" },
+  { title: "Foundations", description: "Colour, type, shape, icons and light and dark", href: "/#foundations" },
   { title: "Templates", description: "Landing pages and dashboards built from WerkUI", href: "/templates" },
   ...templates.map((t) => ({ title: `${t.title} template`, description: t.description, href: `/templates/${t.slug}` })),
   ...components.map((c) => ({ title: c.title, description: c.description, href: `/docs/components/${c.slug}` })),

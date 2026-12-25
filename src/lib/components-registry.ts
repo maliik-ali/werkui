@@ -31,7 +31,7 @@ import FaqAccordionDemo from "@/registry/werkui/examples/faq-accordion-demo";
 import CtaSectionDemo from "@/registry/werkui/examples/cta-section-demo";
 import GradientPanelDemo from "@/registry/werkui/examples/gradient-panel-demo";
 import GridFrameDemo from "@/registry/werkui/examples/grid-frame-demo";
-import PageAssemblerDemo from "@/registry/werkui/examples/page-assembler-demo";
+import FoundationGridDemo from "@/registry/werkui/examples/foundation-grid-demo";
 import SelectionTextDemo from "@/registry/werkui/examples/selection-text-demo";
 import TemplateGalleryDemo from "@/registry/werkui/examples/template-gallery-demo";
 import FeatureTabsDemo from "@/registry/werkui/examples/feature-tabs-demo";
@@ -564,19 +564,20 @@ export const components: RegistryComponent[] = [
     ],
   },
   {
-    slug: "page-assembler",
-    title: "Page Assembler",
-    description: "A page that builds itself block by block with the install command for each one. Chips add and remove blocks.",
+    slug: "foundation-grid",
+    title: "Foundation Grid",
+    description: "A bento of specimen cards for the foundations of a design system: colour, type, shape, icons and light and dark.",
     category: "Sections",
-    file: f("page-assembler"),
-    Demo: PageAssemblerDemo,
-    dependencies: ["lucide-react", "motion"],
+    file: f("foundation-grid"),
+    Demo: FoundationGridDemo,
     isNew: true,
     props: [
-      { name: "blocks", type: "PageBlock[]", description: "Page sections from top to bottom: name, content and an optional command." },
-      { name: "interval", type: "number", default: "1", description: "Seconds between two blocks." },
-      { name: "pageWidth", type: "number", default: "860", description: "Width in pixels the page is laid out at before it is scaled to fit." },
-      { name: "canvasClassName", type: "string", description: "Classes for the page area. Set its height here." },
+      { name: "FoundationCard title", type: "ReactNode", description: "Name of the foundation. The specimen goes in as children." },
+      { name: "FoundationCard description", type: "ReactNode", description: "One line under the title." },
+      { name: "FoundationCard size", type: "\"default\" | \"wide\"", default: "\"default\"", description: "One third or two thirds of the row." },
+      { name: "TypeSpecimen sample", type: "string", default: "\"Aa\"", description: "Large sample text." },
+      { name: "TypeSpecimen styles", type: "{ name, className }[]", description: "Text styles listed under the sample." },
+      { name: "IconSpecimen children", type: "ReactNode", description: "The icons to lay out." },
     ],
   },
   {
