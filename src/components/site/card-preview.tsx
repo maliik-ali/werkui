@@ -13,7 +13,7 @@ export function CardPreview({ component: c, className }: { component: RegistryCo
       {wide ? (
         <div
           className={cn(
-            "absolute left-1/2 w-[960px] -translate-x-1/2 scale-[0.36]",
+            "absolute left-1/2 w-[960px] -translate-x-1/2 scale-[0.34]",
             c.category === "Layout" ? "top-1/2 origin-center -translate-y-1/2" : "top-3 origin-top",
           )}
         >

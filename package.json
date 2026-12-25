@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "registry:build": "shadcn build",
+    "templates:shots": "node scripts/template-shots.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

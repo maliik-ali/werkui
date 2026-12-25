@@ -40,7 +40,7 @@ export function SectionHeader({
         </span>
       )}
       {eyebrow && <p className="mb-3 text-sm font-semibold text-primary-text sm:text-base">{eyebrow}</p>}
-      <Heading className="text-balance text-3xl font-semibold tracking-tight sm:text-4xl">{title}</Heading>
+      <Heading className="text-balance text-3xl font-semibold tracking-tight sm:text-5xl sm:leading-[1.08]">{title}</Heading>
       {description && (
         <p className="mt-4 text-balance text-base text-muted-foreground sm:mt-5 sm:text-lg">{description}</p>
       )}

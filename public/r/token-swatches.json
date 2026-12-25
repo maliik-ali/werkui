@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "token-swatches",
+  "title": "Token Swatches",
+  "description": "Theme colours read live from CSS variables, for style guides and docs.",
+  "files": [
+    {
+      "path": "src/registry/werkui/token-swatches.tsx",
+      "content": "import * as React from \"react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface TokenSwatch {\n  /** Label under the colour, e.g. \"Primary\". */\n  name: string;\n  /** CSS variable that holds the colour, e.g. \"--primary\". */\n  token: string;\n}\n\nexport interface TokenSwatchesProps extends React.ComponentProps<\"ul\"> {\n  swatches: TokenSwatch[];\n}\n\n/** Theme colours read live from CSS variables, so they always match the active theme and mode. */\nexport function TokenSwatches({ swatches, className, ...props }: TokenSwatchesProps) {\n  return (\n    <ul\n      className={cn(\"grid w-full grid-cols-[repeat(auto-fill,minmax(min(6.5rem,100%),1fr))] gap-3\", className)}\n      {...props}\n    >\n      {swatches.map((swatch) => (\n        <li key={swatch.token} className=\"min-w-0 rounded-xl border bg-card p-1.5\">\n          <span\n            aria-hidden\n            className=\"block h-14 rounded-lg ring-1 ring-inset ring-foreground/10\"\n            style={{ background: `var(${swatch.token})` }}\n          />\n          <span className=\"block px-1.5 pb-1 pt-2\">\n            <span className=\"block truncate text-sm font-medium\">{swatch.name}</span>\n            <code className=\"block truncate text-xs text-muted-foreground\">{swatch.token}</code>\n          </span>\n        </li>\n      ))}\n    </ul>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

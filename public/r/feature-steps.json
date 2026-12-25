@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "feature-steps",
+  "title": "Feature Steps",
+  "description": "A feature list next to one large visual. Rows open on their own with a progress line and stop when someone picks one.",
+  "dependencies": [
+    "motion"
+  ],
+  "registryDependencies": [
+    "https://www.werkui.com/r/gradient-panel.json"
+  ],
+  "files": [
+    {
+      "path": "src/registry/werkui/feature-steps.tsx",
+      "content": "\"use client\";\n\nimport * as React from \"react\";\nimport { useInView, useReducedMotion } from \"motion/react\";\nimport { GradientPanel, type GradientTone } from \"@/components/ui/gradient-panel\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface FeatureStep {\n  icon?: React.ReactNode;\n  title: string;\n  description: React.ReactNode;\n  /** Product UI or image shown on the gradient while this row is open. */\n  media: React.ReactNode;\n  tone?: GradientTone;\n}\n\nexport interface FeatureStepsProps extends React.ComponentProps<\"div\"> {\n  items: FeatureStep[];\n  /** Seconds each row stays open. 0 turns off the automatic change. */\n  interval?: number;\n  /** Put the media on the left from the lg breakpoint. */\n  reverse?: boolean;\n}\n\n/**\n * A list of features next to one large visual. The open row changes on its own while the\n * section is on screen, pauses on hover and focus, and stops once someone picks a row.\n */\nexport function FeatureSteps({ items, interval = 6, reverse = false, className, ...props }: FeatureStepsProps) {\n  const ref = React.useRef<HTMLDivElement>(null);\n  const inView = useInView(ref, { amount: 0.4 });\n  const reduce = useReducedMotion();\n  const [active, setActive] = React.useState(0);\n  const [picked, setPicked] = React.useState(false);\n  const id = React.useId();\n  const auto = interval > 0 && inView && !picked && !reduce;\n\n  return (\n    <div\n      ref={ref}\n      className={cn(\"group/steps grid w-full grid-cols-[minmax(0,1fr)] items-center gap-8 lg:grid-cols-2 lg:gap-16\", className)}\n      {...props}\n    >\n      <ul className={cn(\"flex flex-col lg:min-h-[26rem]\", reverse && \"lg:order-2\")}>\n        {items.map((item, i) => {\n          const open = i === active;\n          return (\n            <li key={item.title} className=\"relative border-b\">\n              <h3>\n                <button\n                  type=\"button\"\n                  aria-expanded={open}\n                  aria-controls={`${id}-${i}`}\n                  onClick={() => {\n                    setActive(i);\n                    setPicked(true);\n                  }}\n                  className={cn(\n                    \"flex w-full items-center gap-3 rounded-md py-5 text-left text-lg font-semibold transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none [&_svg]:size-5 [&_svg]:shrink-0\",\n                    open ? \"text-foreground [&_svg]:text-primary-text\" : \"text-muted-foreground hover:text-foreground\",\n                  )}\n                >\n                  {item.icon}\n                  {item.title}\n                </button>\n              </h3>\n              <div\n                id={`${id}-${i}`}\n                inert={!open}\n                className={cn(\n                  \"grid transition-[grid-template-rows,opacity] duration-300 motion-reduce:transition-none\",\n                  open ? \"grid-rows-[1fr] opacity-100\" : \"grid-rows-[0fr] opacity-0\",\n                )}\n              >\n                <p className=\"overflow-hidden text-pretty text-muted-foreground\">\n                  <span className=\"block pb-6\">{item.description}</span>\n                </p>\n              </div>\n              {open && (\n                <span\n                  key={String(auto)}\n                  aria-hidden\n                  style={auto ? { animationDuration: `${interval}s` } : undefined}\n                  onAnimationEnd={() => setActive((active + 1) % items.length)}\n                  className={cn(\n                    \"absolute inset-x-0 -bottom-px h-0.5 origin-left bg-primary\",\n                    auto &&\n                      \"animate-step-progress group-focus-within/steps:[animation-play-state:paused] group-hover/steps:[animation-play-state:paused]\",\n                  )}\n                />\n              )}\n            </li>\n          );\n        })}\n      </ul>\n      <div className=\"grid min-w-0\">\n        {items.map((item, i) => (\n          <GradientPanel\n            key={item.title}\n            tone={item.tone ?? \"sky\"}\n            inert={i !== active}\n            className={cn(\n              \"col-start-1 row-start-1 flex min-h-80 items-center justify-center rounded-[2.5rem] p-6 text-foreground transition-opacity duration-500 motion-reduce:transition-none sm:min-h-[30rem] sm:p-12\",\n              i === active ? \"opacity-100\" : \"opacity-0\",\n            )}\n          >\n            <div className=\"w-full min-w-0\">{item.media}</div>\n          </GradientPanel>\n        ))}\n      </div>\n    </div>\n  );\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "cssVars": {
+    "theme": {
+      "animate-step-progress": "step-progress 6s linear forwards"
+    }
+  },
+  "css": {
+    "@keyframes step-progress": {
+      "from": {
+        "transform": "scaleX(0)"
+      },
+      "to": {
+        "transform": "scaleX(1)"
+      }
+    }
+  },
+  "type": "registry:component"
+}

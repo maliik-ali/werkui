@@ -507,6 +507,229 @@
           "path": "src/registry/werkui/cta-section.tsx",
           "type": "registry:component"
         }
+      ],
+      "registryDependencies": [
+        "https://www.werkui.com/r/gradient-panel.json"
+      ]
+    },
+    {
+      "name": "gradient-panel",
+      "type": "registry:ui",
+      "title": "Gradient Panel",
+      "description": "A rounded surface with a soft mesh gradient mixed from your theme colours. Five tones, light and dark.",
+      "files": [
+        {
+          "path": "src/registry/werkui/gradient-panel.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "grid-frame",
+      "type": "registry:ui",
+      "title": "Grid Frame",
+      "description": "Page sections between vertical guide lines, separated by hatched bands with corner handles.",
+      "files": [
+        {
+          "path": "src/registry/werkui/grid-frame.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "foundation-grid",
+      "type": "registry:component",
+      "title": "Foundation Grid",
+      "description": "A bento of specimen cards for the foundations of a design system: colour, type, shape, icons and light and dark.",
+      "files": [
+        {
+          "path": "src/registry/werkui/foundation-grid.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "card-bridge",
+      "type": "registry:ui",
+      "title": "Card Bridge",
+      "description": "A narrow neck that joins two cards across the gap between them, so they read as one shape.",
+      "files": [
+        {
+          "path": "src/registry/werkui/card-bridge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "connected-cards",
+      "type": "registry:component",
+      "title": "Connected Cards",
+      "description": "The steps of a process as joined cards. The open card widens and shows its points and a visual.",
+      "registryDependencies": [
+        "https://www.werkui.com/r/card-bridge.json",
+        "https://www.werkui.com/r/gradient-panel.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/connected-cards.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "spotlight-carousel",
+      "type": "registry:component",
+      "title": "Spotlight Carousel",
+      "description": "One large open card with slim, joined neighbours on both sides. Moves on by itself and stops when someone picks a card.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://www.werkui.com/r/card-bridge.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/spotlight-carousel.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "animate-step-progress": "step-progress 6s linear forwards"
+        }
+      },
+      "css": {
+        "@keyframes step-progress": {
+          "from": {
+            "transform": "scaleX(0)"
+          },
+          "to": {
+            "transform": "scaleX(1)"
+          }
+        }
+      }
+    },
+    {
+      "name": "selection-text",
+      "type": "registry:ui",
+      "title": "Selection Text",
+      "description": "A word selected by a design-tool cursor. The box with corner handles is dragged across it once.",
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/selection-text.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "template-gallery",
+      "type": "registry:component",
+      "title": "Template Gallery",
+      "description": "Template cards on a lined grid with search, a category filter and screenshots that scroll on hover.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://www.werkui.com/r/gradient-panel.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/template-gallery.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "feature-tabs",
+      "type": "registry:component",
+      "title": "Feature Tabs",
+      "description": "A pill tab bar over one large card with text on the left and product UI on a gradient on the right.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://www.werkui.com/r/gradient-panel.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/feature-tabs.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "feature-steps",
+      "type": "registry:component",
+      "title": "Feature Steps",
+      "description": "A feature list next to one large visual. Rows open on their own with a progress line and stop when someone picks one.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://www.werkui.com/r/gradient-panel.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/feature-steps.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "animate-step-progress": "step-progress 6s linear forwards"
+        }
+      },
+      "css": {
+        "@keyframes step-progress": {
+          "from": {
+            "transform": "scaleX(0)"
+          },
+          "to": {
+            "transform": "scaleX(1)"
+          }
+        }
+      }
+    },
+    {
+      "name": "comparison-table",
+      "type": "registry:component",
+      "title": "Comparison Table",
+      "description": "Your product next to the alternative in three solid columns. Stacks on phones.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/comparison-table.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "token-swatches",
+      "type": "registry:ui",
+      "title": "Token Swatches",
+      "description": "Theme colours read live from CSS variables, for style guides and docs.",
+      "files": [
+        {
+          "path": "src/registry/werkui/token-swatches.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "footer",
+      "type": "registry:component",
+      "title": "Footer",
+      "description": "A site footer with a brand block, link columns, a bottom line and an optional oversized wordmark.",
+      "files": [
+        {
+          "path": "src/registry/werkui/footer.tsx",
+          "type": "registry:component"
+        }
       ]
     }
   ]

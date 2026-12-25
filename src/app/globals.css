@@ -56,6 +56,7 @@
   --animate-marquee: marquee var(--duration, 40s) linear infinite;
   --animate-marquee-vertical: marquee-vertical var(--duration, 40s) linear infinite;
   --animate-gradient: gradient 8s linear infinite;
+  --animate-step-progress: step-progress 6s linear forwards;
 
   @keyframes shimmer {
     from { transform: translateX(-100%); }
@@ -68,6 +69,10 @@
   @keyframes marquee-vertical {
     from { transform: translateY(0); }
     to { transform: translateY(calc(-100% - var(--gap, 1rem))); }
+  }
+  @keyframes step-progress {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
   }
   @keyframes gradient {
     to { background-position: var(--bg-size, 300%) 0; }
