@@ -29,6 +29,15 @@ import FeatureCardsDemo from "@/registry/werkui/examples/feature-cards-demo";
 import LogoCloudDemo from "@/registry/werkui/examples/logo-cloud-demo";
 import FaqAccordionDemo from "@/registry/werkui/examples/faq-accordion-demo";
 import CtaSectionDemo from "@/registry/werkui/examples/cta-section-demo";
+import GradientPanelDemo from "@/registry/werkui/examples/gradient-panel-demo";
+import GridFrameDemo from "@/registry/werkui/examples/grid-frame-demo";
+import SelectionTextDemo from "@/registry/werkui/examples/selection-text-demo";
+import TemplateGalleryDemo from "@/registry/werkui/examples/template-gallery-demo";
+import FeatureTabsDemo from "@/registry/werkui/examples/feature-tabs-demo";
+import FeatureStepsDemo from "@/registry/werkui/examples/feature-steps-demo";
+import ComparisonTableDemo from "@/registry/werkui/examples/comparison-table-demo";
+import TokenSwatchesDemo from "@/registry/werkui/examples/token-swatches-demo";
+import FooterDemo from "@/registry/werkui/examples/footer-demo";
 
 export type PropDoc = { name: string; type: string; default?: string; description: string };
 
@@ -321,6 +330,7 @@ export const components: RegistryComponent[] = [
       { name: "actions", type: "ReactNode", description: "Buttons or links under the copy." },
       { name: "media", type: "ReactNode", description: "Product screenshot or demo. Below the text when centered, on the right when split." },
       { name: "layout", type: '"centered" | "split"', default: '"centered"', description: "split puts the text on the left and the media on the right from the lg breakpoint." },
+      { name: "tone", type: '"default" | "inverted"', default: '"default"', description: "inverted sets light text for heroes on a brand-coloured surface." },
     ],
   },
   {
@@ -486,12 +496,13 @@ export const components: RegistryComponent[] = [
     category: "Sections",
     file: f("cta-section"),
     Demo: CtaSectionDemo,
+    uses: ["gradient-panel"],
     isNew: true,
     props: [
       { name: "title", type: "ReactNode", description: "The headline." },
       { name: "description", type: "ReactNode", description: "Supporting line." },
       { name: "actions", type: "ReactNode", description: "Buttons or links." },
-      { name: "variant", type: '"plain" | "card"', default: '"plain"', description: "card puts it in a tinted, rounded panel." },
+      { name: "variant", type: '"plain" | "card" | "gradient"', default: '"plain"', description: "card puts it in a tinted, rounded panel, gradient on a brand gradient." },
       { name: "align", type: '"center" | "left"', default: '"center"', description: "left puts the actions next to the text on large screens." },
     ],
   },
@@ -524,6 +535,135 @@ export const components: RegistryComponent[] = [
     props: [
       { name: "words", type: "string[]", description: "Words or short phrases shown in turn." },
       { name: "interval", type: "number", default: "2.5", description: "Seconds each word stays on screen." },
+    ],
+  },
+  {
+    slug: "gradient-panel",
+    title: "Gradient Panel",
+    description: "A rounded surface with a soft mesh gradient mixed from your theme colours. Five tones, light and dark.",
+    category: "Layout",
+    file: f("gradient-panel"),
+    Demo: GradientPanelDemo,
+    isNew: true,
+    props: [
+      { name: "tone", type: "\"brand\" | \"sky\" | \"dusk\" | \"sunset\" | \"mint\"", default: "\"brand\"", description: "Colour mix. brand is dark enough for white text, the others are backdrops for product UI." },
+    ],
+  },
+  {
+    slug: "grid-frame",
+    title: "Grid Frame",
+    description: "Page sections between vertical guide lines, separated by hatched bands with corner handles.",
+    category: "Layout",
+    file: f("grid-frame"),
+    Demo: GridFrameDemo,
+    isNew: true,
+    props: [
+      { name: "className", type: "string", description: "GridFrame wraps a section. Set the padding here." },
+      { name: "GridFrameDivider", type: "component", description: "The hatched band. Place it between two GridFrame sections." },
+    ],
+  },
+  {
+    slug: "selection-text",
+    title: "Selection Text",
+    description: "A word selected by a design-tool cursor. The box with corner handles is dragged across it once.",
+    category: "Text",
+    file: f("selection-text"),
+    Demo: SelectionTextDemo,
+    dependencies: ["motion"],
+    isNew: true,
+    props: [
+      { name: "cursorLabel", type: "string", description: "Name on the cursor flag." },
+      { name: "delay", type: "number", default: "0.5", description: "Seconds before the selection starts to draw." },
+    ],
+  },
+  {
+    slug: "template-gallery",
+    title: "Template Gallery",
+    description: "Template cards on a lined grid with search, a category filter and screenshots that scroll on hover.",
+    category: "Sections",
+    file: f("template-gallery"),
+    Demo: TemplateGalleryDemo,
+    uses: ["gradient-panel"],
+    isNew: true,
+    props: [
+      { name: "items", type: "TemplateItem[]", description: "title, category, href, preview and optional label, meta and tone." },
+      { name: "filters", type: "boolean", default: "true", description: "Show the search field and the category filter." },
+      { name: "titleAs", type: "\"h2\" | \"h3\"", default: "\"h3\"", description: "Heading element of the card titles." },
+    ],
+  },
+  {
+    slug: "feature-tabs",
+    title: "Feature Tabs",
+    description: "A pill tab bar over one large card with text on the left and product UI on a gradient on the right.",
+    category: "Sections",
+    file: f("feature-tabs"),
+    Demo: FeatureTabsDemo,
+    uses: ["gradient-panel"],
+    isNew: true,
+    props: [
+      { name: "tabs", type: "FeatureTab[]", description: "label, title, media and optional icon, description, points, action and tone." },
+      { name: "label", type: "string", default: "\"Features\"", description: "Accessible name of the tab list." },
+    ],
+  },
+  {
+    slug: "feature-steps",
+    title: "Feature Steps",
+    description: "A feature list next to one large visual. Rows open on their own with a progress line and stop when someone picks one.",
+    category: "Sections",
+    file: f("feature-steps"),
+    Demo: FeatureStepsDemo,
+    dependencies: ["motion"],
+    uses: ["gradient-panel"],
+    isNew: true,
+    props: [
+      { name: "items", type: "FeatureStep[]", description: "title, description, media and optional icon and tone." },
+      { name: "interval", type: "number", default: "6", description: "Seconds each row stays open. 0 turns off the automatic change." },
+      { name: "reverse", type: "boolean", default: "false", description: "Media on the left on large screens." },
+    ],
+  },
+  {
+    slug: "comparison-table",
+    title: "Comparison Table",
+    description: "Your product next to the alternative in three solid columns. Stacks on phones.",
+    category: "Sections",
+    file: f("comparison-table"),
+    Demo: ComparisonTableDemo,
+    isNew: true,
+    props: [
+      { name: "rows", type: "{ feature, other, ours }[]", description: "One entry per compared feature." },
+      { name: "otherLabel", type: "ReactNode", description: "Column heading of the alternative." },
+      { name: "oursLabel", type: "ReactNode", description: "Column heading of your product." },
+      { name: "featureLabel", type: "ReactNode", default: "\"Feature\"", description: "Heading of the first column." },
+      { name: "caption", type: "string", description: "Accessible name of the table." },
+    ],
+  },
+  {
+    slug: "token-swatches",
+    title: "Token Swatches",
+    description: "Theme colours read live from CSS variables, for style guides and docs.",
+    category: "Layout",
+    file: f("token-swatches"),
+    Demo: TokenSwatchesDemo,
+    isNew: true,
+    props: [
+      { name: "swatches", type: "{ name: string; token: string }[]", description: "Label and CSS variable of each colour." },
+    ],
+  },
+  {
+    slug: "footer",
+    title: "Footer",
+    description: "A site footer with a brand block, link columns, a bottom line and an optional oversized wordmark.",
+    category: "Sections",
+    file: f("footer"),
+    Demo: FooterDemo,
+    isNew: true,
+    props: [
+      { name: "logo", type: "ReactNode", description: "Logo or brand." },
+      { name: "description", type: "ReactNode", description: "Line under the logo." },
+      { name: "columns", type: "{ title, links }[]", description: "Link columns." },
+      { name: "actions", type: "ReactNode", description: "Icon links or buttons." },
+      { name: "bottom", type: "ReactNode", description: "Copyright and legal links." },
+      { name: "wordmark", type: "string", description: "Brand name set very large at the bottom edge." },
     ],
   },
 ];

@@ -1,18 +1,46 @@
+import Link from "next/link";
 import { site } from "@/lib/site";
+import { templates } from "@/lib/templates";
+import { Footer } from "@/registry/werkui/footer";
+
+const link = "underline underline-offset-4 hover:text-foreground";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-6 py-8 text-sm text-muted-foreground">
+    <Footer
+      logo={
+        <Link href="/" className="flex items-center gap-2 text-lg font-semibold tracking-tight">
+          <span aria-hidden className="grid size-8 place-items-center rounded-lg bg-primary text-sm text-primary-foreground">W</span>
+          WerkUI
+        </Link>
+      }
+      description="Free React and Tailwind components for SaaS and agency landing pages and dashboards."
+      columns={[
+        {
+          title: "Library",
+          links: [
+            { label: "Components", href: "/docs/components" },
+            { label: "Introduction", href: "/docs" },
+            { label: "Installation", href: "/docs/installation" },
+          ],
+        },
+        { title: "Templates", links: templates.map((t) => ({ label: t.title, href: `/templates/${t.slug}` })) },
+        {
+          title: "Project",
+          links: [
+            { label: "GitHub", href: site.github },
+            { label: "Malik Ali", href: "https://malikali.de" },
+            { label: "Rayvens", href: "https://rayvens.com" },
+          ],
+        },
+      ]}
+      bottom={
         <p>
-          Designed by{" "}
-          <a href="https://malikali.de" className="underline underline-offset-4 hover:text-foreground">Malik</a>
-          {" "}and code by{" "}
-          <a href="https://rayvens.com" className="underline underline-offset-4 hover:text-foreground">Rayvens</a>
-          . Open source under the MIT license.
+          Designed by <a href="https://malikali.de" className={link}>Malik</a> and code by{" "}
+          <a href="https://rayvens.com" className={link}>Rayvens</a>. Open source under the MIT license.
         </p>
-        <a href={site.github} className="hover:text-foreground">GitHub</a>
-      </div>
-    </footer>
+      }
+      wordmark="WerkUI"
+    />
   );
 }
