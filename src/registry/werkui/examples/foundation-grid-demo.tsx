@@ -27,9 +27,9 @@ export default function FoundationGridDemo() {
         title="Colour"
         description="Named by role, not by shade. Set your brand once and every component picks it up."
       >
-        <TokenSwatches swatches={swatches} className="grid-cols-2 sm:grid-cols-5" />
+        <TokenSwatches swatches={swatches} className="grid-cols-2 @lg:grid-cols-5" />
       </FoundationCard>
-      <FoundationCard className="sm:col-span-2 lg:col-span-2" title="Typography" description="Geist for the interface, Geist Mono for code.">
+      <FoundationCard size="stretch" title="Typography" description="Geist for the interface, Geist Mono for code.">
         <TypeSpecimen
           styles={[
             { name: "Regular", className: "font-normal" },
@@ -49,7 +49,7 @@ export default function FoundationGridDemo() {
           <Star /><Heart /><Layers /><MessageCircle /><Zap />
         </IconSpecimen>
       </FoundationCard>
-      <FoundationCard className="sm:col-span-2 lg:col-span-2" title="Light and dark" description="Every colour has a value for both modes.">
+      <FoundationCard size="stretch" title="Light and dark" description="Every colour has a value for both modes.">
         <ModeSpecimen />
       </FoundationCard>
     </FoundationGrid>

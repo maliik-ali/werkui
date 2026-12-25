@@ -574,7 +574,7 @@ export const components: RegistryComponent[] = [
     props: [
       { name: "FoundationCard title", type: "ReactNode", description: "Name of the foundation. The specimen goes in as children." },
       { name: "FoundationCard description", type: "ReactNode", description: "One line under the title." },
-      { name: "FoundationCard size", type: "\"default\" | \"wide\"", default: "\"default\"", description: "One third or two thirds of the row." },
+      { name: "FoundationCard size", type: "\"default\" | \"wide\" | \"stretch\"", default: "\"default\"", description: "One third or two thirds of a full row. stretch is one third that fills the row on medium widths." },
       { name: "TypeSpecimen sample", type: "string", default: "\"Aa\"", description: "Large sample text." },
       { name: "TypeSpecimen styles", type: "{ name, className }[]", description: "Text styles listed under the sample." },
       { name: "IconSpecimen children", type: "ReactNode", description: "The icons to lay out." },

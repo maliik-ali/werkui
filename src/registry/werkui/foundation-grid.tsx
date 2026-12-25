@@ -1,16 +1,20 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
-/** A bento of specimen cards that shows the foundations of a design system. Six columns from the lg breakpoint. */
-export function FoundationGrid({ className, ...props }: React.ComponentProps<"div">) {
-  return <div className={cn("grid w-full grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6", className)} {...props} />;
+/** A bento of specimen cards that shows the foundations of a design system. The layout follows the width of its container. */
+export function FoundationGrid({ className, children, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div className={cn("@container w-full", className)} {...props}>
+      <div className="grid grid-cols-1 gap-4 @xl:grid-cols-2 @4xl:grid-cols-6">{children}</div>
+    </div>
+  );
 }
 
 export interface FoundationCardProps extends Omit<React.ComponentProps<"div">, "title"> {
   title: React.ReactNode;
   description?: React.ReactNode;
-  /** "wide" takes two thirds of the row, "default" one third. */
-  size?: "default" | "wide";
+  /** Share of a full-width row: "default" one third, "wide" two thirds. "stretch" is one third that fills the row on medium widths. */
+  size?: "default" | "wide" | "stretch";
 }
 
 /** One foundation: the specimen on top, a title and a line of text below. */
@@ -19,12 +23,13 @@ export function FoundationCard({ title, description, size = "default", className
     <div
       className={cn(
         "flex min-w-0 flex-col overflow-hidden rounded-3xl border bg-card text-card-foreground shadow-xs",
-        size === "wide" ? "sm:col-span-2 lg:col-span-4" : "lg:col-span-2",
+        size !== "default" && "@xl:col-span-2",
+        size === "wide" ? "@4xl:col-span-4" : "@4xl:col-span-2",
         className,
       )}
       {...props}
     >
-      <div className="flex min-h-56 flex-1 flex-col justify-center p-5 sm:p-6">{children}</div>
+      <div className="@container flex min-h-56 flex-1 flex-col justify-center p-5 sm:p-6">{children}</div>
       <div className="border-t px-5 py-5 sm:px-6">
         <h3 className="font-semibold">{title}</h3>
         {description && <p className="mt-1 text-pretty text-sm text-muted-foreground">{description}</p>}
