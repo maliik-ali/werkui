@@ -37,23 +37,36 @@ const plans: PricingPlan[] = [
     ],
   },
   {
-    name: "Pro",
-    description: "Finished templates, built from the same components.",
-    price: "Later",
-    priceNote: "Nothing is on sale yet",
+    name: "Single template",
+    description: "One finished page or dashboard.",
+    price: "From $59",
+    priceNote: "One payment. Not on sale yet",
     cta: { label: "Follow on GitHub", href: site.github },
     features: [
-      "Planned: landing pages and dashboards for SaaS and AI products",
+      "Landing page: $59 for one tool",
+      "Planned tools: React, Framer and Webflow",
+      "Dashboard: $79, Figma and React together",
+      "Built from the same components",
+    ],
+  },
+  {
+    name: "All-access",
+    description: "Every paid template and component.",
+    price: 149,
+    priceNote: "One payment. Opens with three paid templates",
+    cta: { label: "Follow on GitHub", href: site.github },
+    features: [
+      "All paid templates, including later ones",
       "Planned: larger components for AI products",
       "Planned: the full Figma library",
-      "Planned: landing pages for Framer and Webflow",
+      "Team of up to 10 people: $399",
     ],
   },
 ];
 
 const faqs = [
-  { question: "Will free components become paid?", answer: "The code you copy today is MIT licensed, so you can keep using it in any project, including client work. Pro will be new templates and components on top." },
-  { question: "What will Pro cost?", answer: "The price is not set. It will be on this page before anything goes on sale." },
+  { question: "Will free components become paid?", answer: "The code you copy today is MIT licensed, so you can keep using it in any project, including client work. Paid plans will be new templates and components on top." },
+  { question: "When can I buy a paid plan?", answer: "Not yet. A dashboard template comes first. The prices here are the ones we plan to launch with, and each is a single payment, not a subscription." },
   { question: "Can I use the free version for client work?", answer: "Yes. The MIT license covers personal, commercial and client projects. Keep the license notice with the code." },
   {
     question: "When is another library the better choice?",
@@ -70,7 +83,7 @@ export default function PricingPage() {
           title="Free to build with today"
           description="Every component is open source. Paid templates come later, and they will use the same system."
         />
-        <PricingCards plans={plans} className="mx-auto mt-14 max-w-3xl" />
+        <PricingCards plans={plans} className="mt-14" />
       </section>
 
       <section className="border-y bg-muted/60 dark:bg-background">

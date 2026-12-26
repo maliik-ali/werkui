@@ -81,7 +81,7 @@ export const compareRows: CompareRow[] = [
   },
   {
     feature: "Paid version, one person",
-    werkui: fact("Not on sale yet"),
+    werkui: fact("$149 planned, not on sale yet"),
     untitled: fact("Figma $129, React $349"),
     heroui: fact("From $299"),
     magic: fact("$199"),
