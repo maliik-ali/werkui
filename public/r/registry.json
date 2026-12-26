@@ -824,6 +824,52 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "open-in-ai",
+      "type": "registry:ui",
+      "title": "Open in AI",
+      "description": "A split button that opens a ready prompt in Claude, Codex, Antigravity or Grok Bot.",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://www.werkui.com/r/brand-logos.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/open-in-ai.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "preview-frame",
+      "type": "registry:ui",
+      "title": "Preview Frame",
+      "description": "Shows a page of your site at desktop, tablet and phone width, with colour schemes and light or dark.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/preview-frame.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "brand-logos",
+      "type": "registry:ui",
+      "title": "Brand Logos",
+      "description": "Logos of Claude, Codex, Antigravity, Grok and Figma in their own colours.",
+      "files": [
+        {
+          "path": "src/registry/werkui/brand-logos.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

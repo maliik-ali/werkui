@@ -1,43 +1,71 @@
 "use client";
 
-import { RotateCcw } from "lucide-react";
+import { useTheme } from "next-themes";
 import { useState } from "react";
 import { CodeFrame } from "./code-frame";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { colorSchemes } from "@/lib/color-schemes";
+import { site } from "@/lib/site";
+import { FigmaLogo } from "@/registry/werkui/brand-logos";
+import { OpenInAi } from "@/registry/werkui/open-in-ai";
+import { PreviewFrame, previewDevices } from "@/registry/werkui/preview-frame";
+
+const fluidDevices = previewDevices.map((d, i) => (i === 0 ? { ...d, width: undefined } : d));
 
 export function ComponentViewer({
-  preview,
+  slug,
+  title,
+  prompt,
+  figma,
+  fluid,
   codeHtml,
   source,
 }: {
-  preview: React.ReactNode;
+  slug: string;
+  title: string;
+  prompt: string;
+  /** Address of the component in the Figma library. */
+  figma?: string;
+  /** Small components keep their real size on desktop instead of being scaled down with a wide page. */
+  fluid?: boolean;
   codeHtml: string;
   source: string;
 }) {
-  // Changing the key remounts the demo so its animation plays again.
-  const [run, setRun] = useState(0);
+  const { resolvedTheme } = useTheme();
+  const [scheme, setScheme] = useState(colorSchemes[0].id);
+
   return (
     <Tabs defaultValue="preview" className="w-full">
-      <TabsList variant="line">
-        <TabsTrigger value="preview">Preview</TabsTrigger>
-        <TabsTrigger value="code">Code</TabsTrigger>
-      </TabsList>
-      <TabsContent value="preview">
-        <div
-          className="relative grid min-h-[22rem] place-items-center overflow-hidden rounded-xl border bg-card px-4 pb-6 pt-14 sm:px-6 [background-image:radial-gradient(var(--border)_1px,transparent_1px)] [background-size:20px_20px]"
-        >
-          <button
-            type="button"
-            aria-label="Replay animation"
-            onClick={() => setRun((n) => n + 1)}
-            className="absolute right-3 top-3 z-10 grid size-8 place-items-center rounded-md border bg-card text-muted-foreground transition-colors hover:text-foreground"
-          >
-            <RotateCcw className="size-4" />
-          </button>
-          <div key={run} className="flex w-full justify-center">
-            {preview}
-          </div>
+      <div className="mb-1 flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+        <TabsList variant="line">
+          <TabsTrigger value="preview">Preview</TabsTrigger>
+          <TabsTrigger value="code">Code</TabsTrigger>
+        </TabsList>
+        <div className="flex items-center gap-2">
+          {figma && (
+            <a
+              href={figma}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`Open ${title} in Figma`}
+              className="inline-flex h-9 items-center gap-2 rounded-lg border bg-card px-3 text-sm font-medium transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+            >
+              <FigmaLogo className="size-4" /> Figma
+            </a>
+          )}
+          <OpenInAi prompt={scheme === colorSchemes[0].id ? prompt : `${prompt}\nPut these colours in globals.css: ${site.url}/schemes/${scheme}`} />
         </div>
+      </div>
+      <TabsContent value="preview" keepMounted className="data-hidden:hidden">
+        <PreviewFrame
+          src={`/preview/${slug}`}
+          title={`${title} preview`}
+          devices={fluid ? fluidDevices : previewDevices}
+          schemes={colorSchemes}
+          scheme={scheme}
+          onSchemeChange={setScheme}
+          dark={resolvedTheme === "dark"}
+        />
       </TabsContent>
       <TabsContent value="code">
         <CodeFrame html={codeHtml} source={source} />
