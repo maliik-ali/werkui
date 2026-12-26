@@ -46,6 +46,9 @@ import PromptInputDemo from "@/registry/werkui/examples/prompt-input-demo";
 import ModelSelectorDemo from "@/registry/werkui/examples/model-selector-demo";
 import PromptSuggestionsDemo from "@/registry/werkui/examples/prompt-suggestions-demo";
 import AiPromptHeroDemo from "@/registry/werkui/examples/ai-prompt-hero-demo";
+import BrandLogosDemo from "@/registry/werkui/examples/brand-logos-demo";
+import OpenInAiDemo from "@/registry/werkui/examples/open-in-ai-demo";
+import PreviewFrameDemo from "@/registry/werkui/examples/preview-frame-demo";
 import InsightCardDemo from "@/registry/werkui/examples/insight-card-demo";
 
 export type PropDoc = { name: string; type: string; default?: string; description: string };
@@ -817,6 +820,56 @@ export const components: RegistryComponent[] = [
       { name: "suggestions", type: "{ label, prompt?, icon? }[]", description: "The starters. prompt is the text to send; it defaults to the label." },
       { name: "onSelect", type: "(prompt: string, suggestion) => void", description: "Called with the prompt of the chosen suggestion." },
       { name: "variant", type: '"chip" | "row"', default: '"chip"', description: "Pills that wrap, or full-width rows." },
+    ],
+  },
+  {
+    slug: "open-in-ai",
+    title: "Open in AI",
+    description: "A split button that opens a ready prompt in Claude, Codex, Antigravity or Grok Bot, with a menu and a copy action.",
+    category: "AI",
+    file: f("open-in-ai"),
+    Demo: OpenInAiDemo,
+    uses: ["brand-logos"],
+    dependencies: ["@base-ui/react", "lucide-react"],
+    isNew: true,
+    props: [
+      { name: "prompt", type: "string", description: "Text the visitor starts the chat with." },
+      { name: "tools", type: "{ name, href, icon? }[]", default: "Claude, Codex, Antigravity, Grok Bot", description: "The first is the main button, all of them are in the menu. {prompt} in href is replaced by the encoded prompt." },
+      { name: "label", type: "string", default: '"Open with"', description: "Text before the name of the tool." },
+      { name: "copyLabel", type: "string", default: '"Copy prompt"', description: "Text of the row that copies the prompt." },
+      { name: "onCopied", type: "() => void", description: "Called after the prompt was copied." },
+    ],
+  },
+  {
+    slug: "brand-logos",
+    title: "Brand Logos",
+    description: "Logos of Claude, Codex, Antigravity, Grok and Figma in their own colours, for buttons and lists that link to them.",
+    category: "AI",
+    file: f("brand-logos"),
+    Demo: BrandLogosDemo,
+    isNew: true,
+    props: [
+      { name: "ClaudeLogo / CodexLogo / AntigravityLogo / GrokLogo / FigmaLogo", type: "component", description: "An svg that is as large as the text around it. Set another size with a class such as size-8." },
+    ],
+  },
+  {
+    slug: "preview-frame",
+    title: "Preview Frame",
+    description: "Shows a page of your site at desktop, tablet and phone width, with colour schemes, light or dark, replay and full screen.",
+    category: "Layout",
+    file: f("preview-frame"),
+    Demo: PreviewFrameDemo,
+    dependencies: ["lucide-react"],
+    isNew: true,
+    props: [
+      { name: "src", type: "string", description: "Address of the page to show. It must be on your own site. Put data-preview on the element that sets the height." },
+      { name: "title", type: "string", description: "Name of the page for screen readers." },
+      { name: "devices", type: "{ name, width?, maxHeight?, icon }[]", default: "Desktop, Tablet, Phone", description: "Screen sizes to choose from. Wide pages are scaled down to fit." },
+      { name: "schemes", type: "{ id, name, color }[]", default: "[]", description: "Colour schemes to choose from. The id is set as data-scheme on the html element of the page." },
+      { name: "scheme", type: "string", description: "Id of the selected scheme when controlled." },
+      { name: "onSchemeChange", type: "(id: string) => void", description: "Called with the id of the chosen scheme." },
+      { name: "dark", type: "boolean", default: "false", description: "Whether the page is dark. The toolbar can change it." },
+      { name: "minHeight", type: "number", default: "352", description: "Shortest the page gets, in pixels." },
     ],
   },
 ];

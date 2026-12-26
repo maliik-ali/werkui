@@ -10,7 +10,9 @@ import { ComponentViewer } from "@/components/site/component-viewer";
 import { InstallCommand } from "@/components/site/install-command";
 import { InstallTabs } from "@/components/site/install-tabs";
 import { Toc } from "@/components/site/toc";
-import { components, getComponent } from "@/lib/components-registry";
+import { componentPrompt } from "@/lib/agents";
+import { components, getComponent, type RegistryComponent } from "@/lib/components-registry";
+import { figmaUrl } from "@/lib/figma-library";
 import { highlight } from "@/lib/highlight";
 import { getRegistryItem, installTarget, registryCss } from "@/lib/registry-css";
 import { installCommand } from "@/lib/site";
@@ -28,6 +30,11 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 }
 
 const registryDir = (...parts: string[]) => path.join(process.cwd(), "src", "registry", "werkui", ...parts);
+
+const smallOnes = ["select", "avatar", "insight-card", "progress-list", "gauge-chart-card"];
+/** Small components are shown at their real size, the rest as part of a wide page. */
+const isSmall = (c: RegistryComponent) =>
+  ["Buttons", "Text"].includes(c.category) || (c.category === "AI" && c.slug !== "ai-prompt-hero") || smallOnes.includes(c.slug);
 
 const inline = "rounded bg-muted px-1.5 py-0.5 text-xs";
 
@@ -91,7 +98,15 @@ async function ComponentDetail({ params }: Params) {
         <p className="mt-3 text-lg text-muted-foreground">{c.description}</p>
 
         <div className="mt-8">
-          <ComponentViewer preview={<c.Demo />} codeHtml={codeHtml} source={source} />
+          <ComponentViewer
+            slug={c.slug}
+            title={c.title}
+            prompt={componentPrompt(c)}
+            figma={figmaUrl(c.slug)}
+            fluid={isSmall(c)}
+            codeHtml={codeHtml}
+            source={source}
+          />
         </div>
 
         <h2 id="installation" className="mt-14 scroll-mt-20 text-2xl font-medium tracking-tight">Installation</h2>
