@@ -11,7 +11,7 @@ Components are copied into your code with the shadcn CLI. They depend on very li
 | Every component | `react`, Tailwind CSS v4 | MIT |
 | Every component | `cn()` from `@/lib/utils` (created by `shadcn init`) | MIT |
 | Bento Grid, Announcement Banner | `lucide-react` icons | ISC |
-| Hero Section, Prompt Input, Model Selector, Prompt Suggestions | `motion` | MIT |
+| Hero Section, Prompt Input, Model Selector, Prompt Suggestions, Chat Message, AI Loader, Attachment | `motion` | MIT |
 | Model Selector | `@base-ui/react`: menu positioning, focus and keyboard behaviour (the default primitives of the shadcn CLI) | MIT |
 
 The CSS animations (shimmer, marquee, gradient) are plain keyframes shipped inside each registry item. There is no WerkUI runtime package to install.

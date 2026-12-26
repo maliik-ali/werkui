@@ -45,6 +45,9 @@ import FooterDemo from "@/registry/werkui/examples/footer-demo";
 import PromptInputDemo from "@/registry/werkui/examples/prompt-input-demo";
 import ModelSelectorDemo from "@/registry/werkui/examples/model-selector-demo";
 import PromptSuggestionsDemo from "@/registry/werkui/examples/prompt-suggestions-demo";
+import ChatMessageDemo from "@/registry/werkui/examples/chat-message-demo";
+import AILoaderDemo from "@/registry/werkui/examples/ai-loader-demo";
+import AttachmentDemo from "@/registry/werkui/examples/attachment-demo";
 
 export type PropDoc = { name: string; type: string; default?: string; description: string };
 
@@ -774,6 +777,69 @@ export const components: RegistryComponent[] = [
       { name: "suggestions", type: "{ label, prompt?, icon? }[]", description: "The starters. prompt is the text to send; it defaults to the label." },
       { name: "onSelect", type: "(prompt: string, suggestion) => void", description: "Called with the prompt of the chosen suggestion." },
       { name: "variant", type: '"chip" | "row"', default: '"chip"', description: "Pills that wrap, or full-width rows." },
+    ],
+  },
+  {
+    slug: "chat-message",
+    title: "Chat Message",
+    description: "One message in an AI chat. Your user's words sit in a bubble; answers stream in word by word, with copy, feedback, retry, loading and error states.",
+    category: "AI",
+    file: f("chat-message"),
+    Demo: ChatMessageDemo,
+    dependencies: ["lucide-react", "motion"],
+    uses: ["ai-loader"],
+    isNew: true,
+    props: [
+      { name: "from", type: '"user" | "assistant"', description: "Who wrote the message." },
+      { name: "status", type: '"done" | "loading" | "streaming" | "error"', default: '"done"', description: "State of an answer. While streaming, new words of a plain string fade in." },
+      { name: "children", type: "ReactNode", description: "The message. Pass a string, or rendered Markdown: lists, links and code are styled." },
+      { name: "attachments", type: "ReactNode", description: "Slot above the text, usually Attachments." },
+      { name: "avatar", type: "ReactNode", description: "Replaces the default AI avatar. Pass null to hide it." },
+      { name: "loader", type: "ReactNode", description: 'Replaces the loader while status is "loading", for example with agent steps.' },
+      { name: "errorMessage", type: "string", default: '"The answer stopped before it finished."', description: 'Text shown when status is "error".' },
+      { name: "copyText", type: "string", description: "Shows the copy button and is what it copies." },
+      { name: "feedback", type: '"up" | "down" | null', description: "The chosen thumb, when controlled." },
+      { name: "onFeedbackChange", type: '(feedback: "up" | "down" | null) => void', description: "Shows the thumbs. Called with null when a choice is taken back." },
+      { name: "onRetry", type: "() => void", description: "Shows the try again button, under an answer and in the error." },
+    ],
+  },
+  {
+    slug: "ai-loader",
+    title: "AI Loader",
+    description: "Shows that an AI is working. Four forms: dots before the first word, a shimmering label, the steps of an agent, or skeleton lines.",
+    category: "AI",
+    file: f("ai-loader"),
+    Demo: AILoaderDemo,
+    dependencies: ["lucide-react", "motion"],
+    isNew: true,
+    props: [
+      { name: "variant", type: '"dots" | "thinking" | "steps" | "skeleton"', default: '"dots"', description: "Which form to show." },
+      { name: "label", type: "string", default: '"Thinking…"', description: "Text of the thinking form. Screen readers hear it for dots and skeleton." },
+      { name: "showIcon", type: "boolean", default: "true", description: "Shows the spark before the thinking label." },
+      { name: "steps", type: '{ label: string; status: "done" | "active" | "waiting" }[]', description: "Rows of the steps form." },
+      { name: "lines", type: "number", default: "3", description: "Number of skeleton lines." },
+    ],
+  },
+  {
+    slug: "attachment",
+    title: "Attachment",
+    description: "A file card or image thumbnail for AI composers and messages, with upload progress, an error you can retry, and remove. AttachmentList animates items in and out.",
+    category: "AI",
+    file: f("attachment"),
+    Demo: AttachmentDemo,
+    dependencies: ["lucide-react", "motion"],
+    isNew: true,
+    props: [
+      { name: "name", type: "string", description: "File name." },
+      { name: "meta", type: "string", description: 'Second line of the file card, for example "PDF · 1.2 MB".' },
+      { name: "type", type: '"file" | "image"', default: '"file"', description: "A card with the name, or a square thumbnail." },
+      { name: "src", type: "string", description: "Image URL of the thumbnail." },
+      { name: "icon", type: "ReactNode", description: "Icon of the file card." },
+      { name: "status", type: '"ready" | "uploading" | "error"', default: '"ready"', description: "State of the upload." },
+      { name: "progress", type: "number", description: "Upload progress from 0 to 100." },
+      { name: "errorMessage", type: "string", default: '"Upload failed"', description: 'Text shown when status is "error".' },
+      { name: "onRetry", type: "() => void", description: "Adds a try again button to the error." },
+      { name: "onRemove", type: "() => void", description: "Shows the remove button. Leave it out once the message is sent." },
     ],
   },
 ];
