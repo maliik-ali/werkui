@@ -27,7 +27,7 @@ WerkUI works like Untitled UI: **one product in one WerkUI brand colour**. Every
 2. **Follow the existing website design.** Do not redesign the site. Reuse its look: tokens in `src/app/globals.css` (brand blue, orange accent), Geist font, rounded-full pills, bordered `bg-card` cards, dotted preview backdrop, light and dark themes. New pages and chrome should match what is already there.
 3. **Components follow the Magic UI / Kokonut UI pattern:** copy-paste source, animated and polished, installed with `npx shadcn@latest add https://www.werkui.com/r/<slug>.json`.
 4. Recommend, don't survey. Make sensible choices and say what you chose.
-5. Never commit, push or deploy unless explicitly asked.
+5. Never commit, push or deploy unless explicitly asked. Commits in this repo carry only the owner's name: author and committer Malik Ali, with no co-author, session or "Generated with" lines, in commits and in pull requests (`.claude/settings.json` turns the default lines off). Do not merge Dependabot pull requests: make the same update in an own commit and close them.
 6. **The website is built from WerkUI components only** (dogfooding). Do not write custom UI for the site. When a page needs something and no suitable library component exists, STOP and tell the owner what is missing. The owner then gives a Figma design direction, you build it as a new library component first (registry, docs, install test), and only then use it on the site. Site-only chrome that exists today (header, footer, search, install box, docs nav) is legacy; do not add more of it.
 
 ## Layout

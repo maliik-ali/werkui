@@ -17,6 +17,7 @@ import BarChartCardDemo from "@/registry/werkui/examples/bar-chart-card-demo";
 import ConnectedCardsDemo from "@/registry/werkui/examples/connected-cards-demo";
 import FoundationGridDemo from "@/registry/werkui/examples/foundation-grid-demo";
 import GaugeChartCardDemo from "@/registry/werkui/examples/gauge-chart-card-demo";
+import PromptInputDemo from "@/registry/werkui/examples/prompt-input-demo";
 import ShimmerButtonDemo from "@/registry/werkui/examples/shimmer-button-demo";
 import SpotlightCarouselDemo from "@/registry/werkui/examples/spotlight-carousel-demo";
 import { FaqAccordion } from "@/registry/werkui/faq-accordion";
@@ -39,7 +40,7 @@ const demo = (slug: string) => <ScaledDemo key={slug} slug={slug} className="h-5
 // Dealt into three columns in this order, so each column alternates whole pages and single components.
 const showcase = [
   shot("saas-landing"),
-  demo("area-chart-card"),
+  demo("prompt-input"),
   shot("admin-dashboard"),
   demo("pricing-cards"),
   shot("agency-landing"),
@@ -47,7 +48,7 @@ const showcase = [
   shot("analytics-dashboard"),
   demo("bar-chart-card"),
   shot("pricing-page"),
-  demo("sparkline-card"),
+  demo("area-chart-card"),
   shot("store-dashboard"),
   demo("comparison-table"),
 ];
@@ -76,8 +77,8 @@ export default function HomePage() {
           layout="split"
           className="max-w-6xl"
           announcement={
-            <AnnouncementBanner href="/docs/agents" badge="New">
-              Works with your AI agent
+            <AnnouncementBanner href="/docs/components#group-AI" badge="New">
+              Components for AI products
             </AnnouncementBanner>
           }
           title="The design system for SaaS and AI platforms"
@@ -184,6 +185,23 @@ export default function HomePage() {
           <Link href="/docs/components" className={outlineButton}>
             See all {components.length} components <ArrowRight />
           </Link>
+        </div>
+      </section>
+
+      <section id="ai" className="scroll-mt-16 border-t">
+        <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6 sm:py-32">
+          <SectionHeader
+            title="Start your AI product here"
+            description="A prompt box, a model selector and prompt suggestions that work together. This one is live: type, pick a model or tap a suggestion."
+          />
+          <div className="mt-12 flex justify-center sm:mt-16">
+            <PromptInputDemo />
+          </div>
+          <div className="mt-8 flex justify-center">
+            <Link href="/docs/components#group-AI" className={outlineButton}>
+              See the AI components <ArrowRight />
+            </Link>
+          </div>
         </div>
       </section>
 
