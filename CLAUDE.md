@@ -41,6 +41,7 @@ src/lib/components-registry.ts            docs metadata: title, category, props,
 src/app/                                  site: / and /docs (intro, installation, components index, components/[slug])
 src/components/site/                      site-only chrome (never imported by registry components)
 src/templates/                            template pages shown at /templates/<slug>, built only from registry components (metadata: src/lib/templates.ts)
+scripts/share-images.mjs                  favicon, share image and template share images; run `npm run share:images` after the hero, logo or a template screenshot changes
 public/templates/                         their light and dark screenshots; rebuild with `npm run templates:shots` after a template changes
 ```
 
@@ -61,7 +62,7 @@ public/templates/                         their light and dark screenshots; rebu
 1. `src/registry/werkui/<slug>.tsx` and `examples/<slug>-demo.tsx`.
 2. Entry in `registry.json` (`dependencies`, `css`, correct `type`: `registry:ui` for primitives, `registry:component` for sections).
 3. Entry in `src/lib/components-registry.ts` (slug, title, description, category, file, Demo, props).
-4. Add `isNew: true` for fresh components (shows a badge in the sidebar and search). The docs page builds the Manual install steps from `registry.json`, so keep `dependencies` and `css` accurate there.
+4. Add `isNew: true` for fresh components (shows a badge in the docs) and remove it from the release before. The docs page builds the Manual install steps from `registry.json`, so keep `dependencies` and `css` accurate there.
 5. Test the install for real, not just the build: in a throwaway shadcn project run `npx shadcn@latest add /path/to/werkui/public/r/<slug>.json`, then check the files, the CSS in `globals.css`, and that `tsc` passes there.
 6. `npm run registry:build`, then `npm run lint`, `npm run typecheck`, `npm run build`. Commit `public/r`.
 7. Look at it in the browser, in light and dark. **Responsive is required:** check 375, 640, 768, 1024 and 1280 px; nothing may overflow the page or its container (no horizontal page scroll, no clipped content), and layouts must reflow (stack on phones, columns from `sm` up). Prefer intrinsic grids like `grid-cols-[repeat(auto-fit,minmax(min(10rem,100%),1fr))]` with `min-w-0` over fixed widths. The Figma twin needs auto layout and a Mobile variant too.
@@ -94,7 +95,7 @@ Next: animated-beam or similar background effect.
 
 ## Website
 
-Modelled on magicui.design: top announcement bar, header with search (⌘K) and GitHub stars, a docs area with a left sidebar, breadcrumb with previous/next, Preview/Code tabs with a replay button, CLI/Manual install tabs, Usage, Props, and an "On this page" list. Old `/components` URLs redirect to `/docs/components`. The whole site, including every preview and template showcase, uses the WerkUI brand (see "Design language"). The landing page must not show invented testimonials, logos or numbers as if they were real.
+Modelled on magicui.design: top announcement bar, header with search (⌘K) and GitHub stars, a docs area with a left sidebar, breadcrumb with previous/next, Preview/Code tabs with a replay button, CLI/Manual install tabs, Usage, Props, and an "On this page" list. `/docs/agents`, `/llms.txt` and the `@werkui` registry namespace make the library usable by AI coding agents; `llms.txt`, the sitemap and the docs groups are generated from `components-registry.ts`, so new components appear there on their own. Old `/components` URLs redirect to `/docs/components`. The whole site, including every preview and template showcase, uses the WerkUI brand (see "Design language"). The landing page must not show invented testimonials, logos or numbers as if they were real.
 
 ## Deployment
 

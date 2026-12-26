@@ -23,6 +23,7 @@ export function SiteFooter() {
             { label: "Components", href: "/docs/components" },
             { label: "Introduction", href: "/docs" },
             { label: "Installation", href: "/docs/installation" },
+            { label: "AI agents", href: "/docs/agents" },
           ],
         },
         { title: "Templates", links: templates.map((t) => ({ label: t.title, href: `/templates/${t.slug}` })) },

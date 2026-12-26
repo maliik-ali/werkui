@@ -9,6 +9,7 @@
     "lint": "eslint",
     "registry:build": "shadcn build",
     "templates:shots": "node scripts/template-shots.mjs",
+    "share:images": "node scripts/share-images.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
