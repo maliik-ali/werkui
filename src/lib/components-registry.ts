@@ -291,13 +291,13 @@ export const components: RegistryComponent[] = [
   {
     slug: "pricing-cards",
     title: "Pricing Cards",
-    description: "Pricing plans with a monthly and yearly toggle and a highlighted featured plan.",
+    description: "Pricing plans with one-time prices or a monthly and yearly toggle, and a highlighted featured plan.",
     category: "Sections",
     file: f("pricing-cards"),
     Demo: PricingCardsDemo,
     dependencies: ["lucide-react"],
     props: [
-      { name: "plans", type: "PricingPlan[]", description: "Plans with name, price, features, cta and optional featured and badge." },
+      { name: "plans", type: "PricingPlan[]", description: "Plans with name, price, features, cta and optional priceNote, featured and badge. A single price hides the billing toggle." },
       { name: "currency", type: "string", default: '"$"', description: "Currency symbol for numeric prices." },
       { name: "defaultBilling", type: '"monthly" | "yearly"', default: '"monthly"', description: "Initially selected billing period." },
       { name: "yearlyLabel", type: "string", description: 'Small label beside the yearly option, e.g. "Save 20%".' },

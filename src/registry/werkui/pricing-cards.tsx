@@ -7,8 +7,13 @@ import { cn } from "@/lib/utils";
 export interface PricingPlan {
   name: string;
   description?: string;
-  /** Price per month. Use a string such as "Custom" for non-numeric plans. */
-  price: { monthly: number | string; yearly: number | string };
+  /**
+   * One price, or a price per month for each billing period.
+   * Use a string such as "Custom" for non-numeric plans.
+   */
+  price: number | string | { monthly: number | string; yearly: number | string };
+  /** Small line under the price, e.g. "One payment, lifetime updates". */
+  priceNote?: string;
   features: string[];
   cta: { label: string; href: string };
   /** Highlights the plan with a border and a badge. */
@@ -34,41 +39,46 @@ export function PricingCards({
   ...props
 }: PricingCardsProps) {
   const [billing, setBilling] = React.useState(defaultBilling);
+  // Without a plan that is billed by period there is nothing to switch.
+  const hasPeriods = plans.some((plan) => typeof plan.price === "object");
 
   return (
     <div className={cn("w-full", className)} {...props}>
-      <div className="flex justify-center">
-        <div role="group" aria-label="Billing period" className="inline-flex rounded-full border bg-card p-1 text-sm">
-          {(["monthly", "yearly"] as const).map((value) => (
-            <button
-              key={value}
-              type="button"
-              aria-pressed={billing === value}
-              onClick={() => setBilling(value)}
-              className={cn(
-                "flex items-center gap-2 rounded-full px-4 py-1.5 font-medium capitalize transition-colors focus-visible:outline-2 focus-visible:outline-ring",
-                billing === value ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground",
-              )}
-            >
-              {value}
-              {value === "yearly" && yearlyLabel && (
-                <span
-                  className={cn(
-                    "rounded-full px-1.5 py-0.5 text-[10px] font-semibold",
-                    billing === "yearly" ? "bg-primary-foreground/20" : "bg-accent text-accent-foreground",
-                  )}
-                >
-                  {yearlyLabel}
-                </span>
-              )}
-            </button>
-          ))}
+      {hasPeriods && (
+        <div className="flex justify-center">
+          <div role="group" aria-label="Billing period" className="inline-flex rounded-full border bg-card p-1 text-sm">
+            {(["monthly", "yearly"] as const).map((value) => (
+              <button
+                key={value}
+                type="button"
+                aria-pressed={billing === value}
+                onClick={() => setBilling(value)}
+                className={cn(
+                  "flex items-center gap-2 rounded-full px-4 py-1.5 font-medium capitalize transition-colors focus-visible:outline-2 focus-visible:outline-ring",
+                  billing === value ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground",
+                )}
+              >
+                {value}
+                {value === "yearly" && yearlyLabel && (
+                  <span
+                    className={cn(
+                      "rounded-full px-1.5 py-0.5 text-[10px] font-semibold",
+                      billing === "yearly" ? "bg-primary-foreground/20" : "bg-accent text-accent-foreground",
+                    )}
+                  >
+                    {yearlyLabel}
+                  </span>
+                )}
+              </button>
+            ))}
+          </div>
         </div>
-      </div>
+      )}
 
-      <div className="mt-8 grid grid-cols-[repeat(auto-fit,minmax(13rem,1fr))] gap-4">
+      <div className={cn("grid grid-cols-[repeat(auto-fit,minmax(13rem,1fr))] gap-4", hasPeriods && "mt-8")}>
         {plans.map((plan) => {
-          const price = plan.price[billing];
+          const byPeriod = typeof plan.price === "object";
+          const price = typeof plan.price === "object" ? plan.price[billing] : plan.price;
           return (
             <div
               key={plan.name}
@@ -88,10 +98,10 @@ export function PricingCards({
                 <span className="text-4xl font-semibold tracking-tight">
                   {typeof price === "number" ? `${currency}${price}` : price}
                 </span>
-                {typeof price === "number" && <span className="text-sm text-muted-foreground">/month</span>}
+                {byPeriod && typeof price === "number" && <span className="text-sm text-muted-foreground">/month</span>}
               </p>
-              <p className="mt-1 h-4 text-xs text-muted-foreground">
-                {typeof price === "number" && billing === "yearly" ? "Billed yearly" : ""}
+              <p className="mt-1 min-h-4 text-xs text-muted-foreground">
+                {plan.priceNote ?? (byPeriod && typeof price === "number" && billing === "yearly" ? "Billed yearly" : "")}
               </p>
               <a
                 href={plan.cta.href}

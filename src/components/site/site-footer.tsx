@@ -30,6 +30,7 @@ export function SiteFooter() {
         {
           title: "Project",
           links: [
+            { label: "Pricing", href: "/pricing" },
             { label: "GitHub", href: site.github },
             { label: "Malik Ali", href: "https://malikali.de" },
             { label: "Rayvens", href: "https://rayvens.com" },

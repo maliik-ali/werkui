@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "",
     "/templates",
     ...templates.map((t) => `/templates/${t.slug}`),
+    "/pricing",
     "/docs",
     "/docs/installation",
     "/docs/agents",

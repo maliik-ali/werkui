@@ -184,7 +184,7 @@
       "name": "pricing-cards",
       "type": "registry:component",
       "title": "Pricing Cards",
-      "description": "Pricing plans with a monthly and yearly toggle and a highlighted featured plan.",
+      "description": "Pricing plans with one-time prices or a monthly and yearly toggle, and a highlighted featured plan.",
       "dependencies": [
         "lucide-react"
       ],

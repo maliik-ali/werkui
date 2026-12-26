@@ -74,6 +74,7 @@ const nav: NavbarLink[] = [
       { label: "Foundations", href: "/#foundations", description: "Colour, type, shape and icons", icon: <Palette /> },
     ],
   },
+  { label: "Pricing", href: "/pricing" },
 ];
 
 /** Below this the button says "GitHub" instead of a count. */
@@ -86,6 +87,7 @@ const searchItems = [
   { title: "Foundations", description: "Colour, type, shape, icons and light and dark", href: "/#foundations" },
   { title: "Free Figma files", description: "Dashboard kits and an agency page on Figma Community", href: "/templates#figma" },
   { title: "Templates", description: "Landing pages and dashboards built from WerkUI", href: "/templates" },
+  { title: "Pricing", description: "What is free, what comes later, and how WerkUI compares", href: "/pricing" },
   ...templates.map((t) => ({ title: `${t.title} template`, description: t.description, href: `/templates/${t.slug}` })),
   ...components.map((c) => ({ title: c.title, description: c.description, href: `/docs/components/${c.slug}` })),
 ];
@@ -116,10 +118,10 @@ export async function SiteHeader() {
             target="_blank"
             rel="noreferrer"
             aria-label="GitHub repository"
-            className="flex h-9 items-center gap-1.5 rounded-[10px] border px-2.5 text-sm text-muted-foreground transition-colors hover:text-foreground sm:px-3"
+            className="flex h-9 items-center gap-1.5 rounded-[10px] md:max-lg:hidden border px-2.5 text-sm text-muted-foreground transition-colors hover:text-foreground sm:px-3"
           >
             <Star className="size-3.5" />
-            <span className="hidden sm:inline md:hidden lg:inline">{stars === null || stars < minStars ? "GitHub" : stars.toLocaleString("en")}</span>
+            <span className="hidden sm:inline">{stars === null || stars < minStars ? "GitHub" : stars.toLocaleString("en")}</span>
           </a>
           <ThemeToggle />
         </>
