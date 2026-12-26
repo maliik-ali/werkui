@@ -1,5 +1,8 @@
-/** The WerkUI Figma library. Visitors can open the links only while the file is shared with "Anyone with the link". */
-const file = "https://www.figma.com/design/CJ0PBSj6XUuVmqDY28KVLF/WerkUI-Library";
+/**
+ * Address of the free WerkUI Figma file. Its node ids are the same as in the library.
+ * If it is empty, the docs show no Figma button. Never put the private library here: it holds the paid screens.
+ */
+const file: string = "https://www.figma.com/design/N9WyqKrW3tWkKZWKrutSTd/WerkUI-Free";
 
 /** Node of each component that has a Figma version. Add a line when a new one is drawn. */
 const nodes: Record<string, string> = {
@@ -24,4 +27,4 @@ const nodes: Record<string, string> = {
   "stat-card": "16:60",
 };
 
-export const figmaUrl = (slug: string) => (nodes[slug] ? `${file}?node-id=${nodes[slug].replace(":", "-")}` : undefined);
+export const figmaUrl = (slug: string) => (file && nodes[slug] ? `${file}?node-id=${nodes[slug].replace(":", "-")}` : undefined);
