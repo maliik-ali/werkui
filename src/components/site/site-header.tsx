@@ -4,6 +4,8 @@ import { Star } from "lucide-react";
 import { components } from "@/lib/components-registry";
 import { site } from "@/lib/site";
 import { templates } from "@/lib/templates";
+import { Navbar } from "@/registry/werkui/navbar";
+import { ClientLink } from "./client-link";
 import { SearchDialog } from "./search-dialog";
 import { ThemeToggle } from "./theme-toggle";
 
@@ -21,15 +23,19 @@ async function getStars(): Promise<number | null> {
 }
 
 const nav = [
-  { href: "/#foundations", label: "Foundations", className: "hidden lg:block" },
-  { href: "/docs/components", label: "Components", className: "hidden md:block" },
-  { href: "/docs", label: "Docs", className: "" },
-  { href: "/templates", label: "Templates", className: "hidden min-[420px]:block" },
+  { href: "/#foundations", label: "Foundations" },
+  { href: "/docs/components", label: "Components" },
+  { href: "/templates", label: "Templates" },
+  { href: "/docs", label: "Docs" },
 ];
+
+/** Below this the button says "GitHub" instead of a count. */
+const minStars = 25;
 
 const searchItems = [
   { title: "Introduction", description: "What WerkUI is and how to use it", href: "/docs" },
   { title: "Installation", description: "Set up WerkUI in your project", href: "/docs/installation" },
+  { title: "AI agents", description: "Use WerkUI with Claude Code, Cursor and other coding agents", href: "/docs/agents" },
   { title: "Foundations", description: "Colour, type, shape, icons and light and dark", href: "/#foundations" },
   { title: "Templates", description: "Landing pages and dashboards built from WerkUI", href: "/templates" },
   ...templates.map((t) => ({ title: `${t.title} template`, description: t.description, href: `/templates/${t.slug}` })),
@@ -39,20 +45,18 @@ const searchItems = [
 export async function SiteHeader() {
   const stars = await getStars();
   return (
-    <header className="sticky top-0 z-50 border-b bg-background/80 backdrop-blur">
-      <div className="mx-auto flex h-14 max-w-6xl items-center gap-4 px-4 sm:gap-6 sm:px-6">
+    <Navbar
+      className="z-50 border-border bg-background/80 backdrop-blur"
+      linkAs={ClientLink}
+      links={nav}
+      logo={
         <Link href="/" className="flex items-center gap-2 font-medium tracking-tight">
           <span aria-hidden="true" className="grid size-7 place-items-center rounded-md bg-primary text-sm font-medium text-primary-foreground">W</span>
           WerkUI
         </Link>
-        <nav className="flex items-center gap-4 text-sm text-muted-foreground sm:gap-5">
-          {nav.map((n) => (
-            <Link key={n.href} href={n.href} className={`transition-colors hover:text-foreground ${n.className}`}>
-              {n.label}
-            </Link>
-          ))}
-        </nav>
-        <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
+      }
+      tools={
+        <>
           <SearchDialog items={searchItems} />
           <a
             href={site.github}
@@ -62,11 +66,11 @@ export async function SiteHeader() {
             className="flex h-9 items-center gap-1.5 rounded-[10px] border px-2.5 text-sm text-muted-foreground transition-colors hover:text-foreground sm:px-3"
           >
             <Star className="size-3.5" />
-            <span className="hidden sm:inline">{stars === null ? "GitHub" : stars.toLocaleString()}</span>
+            <span className="hidden sm:inline">{stars === null || stars < minStars ? "GitHub" : stars.toLocaleString("en")}</span>
           </a>
           <ThemeToggle />
-        </div>
-      </div>
-    </header>
+        </>
+      }
+    />
   );
 }

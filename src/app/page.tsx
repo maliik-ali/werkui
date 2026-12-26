@@ -1,11 +1,13 @@
 import Link from "next/link";
-import { ArrowRight, BookOpen, Copy, Eye, Moon, Wand2 } from "lucide-react";
+import { ArrowRight, BookOpen, Bot, Copy, Eye, Moon, Wand2 } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { glassButton, lightButton, outlineButton } from "@/components/site/buttons";
+import { CodeBlock } from "@/components/site/code-block";
 import { CardPreview } from "@/components/site/card-preview";
 import { InstallCommand } from "@/components/site/install-command";
 import { ScaledDemo } from "@/components/site/scaled-demo";
 import { components, getComponent } from "@/lib/components-registry";
+import { agentPrompt } from "@/lib/agents";
 import { installCommand } from "@/lib/site";
 import { templates } from "@/lib/templates";
 import { cn } from "@/lib/utils";
@@ -52,12 +54,13 @@ const faqs = [
   { question: "Is WerkUI free?", answer: "Yes. Every component here is free and MIT licensed, for personal and commercial projects. Paid templates come later, built from these same components." },
   { question: "Do I need shadcn/ui?", answer: "You need the shadcn CLI to install with one command, and the cn helper it creates. You can also copy any file by hand: see the Manual tab on each component." },
   { question: "Does it work outside Next.js?", answer: "The components are plain React with Tailwind CSS v4. They work in Next.js, Vite and Remix. A few use the use client directive, which other frameworks ignore." },
+  { question: "Can my AI agent use it?", answer: "Yes. Claude Code, Cursor, Codex and other agents can search and install WerkUI through the shadcn MCP server, or read the component list at werkui.com/llms.txt." },
   { question: "Will it match my brand?", answer: "Components only use theme tokens such as primary, card and muted-foreground, so they pick up your colours and your dark mode automatically." },
-  { question: "Is there a Figma file?", answer: "Yes, a WerkUI Figma library with the same components, variables and light and dark modes is in the works and will be released alongside the templates." },
+  { question: "Is there a Figma file?", answer: "Not yet. A WerkUI Figma library with the same components, variables and light and dark modes is being built. The code is ready to use today." },
 ];
 
 export default function HomePage() {
-  const featured = ["hero-section", "pricing-cards", "tilted-showcase", "bento-grid", "testimonials-marquee", "stats-grid"]
+  const featured = ["hero-section", "area-chart-card", "pricing-cards", "data-table", "bento-grid", "bar-chart-card"]
     .map((slug) => getComponent(slug))
     .filter((c) => c !== undefined);
 
@@ -68,8 +71,8 @@ export default function HomePage() {
           layout="split"
           className="max-w-6xl"
           announcement={
-            <AnnouncementBanner href="/docs/components" badge="New">
-              13 new components
+            <AnnouncementBanner href="/docs/agents" badge="New">
+              Works with your AI agent
             </AnnouncementBanner>
           }
           title="The design system for SaaS and AI platforms"
@@ -130,7 +133,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="foundations" className="scroll-mt-14 border-y">
+      <section id="foundations" className="scroll-mt-16 border-y">
         <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6 sm:py-32">
           <SectionHeader
             title="Change one token. Every page follows."
@@ -203,6 +206,20 @@ export default function HomePage() {
                   <div className="flex flex-col gap-4">
                     <InstallCommand command={installCommand("bar-chart-card")} />
                     <BarChartCardDemo />
+                  </div>
+                ),
+              },
+              {
+                icon: <Bot />,
+                title: "Ready for AI agents",
+                description: "Give Claude Code, Cursor or Codex one prompt. It finds the right component and installs it.",
+                tone: "dusk",
+                media: (
+                  <div className="flex flex-col items-center gap-4">
+                    <CodeBlock code={agentPrompt} lang="md" className="w-full [&_pre]:whitespace-pre-wrap [&_pre]:pr-10" />
+                    <Link href="/docs/agents" className={outlineButton}>
+                      Set up your agent <ArrowRight />
+                    </Link>
                   </div>
                 ),
               },

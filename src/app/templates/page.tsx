@@ -48,7 +48,7 @@ export default function TemplatesPage() {
         </div>
       </GridFrame>
       <GridFrameDivider />
-      <GridFrame id="gallery" aria-label="Templates" className="scroll-mt-14">
+      <GridFrame id="gallery" aria-label="Templates" className="scroll-mt-16">
         <TemplateGallery titleAs="h2" items={templates.map(toGalleryItem)} />
       </GridFrame>
       <GridFrameDivider />

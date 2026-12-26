@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { components } from "@/lib/components-registry";
+import { CardPreview } from "@/components/site/card-preview";
+import { componentGroups, components } from "@/lib/components-registry";
+import { FeatureCards } from "@/registry/werkui/feature-cards";
 
 export const metadata: Metadata = {
   title: "Components",
@@ -8,27 +9,31 @@ export const metadata: Metadata = {
 };
 
 export default function ComponentsIndexPage() {
-  const sorted = [...components].sort((a, b) => a.title.localeCompare(b.title));
   return (
     <div className="py-10">
       <p className="text-sm text-muted-foreground">Docs / Components</p>
       <h1 className="mt-2 text-4xl font-medium tracking-tight">Components</h1>
       <p className="mt-3 max-w-2xl text-muted-foreground">
-        Here you can find all the components available in the library. Each one is free, copy-paste and yours to edit.
+        {components.length} components for landing pages and dashboards. Each one is free, copy-paste and yours to edit.
       </p>
-      <ul className="mt-10 grid gap-x-8 gap-y-5 sm:grid-cols-2 xl:grid-cols-3">
-        {sorted.map((c) => (
-          <li key={c.slug}>
-            <Link href={`/docs/components/${c.slug}`} className="group block">
-              <span className="flex items-center gap-2 text-lg font-medium transition-colors group-hover:text-primary-text">
-                {c.title}
-                {c.isNew && <span className="text-[11px] font-medium text-primary-text">New</span>}
-              </span>
-              <span className="mt-0.5 line-clamp-2 block text-sm text-muted-foreground">{c.description}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      {componentGroups.map((group) => (
+        <section key={group.category} aria-labelledby={`group-${group.category}`} className="mt-12">
+          <h2 id={`group-${group.category}`} className="scroll-mt-20 text-2xl font-medium tracking-tight">
+            {group.category}
+          </h2>
+          {/* Previews are live, so cards outside the screen are not laid out or painted. */}
+          <FeatureCards
+            className="mt-5 grid-cols-[repeat(auto-fill,minmax(min(var(--card-min),100%),1fr))] [&>*]:[contain-intrinsic-size:auto_20rem] [&>*]:[content-visibility:auto]"
+            items={group.items.map((c) => ({
+              title: c.title,
+              description: <span className="line-clamp-2 text-sm">{c.description}</span>,
+              href: `/docs/components/${c.slug}`,
+              badge: c.isNew ? "New" : undefined,
+              media: <CardPreview component={c} width={740} className="h-full" />,
+            }))}
+          />
+        </section>
+      ))}
     </div>
   );
 }

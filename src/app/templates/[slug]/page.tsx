@@ -6,6 +6,7 @@ import { ArrowLeft } from "lucide-react";
 import { ScaledDemo } from "@/components/site/scaled-demo";
 import { getComponent } from "@/lib/components-registry";
 import { toGalleryItem } from "@/lib/template-items";
+import { site } from "@/lib/site";
 import { getTemplate, templates } from "@/lib/templates";
 import { FeatureCards } from "@/registry/werkui/feature-cards";
 import { GridFrame, GridFrameDivider } from "@/registry/werkui/grid-frame";
@@ -20,7 +21,16 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const t = getTemplate((await params).slug);
-  return t ? { title: `${t.title} template`, description: t.description } : {};
+  if (!t) return {};
+  return {
+    title: `${t.title} template`,
+    description: t.description,
+    openGraph: {
+      type: "website",
+      siteName: site.name,
+      images: [{ url: `/templates/${t.slug}-share.jpg`, width: 1200, height: 630, alt: `${t.title} template` }],
+    },
+  };
 }
 
 export default function TemplatePage({ params }: Params) {
