@@ -1,16 +1,16 @@
 import Link from "next/link";
-import { ArrowRight, BookOpen, Bot, Copy, Eye, Moon, Wand2 } from "lucide-react";
-import { buttonVariants } from "@/components/ui/button";
-import { glassButton, lightButton, outlineButton } from "@/components/site/buttons";
+import { ArrowRight, Bot, Copy, Eye, Moon, Wand2 } from "lucide-react";
+import { glassButton, lightButton, outlineButton, primaryButton } from "@/components/site/buttons";
 import { CodeBlock } from "@/components/site/code-block";
 import { CardPreview } from "@/components/site/card-preview";
 import { InstallCommand } from "@/components/site/install-command";
 import { ScaledDemo } from "@/components/site/scaled-demo";
+import { TemplateShot } from "@/components/site/template-shot";
 import { components, getComponent } from "@/lib/components-registry";
+import { figmaUsers } from "@/lib/figma-files";
 import { agentPrompt } from "@/lib/agents";
 import { installCommand } from "@/lib/site";
 import { templates } from "@/lib/templates";
-import { cn } from "@/lib/utils";
 import { AnnouncementBanner } from "@/registry/werkui/announcement-banner";
 import { CtaSection } from "@/registry/werkui/cta-section";
 import BarChartCardDemo from "@/registry/werkui/examples/bar-chart-card-demo";
@@ -29,23 +29,28 @@ import { StatsGrid } from "@/registry/werkui/stats-grid";
 import { TiltedShowcase } from "@/registry/werkui/tilted-showcase";
 import { WordRotate } from "@/registry/werkui/word-rotate";
 
-const heroPrimary = cn(buttonVariants({ size: "lg" }), "h-11 rounded-[10px] px-5 text-sm font-semibold");
-const heroOutline = cn(buttonVariants({ variant: "outline", size: "lg" }), "h-11 rounded-[10px] px-5 text-sm font-semibold shadow-xs");
+const shot = (slug: string) => (
+  <div key={slug} className="h-72 overflow-hidden">
+    <TemplateShot slug={slug} title="" sizes="480px" className="w-full" />
+  </div>
+);
+const demo = (slug: string) => <ScaledDemo key={slug} slug={slug} className="h-52 bg-muted/30" />;
 
+// Dealt into three columns in this order, so each column alternates whole pages and single components.
 const showcase = [
-  "stat-card",
-  "area-chart-card",
-  "pricing-cards",
-  "sparkline-card",
-  "bar-chart-card",
-  "progress-list",
-  "gauge-chart-card",
-  "data-table",
-  "metric-card",
-  "navbar",
-  "bento-grid",
-  "page-header",
-].map((slug) => <ScaledDemo key={slug} slug={slug} className="h-56 bg-muted/30" />);
+  shot("saas-landing"),
+  demo("area-chart-card"),
+  shot("admin-dashboard"),
+  demo("pricing-cards"),
+  shot("agency-landing"),
+  demo("data-table"),
+  shot("analytics-dashboard"),
+  demo("bar-chart-card"),
+  shot("pricing-page"),
+  demo("sparkline-card"),
+  shot("store-dashboard"),
+  demo("comparison-table"),
+];
 
 const tools = ["React", "Next.js", "Tailwind CSS", "TypeScript", "Motion", "shadcn CLI", "Vite"];
 
@@ -56,7 +61,7 @@ const faqs = [
   { question: "Does it work outside Next.js?", answer: "The components are plain React with Tailwind CSS v4. They work in Next.js, Vite and Remix. A few use the use client directive, which other frameworks ignore." },
   { question: "Can my AI agent use it?", answer: "Yes. Claude Code, Cursor, Codex and other agents can search and install WerkUI through the shadcn MCP server, or read the component list at werkui.com/llms.txt." },
   { question: "Will it match my brand?", answer: "Components only use theme tokens such as primary, card and muted-foreground, so they pick up your colours and your dark mode automatically." },
-  { question: "Is there a Figma file?", answer: "Not yet. A WerkUI Figma library with the same components, variables and light and dark modes is being built. The code is ready to use today." },
+  { question: "Is there a Figma file?", answer: "The WerkUI library itself is still being built, with the same components, variables and light and dark modes. Until then there are four free Figma files on the Templates page." },
 ];
 
 export default function HomePage() {
@@ -76,23 +81,33 @@ export default function HomePage() {
             </AnnouncementBanner>
           }
           title="The design system for SaaS and AI platforms"
-          description="WerkUI is a free, open-source design system. Tokens, components and templates share one visual language, from your landing page to your dashboard."
+          description="Free, open-source React components and templates. One visual language, from your landing page to your dashboard."
           actions={
             <div className="flex w-full flex-col gap-6">
               <div className="flex flex-wrap gap-3">
-                <Link href="/docs/components" className={heroPrimary}>
+                <Link href="/docs/components" className={primaryButton}>
                   Browse components <ArrowRight />
                 </Link>
-                <Link href="/docs/installation" className={heroOutline}>
-                  <BookOpen /> Installation
+                <Link href="/templates" className={outlineButton}>
+                  See templates
                 </Link>
               </div>
-              <div className="w-full max-w-xl">
+              <div className="w-full max-w-lg">
                 <InstallCommand command={installCommand("stat-card")} />
               </div>
+              <p className="text-sm text-muted-foreground">
+                From the designer of free Figma files with{" "}
+                <Link href="/templates#figma" className="font-medium text-foreground underline underline-offset-4">
+                  {figmaUsers} users
+                </Link>
+                .
+              </p>
             </div>
           }
-          media={<TiltedShowcase items={showcase} className="h-[26rem] sm:h-[34rem] lg:h-[46rem]" />}
+          media={
+            // Runs past the page column to the right edge of the window.
+            <TiltedShowcase items={showcase} className="h-[26rem] sm:h-[34rem] lg:h-[48rem] lg:w-[calc(100%+max(0px,(100vw-72rem)/2)+1.5rem)]" />
+          }
         />
       </div>
 
