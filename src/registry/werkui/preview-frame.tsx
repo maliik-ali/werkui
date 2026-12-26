@@ -1,7 +1,8 @@
 "use client";
 
 import * as React from "react";
-import { Maximize2, Monitor, Moon, RotateCcw, Smartphone, Sun, Tablet } from "lucide-react";
+import { Menu } from "@base-ui/react/menu";
+import { ChevronDown, Maximize2, Monitor, Moon, RotateCcw, Smartphone, Sun, Tablet } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export type PreviewDevice = {
@@ -16,8 +17,10 @@ export type PreviewDevice = {
 export type PreviewScheme = {
   id: string;
   name: string;
-  /** Colour of the swatch, any CSS colour. */
+  /** Main colour, any CSS colour. */
   color: string;
+  /** Colours of the strip in the menu, from light to strong. */
+  palette?: string[];
 };
 
 export const previewDevices: PreviewDevice[] = [
@@ -47,6 +50,11 @@ export interface PreviewFrameProps extends Omit<React.ComponentProps<"div">, "ti
 const iconButton =
   "grid size-8 cursor-pointer place-items-center rounded-md border border-transparent text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none aria-pressed:border-border aria-pressed:bg-card aria-pressed:text-foreground [&_svg]:size-4 [&_svg]:[stroke-width:1.5]";
 
+/** The line around it keeps a black colour visible in dark. */
+const Dot = ({ color }: { color: string }) => (
+  <span aria-hidden className="size-4 shrink-0 rounded-[5px] dark:ring-1 dark:ring-foreground/25" style={{ background: color }} />
+);
+
 /**
  * Shows a page of your site at desktop, tablet and phone width, in a colour scheme and in light or dark.
  * The page is a real document, so its breakpoints and its popups behave as they do for visitors.
@@ -75,6 +83,7 @@ export function PreviewFrame({
   const [run, setRun] = React.useState(0);
   const [ready, setReady] = React.useState(false);
   const scheme = controlled ?? inner;
+  const current = schemes.find((s) => s.id === scheme) ?? schemes[0];
 
   if (base !== initialDark) {
     setBase(initialDark);
@@ -127,23 +136,57 @@ export function PreviewFrame({
   return (
     <div className={cn("w-full overflow-hidden rounded-xl border bg-card", className)} {...props}>
       <div className="flex items-center justify-between gap-2 border-b bg-muted/50 px-3 py-2 sm:grid sm:grid-cols-[1fr_auto_1fr]">
-        <div role="group" aria-label="Colour scheme" className="flex min-w-0 flex-wrap gap-1">
-          {schemes.map((s) => (
-            <button
-              key={s.id}
-              type="button"
-              aria-label={s.name}
-              title={s.name}
-              aria-pressed={s.id === scheme}
-              onClick={() => {
-                setInner(s.id);
-                onSchemeChange?.(s.id);
-              }}
-              className="grid size-7 cursor-pointer place-items-center rounded-full border border-transparent transition-colors hover:border-border focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none aria-pressed:border-foreground"
-            >
-              <span className="size-4 rounded-full ring-1 ring-foreground/25" style={{ background: s.color }} />
-            </button>
-          ))}
+        <div className="flex min-w-0">
+          {current ? (
+            <Menu.Root modal={false}>
+              <Menu.Trigger
+                aria-label={`Colour scheme: ${current.name}`}
+                className="group inline-flex h-8 min-w-0 cursor-pointer items-center gap-2 rounded-lg border bg-card px-2.5 text-sm font-medium transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none data-popup-open:bg-muted"
+              >
+                <Dot color={current.color} />
+                <span className="truncate">{current.name}</span>
+                <ChevronDown
+                  className="size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-data-popup-open:rotate-180 motion-reduce:transition-none"
+                  strokeWidth={1.5}
+                  aria-hidden
+                />
+              </Menu.Trigger>
+              <Menu.Portal>
+                <Menu.Positioner align="start" sideOffset={8} collisionPadding={16} className="z-50 outline-none">
+                  <Menu.Popup className="w-60 max-w-(--available-width) origin-(--transform-origin) rounded-xl border bg-popover p-1.5 text-popover-foreground shadow-lg transition-[opacity,scale,translate] duration-200 ease-out outline-none data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:-translate-y-1 data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none">
+                    <Menu.RadioGroup
+                      aria-label="Colour scheme"
+                      value={current.id}
+                      onValueChange={(id: string) => {
+                        setInner(id);
+                        onSchemeChange?.(id);
+                      }}
+                      className="flex flex-col gap-0.5"
+                    >
+                      {schemes.map((s) => (
+                        <Menu.RadioItem
+                          key={s.id}
+                          value={s.id}
+                          closeOnClick
+                          className="flex h-10 cursor-pointer items-center gap-2.5 rounded-md px-2.5 text-sm font-medium text-muted-foreground outline-none select-none data-checked:bg-muted data-checked:text-foreground data-highlighted:bg-muted data-highlighted:text-foreground"
+                        >
+                          <Dot color={s.color} />
+                          <span className="min-w-0 flex-1 truncate">{s.name}</span>
+                          {s.palette ? (
+                            <span aria-hidden className="flex h-4 w-20 shrink-0 overflow-hidden rounded-sm">
+                              {s.palette.map((color, i) => (
+                                <span key={i} className="flex-1" style={{ background: color }} />
+                              ))}
+                            </span>
+                          ) : null}
+                        </Menu.RadioItem>
+                      ))}
+                    </Menu.RadioGroup>
+                  </Menu.Popup>
+                </Menu.Positioner>
+              </Menu.Portal>
+            </Menu.Root>
+          ) : null}
         </div>
         <div role="group" aria-label="Screen size" className="hidden gap-1 sm:flex">
           {devices.map((d, i) => (
