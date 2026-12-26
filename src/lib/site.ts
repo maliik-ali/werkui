@@ -4,8 +4,8 @@ export const site = {
   description:
     "A free, open-source design system: theme tokens, React components and templates for SaaS and AI landing pages and dashboards. Built with Tailwind CSS and installed with the shadcn CLI.",
   url: "https://www.werkui.com",
-  github: "https://github.com/maliik-ali/werkui",
-  githubRepo: "maliik-ali/werkui",
+  github: "https://github.com/WerkUI/werkui",
+  githubRepo: "WerkUI/werkui",
 };
 
 export const installCommand = (slug: string) =>
