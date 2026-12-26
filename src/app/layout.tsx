@@ -14,6 +14,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: `${site.name}: ${site.tagline}`, template: `%s | ${site.name}` },
   description: site.description,
+  // "./" resolves to the address of the page itself.
+  alternates: { canonical: "./" },
+  // Titles and descriptions are left out so each page fills in its own.
+  openGraph: { type: "website", siteName: site.name },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 const points = [
   ["Copy and paste", "Components are copied into your project with the shadcn CLI. There is no WerkUI package to depend on."],
-  ["Made for landing pages", "Heroes, bento grids, pricing, testimonials and the small details that make marketing pages feel finished."],
+  ["Made for SaaS and AI", "Heroes, pricing and testimonials for the landing page. Charts, tables and a sidebar for the dashboard behind it."],
   ["Animated and accessible", "Motion that respects reduced-motion settings, visible focus states and semantic markup."],
   ["Yours to change", "Colours come from your theme tokens, so a component matches your brand and works in light and dark."],
 ];

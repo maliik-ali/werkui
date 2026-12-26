@@ -139,7 +139,7 @@
       "name": "navbar",
       "type": "registry:component",
       "title": "Navbar",
-      "description": "A sticky navigation bar with a blurred background on scroll and an accessible mobile menu.",
+      "description": "A sticky navigation bar with dropdown menus, a blurred background on scroll and an accessible mobile menu.",
       "dependencies": [
         "lucide-react"
       ],
