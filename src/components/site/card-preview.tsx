@@ -3,7 +3,7 @@ import type { RegistryComponent } from "@/lib/components-registry";
 
 /** Non-interactive thumbnail of a component demo. Wide demos are rendered at `width` and scaled down to about a third. */
 export function CardPreview({ component: c, width = 960, className }: { component: RegistryComponent; width?: number; className?: string }) {
-  const wide = c.category === "Sections" || c.category === "Layout" || c.category === "Dashboard" || c.slug === "prompt-input" || c.slug === "prompt-suggestions";
+  const wide = c.category === "Sections" || c.category === "Layout" || c.category === "Dashboard" || ["prompt-input", "prompt-suggestions", "chat-message", "ai-loader", "attachment"].includes(c.slug);
   return (
     <div
       inert

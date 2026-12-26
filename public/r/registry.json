@@ -779,6 +779,68 @@
           "type": "registry:ui"
         }
       ]
+    },
+    {
+      "name": "chat-message",
+      "type": "registry:ui",
+      "title": "Chat Message",
+      "description": "One message in an AI chat: a user bubble or an answer with streaming words, copy, feedback, retry, loading and error states.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://www.werkui.com/r/ai-loader.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/chat-message.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ai-loader",
+      "type": "registry:ui",
+      "title": "AI Loader",
+      "description": "Shows that an AI is working, as dots, a shimmering label, agent steps or skeleton lines.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)"
+        },
+        "light": {
+          "success": "#15803d"
+        },
+        "dark": {
+          "success": "oklch(0.72 0.17 152)"
+        }
+      },
+      "files": [
+        {
+          "path": "src/registry/werkui/ai-loader.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "attachment",
+      "type": "registry:ui",
+      "title": "Attachment",
+      "description": "A file or image in an AI composer or message, with upload progress, error and remove.",
+      "dependencies": [
+        "lucide-react",
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/attachment.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }
