@@ -42,6 +42,9 @@ import FeatureStepsDemo from "@/registry/werkui/examples/feature-steps-demo";
 import ComparisonTableDemo from "@/registry/werkui/examples/comparison-table-demo";
 import TokenSwatchesDemo from "@/registry/werkui/examples/token-swatches-demo";
 import FooterDemo from "@/registry/werkui/examples/footer-demo";
+import PromptInputDemo from "@/registry/werkui/examples/prompt-input-demo";
+import ModelSelectorDemo from "@/registry/werkui/examples/model-selector-demo";
+import PromptSuggestionsDemo from "@/registry/werkui/examples/prompt-suggestions-demo";
 
 export type PropDoc = { name: string; type: string; default?: string; description: string };
 
@@ -49,7 +52,7 @@ export type RegistryComponent = {
   slug: string;
   title: string;
   description: string;
-  category: "Buttons" | "Text" | "Layout" | "Sections" | "Dashboard";
+  category: "Buttons" | "Text" | "Layout" | "Sections" | "Dashboard" | "AI";
   /** Path of the component source, relative to the project root. */
   file: string;
   Demo: ComponentType;
@@ -727,6 +730,69 @@ export const components: RegistryComponent[] = [
       { name: "actions", type: "ReactNode", description: "Icon links or buttons." },
       { name: "bottom", type: "ReactNode", description: "Copyright and legal links." },
       { name: "wordmark", type: "string", description: "Brand name set very large at the bottom edge." },
+    ],
+  },
+  {
+    slug: "prompt-input",
+    title: "Prompt Input",
+    description: "The composer of an AI chat. It grows with the text, takes files, voice and a Think mode, and lights up its border while the answer streams.",
+    category: "AI",
+    file: f("prompt-input"),
+    Demo: PromptInputDemo,
+    dependencies: ["lucide-react", "motion"],
+    isNew: true,
+    props: [
+      { name: "value / defaultValue", type: "string", description: "Text, controlled or uncontrolled." },
+      { name: "onValueChange", type: "(value: string) => void", description: "Called on every change, and with an empty string after a prompt is sent." },
+      { name: "onSubmit", type: "(value: string) => void", description: "Called with the trimmed text on Enter or the send button. Shift + Enter adds a line." },
+      { name: "generating", type: "boolean", default: "false", description: "The answer is streaming: the border lights up and send becomes stop." },
+      { name: "onStop", type: "() => void", description: "Called by the stop button." },
+      { name: "placeholder", type: "string | string[]", default: '"Ask anything…"', description: "Pass several and they take turns while the field is empty." },
+      { name: "label", type: "string", default: '"Prompt"', description: "Accessible name of the text field." },
+      { name: "onAttach", type: "(files: File[]) => void", description: "Shows the attach button. Called with the picked files." },
+      { name: "accept", type: "string", description: "File types the attach button accepts." },
+      { name: "thinking", type: "boolean", default: "false", description: "Whether Think mode is on." },
+      { name: "onThinkingChange", type: "(thinking: boolean) => void", description: "Shows the Think toggle. Called with the new state." },
+      { name: "listening", type: "boolean", default: "false", description: "Whether the microphone is on. The icon becomes a waveform." },
+      { name: "onListeningChange", type: "(listening: boolean) => void", description: "Shows the voice button. Called with the new state; recording is up to you." },
+      { name: "model", type: "ReactNode", description: "Slot before the voice button, usually a Model Selector." },
+      { name: "maxHeight", type: "number", default: "240", description: "Tallest the text field grows before it scrolls, in pixels." },
+      { name: "inputRef", type: "Ref<HTMLTextAreaElement>", description: "Ref to the textarea, for example to focus it after a suggestion." },
+    ],
+  },
+  {
+    slug: "model-selector",
+    title: "Model Selector",
+    description: "A compact button that shows the current AI model and opens a menu with names, short descriptions and badges. Works from the keyboard.",
+    category: "AI",
+    file: f("model-selector"),
+    Demo: ModelSelectorDemo,
+    dependencies: ["@base-ui/react", "lucide-react", "motion"],
+    isNew: true,
+    props: [
+      { name: "models", type: "{ id, name, description?, badge?, disabled? }[]", description: "The models to choose from." },
+      { name: "value / defaultValue", type: "string", description: "Id of the selected model, controlled or uncontrolled. Defaults to the first model." },
+      { name: "onValueChange", type: "(id: string) => void", description: "Called with the id of the chosen model." },
+      { name: "label", type: "string", default: '"Model"', description: "Heading of the menu." },
+      { name: "onMore", type: "() => void", description: "Shows a last row that opens your full list of models." },
+      { name: "moreLabel", type: "string", default: '"More models"', description: "Text of the last row." },
+      { name: "side", type: '"top" | "bottom"', default: '"bottom"', description: "Side the menu opens on. It flips when there is no room." },
+      { name: "align", type: '"start" | "center" | "end"', default: '"end"', description: "Edge of the button the menu lines up with." },
+    ],
+  },
+  {
+    slug: "prompt-suggestions",
+    title: "Prompt Suggestions",
+    description: "Prompt starters that arrive one after another under an AI composer, as wrapping pills or full-width rows.",
+    category: "AI",
+    file: f("prompt-suggestions"),
+    Demo: PromptSuggestionsDemo,
+    dependencies: ["motion"],
+    isNew: true,
+    props: [
+      { name: "suggestions", type: "{ label, prompt?, icon? }[]", description: "The starters. prompt is the text to send; it defaults to the label." },
+      { name: "onSelect", type: "(prompt: string, suggestion) => void", description: "Called with the prompt of the chosen suggestion." },
+      { name: "variant", type: '"chip" | "row"', default: '"chip"', description: "Pills that wrap, or full-width rows." },
     ],
   },
 ];
