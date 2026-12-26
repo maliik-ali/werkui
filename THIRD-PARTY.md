@@ -11,7 +11,8 @@ Components are copied into your code with the shadcn CLI. They depend on very li
 | Every component | `react`, Tailwind CSS v4 | MIT |
 | Every component | `cn()` from `@/lib/utils` (created by `shadcn init`) | MIT |
 | Bento Grid, Announcement Banner | `lucide-react` icons | ISC |
-| Hero Section | `motion` | MIT |
+| Hero Section, Prompt Input, Model Selector, Prompt Suggestions | `motion` | MIT |
+| Model Selector | `@base-ui/react`: menu positioning, focus and keyboard behaviour (the default primitives of the shadcn CLI) | MIT |
 
 The CSS animations (shimmer, marquee, gradient) are plain keyframes shipped inside each registry item. There is no WerkUI runtime package to install.
 
@@ -25,7 +26,7 @@ The CSS animations (shimmer, marquee, gradient) are plain keyframes shipped insi
 | motion | 14.14.0 | MIT | Animation |
 | shadcn | 4.23.1 | MIT | Registry build CLI (`shadcn build`) |
 | cn | 0.5.2 | MIT | Class-name merging (shadcn's `cn` package) |
-| @base-ui/react | 1.9.0 | MIT | Unstyled primitives behind shadcn's Tabs |
+| @base-ui/react | 1.9.0 | MIT | Unstyled primitives behind shadcn's Tabs and the Model Selector |
 | class-variance-authority | 0.7.1 | Apache-2.0 | Component variants |
 | lucide-react | 1.82.0 | ISC | Icons |
 | next-themes | 0.4.6 | MIT | Light and dark theme switching |
