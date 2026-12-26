@@ -850,6 +850,7 @@
       "title": "Preview Frame",
       "description": "Shows a page of your site at desktop, tablet and phone width, with colour schemes and light or dark.",
       "dependencies": [
+        "@base-ui/react",
         "lucide-react"
       ],
       "files": [
