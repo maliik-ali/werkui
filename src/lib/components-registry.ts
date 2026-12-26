@@ -45,6 +45,8 @@ import FooterDemo from "@/registry/werkui/examples/footer-demo";
 import PromptInputDemo from "@/registry/werkui/examples/prompt-input-demo";
 import ModelSelectorDemo from "@/registry/werkui/examples/model-selector-demo";
 import PromptSuggestionsDemo from "@/registry/werkui/examples/prompt-suggestions-demo";
+import AiPromptHeroDemo from "@/registry/werkui/examples/ai-prompt-hero-demo";
+import InsightCardDemo from "@/registry/werkui/examples/insight-card-demo";
 
 export type PropDoc = { name: string; type: string; default?: string; description: string };
 
@@ -711,6 +713,47 @@ export const components: RegistryComponent[] = [
       { name: "actions", type: "ReactNode", description: "Icon links or buttons." },
       { name: "bottom", type: "ReactNode", description: "Copyright and legal links." },
       { name: "wordmark", type: "string", description: "Brand name set very large at the bottom edge." },
+    ],
+  },
+  {
+    slug: "ai-prompt-hero",
+    title: "AI Prompt Hero",
+    description: "A hero for AI products. Visitors pick a prompt, watch it run, and see what your product makes from it.",
+    category: "AI",
+    file: f("ai-prompt-hero"),
+    Demo: AiPromptHeroDemo,
+    dependencies: ["motion"],
+    uses: ["prompt-input", "prompt-suggestions"],
+    isNew: true,
+    props: [
+      { name: "title", type: "ReactNode", description: "Main headline, rendered as an h1." },
+      { name: "description", type: "ReactNode", description: "Text under the headline." },
+      { name: "announcement", type: "ReactNode", description: "Small pill above the headline, for example an Announcement Banner." },
+      { name: "examples", type: "{ label, prompt, icon?, title?, result? }[]", default: "[]", description: "Suggestions under the prompt. Choosing one runs its prompt and shows its result. The first is shown at the start. Leave out result for a hero without the panel." },
+      { name: "onSubmit", type: "(prompt: string) => void", description: "Called when a visitor sends their own prompt, for example to open sign up with it." },
+      { name: "placeholder", type: "string | string[]", default: "\"Ask anything\u2026\"", description: "Placeholder of the empty prompt. Several take turns." },
+      { name: "model", type: "ReactNode", description: "Slot in the prompt box, usually a Model Selector." },
+      { name: "readyLabel", type: "string", default: "\"Answer ready\"", description: "Badge on a finished result." },
+      { name: "workingLabel", type: "string", default: "\"Working on it\u2026\"", description: "Badge while an example runs." },
+      { name: "delay", type: "number", default: "1200", description: "How long an example runs before its result appears, in milliseconds." },
+    ],
+  },
+  {
+    slug: "insight-card",
+    title: "Insight Card",
+    description: "One finding in a brand-coloured card, with an optional link and a progress bar made of steps.",
+    category: "Dashboard",
+    file: f("insight-card"),
+    Demo: InsightCardDemo,
+    dependencies: ["lucide-react"],
+    isNew: true,
+    props: [
+      { name: "children", type: "ReactNode", description: "The finding, in a sentence or two." },
+      { name: "label", type: "string", default: "\"Insight\"", description: "Text of the pill at the top." },
+      { name: "icon", type: "ReactNode", default: "<Star />", description: "Icon in the pill." },
+      { name: "href", type: "string", description: "Shows a round arrow link at the top right." },
+      { name: "linkLabel", type: "string", default: "\"Open insight\"", description: "Accessible name of the arrow link." },
+      { name: "progress", type: "{ label: string; value: number; max: number }", description: "Progress at the bottom, one bar per step." },
     ],
   },
   {

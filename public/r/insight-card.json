@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "insight-card",
+  "title": "Insight Card",
+  "description": "A brand-coloured card for one finding, with an optional link and a segmented progress bar.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "src/registry/werkui/insight-card.tsx",
+      "content": "import * as React from \"react\";\nimport { ArrowUpRight, Star } from \"lucide-react\";\nimport { cn } from \"@/lib/utils\";\n\nexport interface InsightCardProps extends React.ComponentProps<\"div\"> {\n  /** Text of the pill at the top. */\n  label?: string;\n  /** Icon in the pill. */\n  icon?: React.ReactNode;\n  /** Shows a round arrow link at the top right. */\n  href?: string;\n  /** Accessible name of the arrow link. */\n  linkLabel?: string;\n  /** Progress at the bottom, one bar per step. */\n  progress?: { label: string; value: number; max: number };\n}\n\n/** A brand-coloured card for one finding, with an optional link and a segmented progress bar. */\nexport function InsightCard({\n  label = \"Insight\",\n  icon = <Star />,\n  href,\n  linkLabel = \"Open insight\",\n  progress,\n  className,\n  children,\n  ...props\n}: InsightCardProps) {\n  return (\n    <div\n      className={cn(\"flex min-w-0 flex-col justify-between gap-4 rounded-2xl bg-primary p-5 text-primary-foreground\", className)}\n      {...props}\n    >\n      <div className=\"flex min-h-7 items-center justify-between gap-3\">\n        <span className=\"inline-flex min-w-0 items-center gap-1.5 rounded-full border border-current px-2.5 py-1 text-xs font-medium [&>svg]:size-3 [&>svg]:shrink-0 [&>svg]:[stroke-width:1.5]\">\n          {icon}\n          <span className=\"truncate\">{label}</span>\n        </span>\n        {href ? (\n          <a\n            href={href}\n            aria-label={linkLabel}\n            className=\"grid size-7 shrink-0 place-items-center rounded-full border border-current transition-colors hover:bg-primary-foreground hover:text-primary focus-visible:ring-2 focus-visible:ring-primary-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-primary focus-visible:outline-none\"\n          >\n            <ArrowUpRight className=\"size-3.5\" strokeWidth={1.5} aria-hidden />\n          </a>\n        ) : null}\n      </div>\n      <div className=\"text-pretty text-base leading-snug font-medium\">{children}</div>\n      {progress ? (\n        <div>\n          <p className=\"flex justify-between gap-3 text-xs\">\n            <span>{progress.label}</span>\n            <span className=\"font-medium tabular-nums\">\n              {progress.value} / {progress.max}\n            </span>\n          </p>\n          <div aria-hidden className=\"mt-2 flex gap-1\">\n            {Array.from({ length: progress.max }, (_, i) => (\n              <span key={i} className={cn(\"h-2.5 min-w-0 flex-1 rounded-[3px] bg-current\", i >= progress.value && \"opacity-30\")} />\n            ))}\n          </div>\n        </div>\n      ) : null}\n    </div>\n  );\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

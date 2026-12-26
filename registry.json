@@ -136,6 +136,36 @@
       ]
     },
     {
+      "name": "ai-prompt-hero",
+      "type": "registry:component",
+      "title": "AI Prompt Hero",
+      "description": "A landing page hero for AI products: visitors pick a prompt and see the result it makes.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://www.werkui.com/r/prompt-input.json",
+        "https://www.werkui.com/r/prompt-suggestions.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/ai-prompt-hero.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-success": "var(--success)"
+        },
+        "light": {
+          "success": "#15803d"
+        },
+        "dark": {
+          "success": "oklch(0.72 0.17 152)"
+        }
+      }
+    },
+    {
       "name": "navbar",
       "type": "registry:component",
       "title": "Navbar",
@@ -214,6 +244,21 @@
       "files": [
         {
           "path": "src/registry/werkui/metric-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "insight-card",
+      "type": "registry:ui",
+      "title": "Insight Card",
+      "description": "A brand-coloured card for one finding, with an optional link and a segmented progress bar.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "src/registry/werkui/insight-card.tsx",
           "type": "registry:ui"
         }
       ]
