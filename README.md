@@ -16,17 +16,11 @@ The source is copied into your project, so you own it and can edit anything.
 
 ## Components
 
-| Component | Slug |
-|---|---|
-| Navbar | `navbar` |
-| Pricing Cards | `pricing-cards` |
-| Testimonials Marquee | `testimonials-marquee` |
-| Hero Section | `hero-section` |
-| Bento Grid | `bento-grid` |
-| Marquee | `marquee` |
-| Shimmer Button | `shimmer-button` |
-| Announcement Banner | `announcement-banner` |
-| Gradient Text | `gradient-text` |
+Every component, with a live preview, the code and its props: https://www.werkui.com/docs/components
+
+## Use it with an AI agent
+
+WerkUI works with Claude Code, Cursor, Codex and any other agent that can read a web page or use the shadcn MCP server. Setup: https://www.werkui.com/docs/agents
 
 ## Develop this repo
 
@@ -42,7 +36,7 @@ npm run lint && npm run typecheck && npm run build   # what CI runs
 - `src/registry/werkui/` holds each component, with a demo in `examples/`.
 - `registry.json` lists the installable items. Run `npm run registry:build` after changing a component or its entry.
 - `src/lib/components-registry.ts` drives the docs pages (title, props, demo).
-- `src/app/` is the website: landing page and a docs area (`/docs`, `/docs/installation`, `/docs/components`, `/docs/components/[slug]`).
+- `src/app/` is the website: landing page and a docs area (`/docs`, `/docs/installation`, `/docs/agents`, `/docs/components`, `/docs/components/[slug]`).
 
 ### Add a component
 

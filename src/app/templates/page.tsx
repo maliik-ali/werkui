@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, PenTool } from "lucide-react";
 import { glassButton, lightButton, outlineButton, primaryButton } from "@/components/site/buttons";
 import { ScaledDemo } from "@/components/site/scaled-demo";
 import { components, getComponent } from "@/lib/components-registry";
+import { figmaFiles, figmaUsers } from "@/lib/figma-files";
 import { toGalleryItem } from "@/lib/template-items";
 import { templates } from "@/lib/templates";
 import { ComparisonTable } from "@/registry/werkui/comparison-table";
@@ -48,8 +49,26 @@ export default function TemplatesPage() {
         </div>
       </GridFrame>
       <GridFrameDivider />
-      <GridFrame id="gallery" aria-label="Templates" className="scroll-mt-14">
+      <GridFrame id="gallery" aria-label="Templates" className="scroll-mt-16">
         <TemplateGallery titleAs="h2" items={templates.map(toGalleryItem)} />
+      </GridFrame>
+      <GridFrameDivider />
+      <GridFrame id="figma" className="scroll-mt-16 px-4 py-20 sm:px-10 sm:py-28">
+        <SectionHeader
+          title="Free Figma files"
+          description={`Earlier files by the designer of WerkUI, with ${figmaUsers} users on Figma Community. They come from before this library, so they have their own look.`}
+        />
+        <FeatureCards
+          className="mt-12"
+          minCardWidth={15}
+          items={figmaFiles.map((file) => ({
+            icon: <PenTool />,
+            title: file.title,
+            description: `${file.description} ${(file.users / 1000).toFixed(1)}k users.`,
+            href: file.href,
+            linkLabel: "Open in Figma",
+          }))}
+        />
       </GridFrame>
       <GridFrameDivider />
       <GridFrame className="px-4 py-20 sm:px-10 sm:py-28">

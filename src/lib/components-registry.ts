@@ -58,9 +58,12 @@ export type RegistryComponent = {
   dependencies?: string[];
   /** Slugs of other WerkUI components it builds on. */
   uses?: string[];
-  /** Shown with a "New" badge in navigation. */
+  /** Shown with a "New" badge in navigation. Keep it on the latest release only. */
   isNew?: boolean;
 };
+
+/** Order of the groups in the docs. A category that is not listed goes last. */
+const categoryOrder: string[] = ["AI", "Sections", "Dashboard", "Text", "Buttons", "Layout"];
 
 const f = (slug: string) => `src/registry/werkui/${slug}.tsx`;
 
@@ -72,7 +75,6 @@ export const components: RegistryComponent[] = [
     category: "Dashboard",
     file: f("bar-chart-card"),
     Demo: BarChartCardDemo,
-    isNew: true,
     props: [
       { name: "title", type: "ReactNode", description: "Card heading." },
       { name: "action", type: "ReactNode", description: "Slot on the right of the heading, for example a period select." },
@@ -90,7 +92,6 @@ export const components: RegistryComponent[] = [
     category: "Dashboard",
     file: f("stat-card"),
     Demo: StatCardDemo,
-    isNew: true,
     props: [
       { name: "label", type: "string", description: "Short name of the metric." },
       { name: "value", type: "ReactNode", description: "The headline number." },
@@ -107,7 +108,6 @@ export const components: RegistryComponent[] = [
     file: f("sidebar"),
     Demo: SidebarDemo,
     dependencies: ["lucide-react"],
-    isNew: true,
     props: [
       { name: "SidebarProvider", type: "component", description: "Holds the drawer's open state so a SidebarTrigger can open it. Prop: defaultOpen." },
       { name: "Sidebar", type: "component", description: "The panel. Sticky from lg up, a drawer below lg (Escape or the backdrop closes it)." },
@@ -126,7 +126,6 @@ export const components: RegistryComponent[] = [
     category: "Dashboard",
     file: f("page-header"),
     Demo: PageHeaderDemo,
-    isNew: true,
     props: [
       { name: "title", type: "ReactNode", description: "Page title." },
       { name: "titleAs", type: '"h1" | "h2"', default: '"h1"', description: "Heading level of the title. Use h1 once per page." },
@@ -143,7 +142,6 @@ export const components: RegistryComponent[] = [
     file: f("select"),
     Demo: SelectDemo,
     dependencies: ["lucide-react"],
-    isNew: true,
     props: [
       { name: "size", type: '"sm" | "md"', default: '"md"', description: "Height of the control: 32px or 36px." },
       { name: "icon", type: "ReactNode", description: "Icon shown before the value." },
@@ -157,7 +155,6 @@ export const components: RegistryComponent[] = [
     category: "Dashboard",
     file: f("avatar"),
     Demo: AvatarDemo,
-    isNew: true,
     props: [
       { name: "name", type: "string", description: "Full name: alt text and initials." },
       { name: "src", type: "string", description: "Image URL. Initials are shown when missing." },
@@ -174,7 +171,6 @@ export const components: RegistryComponent[] = [
     file: f("metric-card"),
     Demo: MetricCardDemo,
     dependencies: ["lucide-react"],
-    isNew: true,
     props: [
       { name: "label", type: "string", description: "Name of the metric." },
       { name: "value", type: "ReactNode", description: "The headline number." },
@@ -193,7 +189,6 @@ export const components: RegistryComponent[] = [
     category: "Dashboard",
     file: f("area-chart-card"),
     Demo: AreaChartCardDemo,
-    isNew: true,
     props: [
       { name: "title", type: "ReactNode", description: "Card title." },
       { name: "value", type: "ReactNode", description: "Headline number under the title." },
@@ -212,7 +207,6 @@ export const components: RegistryComponent[] = [
     category: "Dashboard",
     file: f("sparkline-card"),
     Demo: SparklineCardDemo,
-    isNew: true,
     props: [
       { name: "title", type: "ReactNode", description: "Card title." },
       { name: "value", type: "ReactNode", description: "Headline number." },
@@ -230,7 +224,6 @@ export const components: RegistryComponent[] = [
     category: "Dashboard",
     file: f("gauge-chart-card"),
     Demo: GaugeChartCardDemo,
-    isNew: true,
     props: [
       { name: "segments", type: "{ label: string; value: number }[]", description: "Up to five parts of the whole." },
       { name: "title", type: "ReactNode", description: "Card title." },
@@ -247,7 +240,6 @@ export const components: RegistryComponent[] = [
     category: "Dashboard",
     file: f("progress-list"),
     Demo: ProgressListDemo,
-    isNew: true,
     props: [
       { name: "items", type: "{ label: ReactNode; value: number; display?: ReactNode }[]", description: "Rows: label, 0 to 100, optional text on the right." },
       { name: "color", type: '"primary" | "chart-1" … "chart-5"', default: '"primary"', description: "Bar colour token." },
@@ -260,7 +252,6 @@ export const components: RegistryComponent[] = [
     category: "Dashboard",
     file: f("data-table"),
     Demo: DataTableDemo,
-    isNew: true,
     props: [
       { name: "columns", type: "DataTableColumn<T>[]", description: "key, header, cell(row), align, hideBelow (sm | md | lg), className." },
       { name: "rows", type: "T[]", description: "The data." },
@@ -276,16 +267,17 @@ export const components: RegistryComponent[] = [
   {
     slug: "navbar",
     title: "Navbar",
-    description: "A sticky navigation bar with a blurred background on scroll and an accessible mobile menu.",
+    description: "A sticky navigation bar with dropdown menus, a blurred background on scroll and an accessible mobile menu.",
     category: "Sections",
     file: f("navbar"),
     Demo: NavbarDemo,
     dependencies: ["lucide-react"],
-    isNew: true,
     props: [
       { name: "logo", type: "ReactNode", description: "Logo or brand, usually a link to the home page." },
-      { name: "links", type: "{ label: string; href: string }[]", description: "Navigation links." },
+      { name: "links", type: "{ label: string; href?: string; items?: NavbarItem[] }[]", description: "Navigation links. A link with items opens a menu. Each item has a label, href, description and icon." },
       { name: "actions", type: "ReactNode", description: "Buttons shown on the right." },
+      { name: "tools", type: "ReactNode", description: "Small controls that stay visible on phones next to the menu button, for example search." },
+      { name: "linkAs", type: "ElementType", default: '"a"', description: "Element used for the links, for example Link from next/link. From a server component, pass a client component." },
     ],
   },
   {
@@ -296,7 +288,6 @@ export const components: RegistryComponent[] = [
     file: f("pricing-cards"),
     Demo: PricingCardsDemo,
     dependencies: ["lucide-react"],
-    isNew: true,
     props: [
       { name: "plans", type: "PricingPlan[]", description: "Plans with name, price, features, cta and optional featured and badge." },
       { name: "currency", type: "string", default: '"$"', description: "Currency symbol for numeric prices." },
@@ -312,7 +303,6 @@ export const components: RegistryComponent[] = [
     file: f("testimonials-marquee"),
     Demo: TestimonialsMarqueeDemo,
     uses: ["marquee"],
-    isNew: true,
     props: [
       { name: "testimonials", type: "Testimonial[]", description: "Items with name, quote and optional handle and avatar." },
       { name: "rows", type: "number", default: "2", description: "Number of scrolling rows. Rows alternate direction." },
@@ -411,7 +401,6 @@ export const components: RegistryComponent[] = [
     file: f("number-ticker"),
     Demo: NumberTickerDemo,
     dependencies: ["motion"],
-    isNew: true,
     props: [
       { name: "value", type: "number", description: "The number to count up to." },
       { name: "from", type: "number", default: "0", description: "The number to start from." },
@@ -431,7 +420,6 @@ export const components: RegistryComponent[] = [
     file: f("tilted-showcase"),
     Demo: TiltedShowcaseDemo,
     uses: ["marquee"],
-    isNew: true,
     props: [
       { name: "items", type: "ReactNode[]", description: "Screens or cards to show, dealt into columns in order." },
       { name: "columns", type: "number", default: "3", description: "Number of columns." },
@@ -446,7 +434,6 @@ export const components: RegistryComponent[] = [
     file: f("stats-grid"),
     Demo: StatsGridDemo,
     uses: ["number-ticker"],
-    isNew: true,
     props: [
       { name: "items", type: "{ value: number; prefix?: string; suffix?: string; format?: Intl.NumberFormatOptions; title: ReactNode; description?: ReactNode }[]", description: "One entry per stat. The grid wraps to fit, one column on phones." },
     ],
@@ -459,7 +446,6 @@ export const components: RegistryComponent[] = [
     file: f("feature-cards"),
     Demo: FeatureCardsDemo,
     dependencies: ["lucide-react"],
-    isNew: true,
     props: [
       { name: "items", type: "FeatureCardItem[]", description: "Cards with title, description and optional href, linkLabel, icon, media and badge. With href the whole card is one link." },
       { name: "minCardWidth", type: "number", default: "17", description: "Minimum card width in rem before the grid wraps." },
@@ -472,7 +458,6 @@ export const components: RegistryComponent[] = [
     category: "Sections",
     file: f("logo-cloud"),
     Demo: LogoCloudDemo,
-    isNew: true,
     props: [
       { name: "title", type: "ReactNode", description: "Line above the logos." },
       { name: "logos", type: "ReactNode[]", description: "SVGs, images or wordmarks. Give each an accessible name." },
@@ -486,7 +471,6 @@ export const components: RegistryComponent[] = [
     file: f("faq-accordion"),
     Demo: FaqAccordionDemo,
     dependencies: ["lucide-react"],
-    isNew: true,
     props: [
       { name: "items", type: "{ question: ReactNode; answer: ReactNode }[]", description: "The questions and answers." },
       { name: "exclusive", type: "boolean", default: "true", description: "Only one answer open at a time." },
@@ -501,7 +485,6 @@ export const components: RegistryComponent[] = [
     file: f("cta-section"),
     Demo: CtaSectionDemo,
     uses: ["gradient-panel"],
-    isNew: true,
     props: [
       { name: "title", type: "ReactNode", description: "The headline." },
       { name: "description", type: "ReactNode", description: "Supporting line." },
@@ -517,7 +500,6 @@ export const components: RegistryComponent[] = [
     category: "Text",
     file: f("section-header"),
     Demo: SectionHeaderDemo,
-    isNew: true,
     props: [
       { name: "eyebrow", type: "ReactNode", description: "Small brand-coloured label above the title." },
       { name: "icon", type: "ReactNode", description: "Icon in a raised tile above the eyebrow." },
@@ -535,7 +517,6 @@ export const components: RegistryComponent[] = [
     file: f("word-rotate"),
     Demo: WordRotateDemo,
     dependencies: ["motion"],
-    isNew: true,
     props: [
       { name: "words", type: "string[]", description: "Words or short phrases shown in turn." },
       { name: "interval", type: "number", default: "2.5", description: "Seconds each word stays on screen." },
@@ -732,3 +713,11 @@ export const components: RegistryComponent[] = [
 ];
 
 export const getComponent = (slug: string) => components.find((c) => c.slug === slug);
+
+/** The components grouped by category, sorted by title inside each group. */
+export const componentGroups = [...new Set(components.map((c) => c.category))]
+  .sort((a, b) => (categoryOrder.indexOf(a) + 1 || 99) - (categoryOrder.indexOf(b) + 1 || 99))
+  .map((category) => ({
+    category,
+    items: components.filter((c) => c.category === category).sort((a, b) => a.title.localeCompare(b.title)),
+  }));
