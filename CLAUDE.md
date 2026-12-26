@@ -99,6 +99,6 @@ Modelled on magicui.design: top announcement bar, header with search (⌘K) and 
 
 ## Deployment
 
-- Live at https://www.werkui.com (the apex `werkui.com` 308-redirects to `www`, so install URLs and `site.url` use `www`). Hosted on Vercel, deployed from `main` of `github.com/maliik-ali/werkui`.
+- Live at https://www.werkui.com (the apex `werkui.com` 308-redirects to `www`, so install URLs and `site.url` use `www`). Hosted on Vercel, deployed from `main` of `github.com/WerkUI/werkui`.
 - `vercel.json` (`{ "framework": "nextjs" }`) must stay: the Vercel project relies on it, and without it the deploy serves only static files and every page 404s.
 - After a deploy, check `/`, `/docs/components/<slug>`, `/r/<slug>.json`, and run a real `shadcn add https://www.werkui.com/r/<slug>.json` in a throwaway project.
